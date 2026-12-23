@@ -22,8 +22,11 @@ Einmalig einrichten unter *Settings → Secrets and variables → Actions*:
 | Secret | `FTP_PASSWORD` | FTP-Passwort |
 | Variable (optional) | `FTP_SERVER_DIR` | Zielordner, Standard `./`, muss mit `/` enden |
 | Variable (optional) | `FTP_PROTOCOL` | Standard `ftps`; `ftp` nur, wenn der Server kein TLS anbietet |
+| Variable (optional) | `FTP_SECURITY` | Standard `strict`: Das Zertifikat des FTP-Servers muss zum Namen in `FTP_SERVER` passen. `loose` schaltet die Prüfung ab |
 
 Zugangsdaten nie in Dateien im Repository speichern: Das Repository ist öffentlich.
+
+**Mehrere Projekte auf demselben Webspace:** Jedes Projekt braucht einen eigenen Zielordner, am besten einen eigenen FTP-Benutzer, der nur diesen Ordner sieht. Die Upload-Aktion löscht alles, was in ihrer Statusdatei steht und im neuen Build fehlt. Im November 2026 hat ein anderes Projekt in den Hauptordner deployt und die Website dabei ersetzt; der erneute Deploy hat sie wiederhergestellt und die Dateien des anderen Projekts entfernt.
 
 Manuell geht es weiterhin: Inhalt von `public/` (inkl. `.htaccess`) per FTP ins Webroot laden.
 
@@ -35,6 +38,8 @@ Manuell geht es weiterhin: Inhalt von `public/` (inkl. `.htaccess`) per FTP ins 
 | `src/static/` | `styles.css`, `main.js`, Schriften (Inter, Instrument Serif; selbst gehostet), Bilder, `.htaccess`, Icons |
 | `build.py` | Templates, Schema.org-Daten, `sitemap.xml`, `robots.txt`, `llms.txt`, `llms-full.txt`, Manifest |
 | `tools/make_images.py` | Erzeugt Social-Vorschaubilder (DE/EN), Icons, Avatare und vCard-Fotos neu (Pillow) |
+| `tools/make_qr.py` | Erzeugt die QR-Codes für Visitenkarten in `print/` (segno) |
+| `print/` | Druckdateien (SVG), nicht Teil der Website |
 | `public/` | Generierte Website (wird mitcommittet) |
 
 ## Seiten
@@ -84,6 +89,14 @@ Alles wird in `src/content.py` unter `SITE["tracking"]` eingetragen. Leere Werte
 - GTM-Container (`GTM-...`) werden nicht unterstützt, weil sie Inline-Skripte brauchen, die die CSP sperrt.
 - Zum lokalen Testen: `GOOGLE_TAG_ID=G-TEST123 python3 build.py`.
 - In Google Analytics einstellen: Datenaufbewahrung höchstens 14 Monate, Google-Signale aus, Zusatz zur Datenverarbeitung akzeptieren. Darauf verlässt sich der Text der Datenschutzerklärung.
+
+## Sicherheit
+
+- `src/static/.htaccess`: HTTPS, HSTS, strenge Content-Security-Policy (nur eigene Dateien, keine Einbettung), gesperrte Browser-Funktionen, keine öffentlichen Punkt-Dateien. Website-spezifische Regeln gelten nur für `gl-ventures.at`/`www`, weil Subdomains wie `mycz.gl-ventures.at` im selben Ordner liegen und die Datei erben
+- Zwischenspeicher: Schriften und `?v=`-Dateien ein Jahr, Bilder eine Woche. Ersetzte Bilder am besten umbenennen
+- Workflow: Aktionen auf feste Commits gesetzt, Leserechte, geprüftes FTP-Zertifikat; Dependabot meldet monatlich neue Versionen
+- `/.well-known/security.txt`: Kontakt für Sicherheitsmeldungen, läuft ein Jahr nach der letzten Änderung ab
+- Änderungsdaten (Sitemap, strukturierte Daten) kommen aus dem Git-Verlauf. Das Datum der Datenschutzerklärung (`updated_on` in `content.py`) wird nur bei inhaltlichen Änderungen angepasst
 
 ## Offen
 

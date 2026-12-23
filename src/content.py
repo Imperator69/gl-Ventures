@@ -338,6 +338,7 @@ DE = {
             {"h": "Ihre Rechte", "p": ["Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch (Art. 15 bis 21 DSGVO). Wenden Sie sich dazu an eine der oben genannten E-Mail-Adressen.", "Wenn Sie der Ansicht sind, dass die Verarbeitung Ihrer Daten gegen das Datenschutzrecht verstößt, können Sie Beschwerde bei der Österreichischen Datenschutzbehörde einlegen (Barichgasse 40–42, 1030 Wien, www.dsb.gv.at)."]},
         ],
         "updated": "Stand",
+        "updated_on": "2026-11-13",  # nur bei inhaltlichen Änderungen anpassen
     },
 }
 
@@ -621,6 +622,7 @@ EN = {
             {"h": "Your rights", "p": ["You have the right of access, rectification, erasure, restriction of processing, data portability and objection (Art. 15 to 21 GDPR). Please contact us at one of the email addresses above.", "If you believe that the processing of your data violates data protection law, you can lodge a complaint with the Austrian Data Protection Authority (Barichgasse 40–42, 1030 Vienna, www.dsb.gv.at)."]},
         ],
         "updated": "Last updated",
+        "updated_on": "2026-11-13",  # change only when the text changes
     },
 }
 

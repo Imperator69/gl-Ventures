@@ -5,6 +5,10 @@
 #   Secrets:   FTP_SERVER, FTP_USERNAME, FTP_PASSWORD   (from the World4You customer area)
 #   Variables: FTP_SERVER_DIR  (optional, default "./"; must end with "/")
 #              FTP_PROTOCOL    (optional, default "ftps"; "ftp" only if the host offers no TLS)
+#              FTP_SECURITY    (optional, default "strict": the server certificate must be valid
+#                               for FTP_SERVER; "loose" skips that check)
+#
+# Actions are pinned to a commit so that a moved tag cannot run other code with the FTP password.
 name: Deploy to World4You
 
 on:
@@ -22,10 +26,14 @@ permissions:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          fetch-depth: 0 # build.py reads "last changed" dates from the history
+          persist-credentials: false
 
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: "3.13"
 
@@ -33,12 +41,13 @@ jobs:
         run: python3 build.py
 
       - name: Upload to World4You
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        uses: SamKirkland/FTP-Deploy-Action@8e83cea8672e3fbcbb9fdafff34debf6ae4c5f65 # v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
+          security: ${{ vars.FTP_SECURITY || 'strict' }}
           local-dir: ./public/
           server-dir: ${{ vars.FTP_SERVER_DIR || './' }}
 

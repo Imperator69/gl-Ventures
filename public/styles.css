@@ -156,7 +156,7 @@ address { font-style: normal; }
 .site-header { position: fixed; inset: 0 0 auto; z-index: 50; color: #fff; }
 .site-header::before {
   content: ""; position: absolute; inset: 0; z-index: -2;
-  background: rgba(10, 17, 28, .97);
+  background: var(--navy);
   border-bottom: 1px solid var(--line-navy);
   opacity: 0; transition: opacity .4s var(--ease);
 }
@@ -253,7 +253,7 @@ address { font-style: normal; }
 .scroll-hint { display: inline-flex; align-items: center; gap: .9rem; font-size: .72rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--on-navy-muted); text-decoration: none; transition: color .3s; }
 .scroll-hint:hover { color: #fff; }
 .scroll-line { position: relative; width: 3.5rem; height: 1px; background: var(--line-navy); overflow: hidden; }
-.scroll-line::after { content: ""; position: absolute; inset: 0; background: var(--accent-on-dark); animation: scrollLine 2.4s var(--ease) infinite; }
+.scroll-line::after { content: ""; position: absolute; inset: 0; background: var(--accent-on-dark); animation: scrollLine 2.4s var(--ease) 1s 3 both; }
 @keyframes scrollLine { 0% { transform: translateX(-100%); } 60%, 100% { transform: translateX(100%); } }
 @media (max-width: 56rem) {
   .hero-row { grid-template-columns: 1fr; }
@@ -281,11 +281,15 @@ address { font-style: normal; }
 
 /* Marquee below the hero */
 .marquee { overflow: hidden; background: var(--navy); color: var(--on-navy-muted); border-top: 1px solid var(--line-navy); padding-block: 1.35rem; }
-.marquee-track { display: flex; width: max-content; animation: marquee 48s linear infinite; }
+.marquee-track { display: flex; width: max-content; }
+/* Moves with the scroll position instead of running on its own; static where unsupported. */
+@supports (animation-timeline: view()) {
+  .marquee-track { animation: marquee linear both; animation-timeline: view(); }
+}
 .marquee-group { display: flex; align-items: center; flex: none; }
 .marquee-group span { padding-inline: 1.75rem; font-size: .8rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; white-space: nowrap; }
 .marquee-group i { flex: none; width: .4rem; height: .4rem; border-radius: 50%; background: var(--accent-on-dark); opacity: .8; }
-@keyframes marquee { to { transform: translate3d(-50%, 0, 0); } }
+@keyframes marquee { to { transform: translate3d(-22%, 0, 0); } }
 
 /* Sections */
 .section { padding-block: var(--space); }
@@ -505,7 +509,8 @@ address { font-style: normal; }
 .site-footer a { text-decoration: none; transition: color .25s; }
 .site-footer a:hover { color: #fff; }
 .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; padding-block: 1.75rem; border-top: 1px solid var(--line-navy); font-size: .82rem; }
-.footer-bottom nav { display: flex; gap: 1.5rem; }
+.footer-bottom nav { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
+.footer-bottom nav > * { padding-block: .4rem; }
 .footer-wordmark { margin: 0 0 -.14em; padding-top: 1rem; font-size: clamp(3.5rem, 15.2vw, 15.5rem); font-weight: 600; letter-spacing: -.06em; line-height: 1; white-space: nowrap; text-align: center; color: transparent; -webkit-text-stroke: 1px rgba(255, 255, 255, .2); user-select: none; }
 .footer-wordmark em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -.03em; }
 @media (max-width: 56rem) { .footer-grid { grid-template-columns: 1fr 1fr; } .footer-brand { grid-column: 1 / -1; } }

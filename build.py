@@ -13,6 +13,7 @@ import json
 import os
 import re
 import shutil
+import subprocess
 from html import escape
 from pathlib import Path
 
@@ -21,7 +22,24 @@ from src.content import EN, LANGS, SERVICE_IDS, SITE
 ROOT = Path(__file__).parent
 STATIC = ROOT / "src" / "static"
 OUT = ROOT / "public"
-TODAY = datetime.date.today().isoformat()
+
+
+def last_changed():
+    """Date of the last commit that touched the sources (today if there are uncommitted changes).
+
+    Search engines only trust "last modified" dates that match real changes, and a stable
+    date keeps the build reproducible, so an unchanged site uploads nothing.
+    """
+    today = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+    sources = ["build.py", "src"]
+    try:
+        run = lambda *args: subprocess.run(["git", *args, "--", *sources], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
+        return today if run("status", "--porcelain") else run("log", "-1", "--format=%cs") or today
+    except (OSError, subprocess.CalledProcessError):
+        return today
+
+
+CHANGED = last_changed()
 D = SITE["domain"]
 ORG_ID = f"{D}/#organization"
 
@@ -223,7 +241,7 @@ def webpage_ld(L, url, title, description, extra=None):
         "inLanguage": L["lang"],
         "isPartOf": {"@id": f"{D}/#website"},
         "about": {"@id": ORG_ID},
-        "dateModified": TODAY,
+        "dateModified": CHANGED,
         "primaryImageOfPage": f"{D}/assets/{og_image_name(L)}",
     }
     page.update(extra or {})
@@ -330,7 +348,7 @@ def header(L, *, alt_path, home, plain=False):
 
 def footer(L):
     ui = L["ui"]
-    year = datetime.date.today().year
+    year = CHANGED[:4]
     services = "".join(
         f'<li><a href="{service_path(L, sid)}">{e(L["services"][sid]["name"])}</a></li>' for sid in SERVICE_IDS
     )
@@ -384,7 +402,7 @@ def contact_cards(L):
     for p in SITE["people"]:
         t = L["people"][p["id"]]
         cards.append(f"""<article class="contact-card" id="contact-{p['id']}">
-<div class="contact-person"><img src="/assets/{p['image']}-160.webp" width="160" height="160" alt="" loading="lazy" decoding="async"><div><h3>{e(p['name'])}</h3><p class="meta">{e(t['role'])}</p></div></div>
+<div class="contact-person"><img src="/assets/{p['image']}-avatar.webp" width="160" height="160" alt="" loading="lazy" decoding="async"><div><h3>{e(p['name'])}</h3><p class="meta">{e(t['role'])}</p></div></div>
 <div class="contact-actions">
 <a class="action action-primary" href="tel:{p['phone']}">{ICON['phone']}<span>{p['phone_display']}</span></a>
 <a class="action action-primary" href="mailto:{p['email']}">{ICON['mail']}<span>{p['email']}</span></a>
@@ -410,7 +428,7 @@ def contact_address(L):
 def quick_contact(L):
     """Mobile bar: business-card visitors usually know which partner they met."""
     links = "".join(
-        f'<a href="#contact-{p["id"]}"><img src="/assets/{p["image"]}-160.webp" width="160" height="160" alt="" loading="lazy" decoding="async"><span>{e(p["name"])}</span></a>'
+        f'<a href="#contact-{p["id"]}"><img src="/assets/{p["image"]}-avatar.webp" width="160" height="160" alt="" loading="lazy" decoding="async"><span>{e(p["name"])}</span></a>'
         for p in SITE["people"]
     )
     return f'<nav class="quick-contact" aria-label="{e(L["ui"]["quick_contact"])}">{links}</nav>\n'
@@ -506,7 +524,7 @@ def page_home(L):
     ]
     facts = '<dl class="facts-compact">' + "".join(f"<dt>{e(k)}</dt><dd>{e(v)}</dd>" for k, v in fact_rows) + "</dl>"
     avatars = "".join(
-        f'<img src="/assets/{p["image"]}-160.webp" width="160" height="160" alt="" decoding="async">' for p in SITE["people"]
+        f'<img src="/assets/{p["image"]}-avatar.webp" width="160" height="160" alt="" decoding="async">' for p in SITE["people"]
     )
     names = " &amp; ".join(e(p["name"]) for p in SITE["people"])
     words = [s["title"] for s in L["sectors"]] + [L["services"][sid]["name"] for sid in SERVICE_IDS]
@@ -600,7 +618,7 @@ def page_service(L, sid):
     )
     body = f"""<main id="main">
 <section class="page-hero" aria-labelledby="page-title">
-{hero_media()}
+{hero_media(priority=True)}
 <div class="wrap page-hero-content">
 {breadcrumbs_html(L, crumbs)}
 <p class="eyebrow">{idx + 1:02d} / {e(s['kicker'])}</p>
@@ -666,7 +684,7 @@ def page_person(L, p):
     )
     body = f"""<main id="main">
 <section class="page-hero" aria-labelledby="page-title">
-{hero_media()}
+{hero_media(priority=True)}
 <div class="wrap page-hero-content">
 {breadcrumbs_html(L, crumbs)}
 <p class="eyebrow">{e(t['role'])}</p>
@@ -728,7 +746,7 @@ def page_privacy(L):
     P = L["privacy"]
     secs = "".join(f"<h2>{e(s['h'])}</h2>" + "".join(f"<p>{e(p.format(operator=SITE['operator']))}</p>" for p in s["p"])
                    for s in P["sections"] if s.get("when") in (None, "tracking" if TAG_ID else "no_tracking"))
-    inner = secs + f'<p class="meta">{e(P["updated"])}: {TODAY}</p>'
+    inner = secs + f'<p class="meta">{e(P["updated"])}: {P["updated_on"]}</p>'
     return legal_shell(L, key="privacy", path=L["paths"]["privacy"], alt=other(L)["paths"]["privacy"], title=P["title"], description=P["description"], h1=P["h1"], inner=inner)
 
 
@@ -753,7 +771,7 @@ def sitemap(pages):
         de_p, en_p = (path, alt) if not path.startswith("/en/") else (alt, path)
         prio = "1.0" if path in ("/", "/en/") else ("0.8" if "/leistungen/" in path or "/services/" in path else "0.6" if "/team/" in path else "0.3")
         rows.append(
-            f"<url><loc>{D}{path}</loc><lastmod>{TODAY}</lastmod><priority>{prio}</priority>"
+            f"<url><loc>{D}{path}</loc><lastmod>{CHANGED}</lastmod><priority>{prio}</priority>"
             f'<xhtml:link rel="alternate" hreflang="de" href="{D}{de_p}"/>'
             f'<xhtml:link rel="alternate" hreflang="en" href="{D}{en_p}"/>'
             f'<xhtml:link rel="alternate" hreflang="x-default" href="{D}{de_p}"/></url>'
@@ -778,7 +796,7 @@ def llms_txt():
         "- Contact cards (vCard): " + ", ".join(f"{D}/vcard/{p['id']}.vcf" for p in SITE["people"]),
         "- Not to be confused with other companies named GL Ventures outside Austria.",
         "",
-        f"- Last updated: {TODAY}",
+        f"- Last updated: {CHANGED}",
         "",
         "## Short answers",
         *[f"- {f['q']} {f['a']}" for f in en["home"]["faq"]],
@@ -853,6 +871,13 @@ Sitemap: {D}/sitemap.xml
 """
 
 
+def security_txt():
+    """RFC 9116: where to report a vulnerability. Must expire within a year of the last change."""
+    expires = datetime.date.fromisoformat(CHANGED) + datetime.timedelta(days=364)
+    contacts = "".join(f"Contact: mailto:{p['email']}\n" for p in SITE["people"])
+    return f"{contacts}Expires: {expires}T00:00:00Z\nPreferred-Languages: de, en\nCanonical: {D}/.well-known/security.txt\n"
+
+
 def manifest():
     return json.dumps({
         "name": SITE["name"],
@@ -893,7 +918,7 @@ def vcard(p):
     photo = STATIC / "assets" / f"{p['image']}-vcard.jpg"
     if photo.exists():
         lines.append("PHOTO;ENCODING=b;TYPE=JPEG:" + base64.b64encode(photo.read_bytes()).decode())
-    lines += [f"REV:{TODAY}", "END:VCARD"]
+    lines += [f"REV:{CHANGED}", "END:VCARD"]
 
     def fold(line):
         parts, chunk = [], ""
@@ -952,6 +977,7 @@ def main():
     if SITE["indexnow_key"]:
         write(f"/{SITE['indexnow_key']}.txt", SITE["indexnow_key"])
 
+    write("/.well-known/security.txt", security_txt())
     write("/sitemap.xml", sitemap(indexed))
     write("/robots.txt", ROBOTS)
     write("/llms.txt", llms_txt())
