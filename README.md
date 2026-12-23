@@ -26,7 +26,7 @@ Einmalig einrichten unter *Settings → Secrets and variables → Actions*:
 
 Zugangsdaten nie in Dateien im Repository speichern: Das Repository ist öffentlich.
 
-**Mehrere Projekte auf demselben Webspace:** Jedes Projekt braucht einen eigenen Zielordner, am besten einen eigenen FTP-Benutzer, der nur diesen Ordner sieht. Die Upload-Aktion löscht alles, was in ihrer Statusdatei steht und im neuen Build fehlt. Im November 2026 hat ein anderes Projekt in den Hauptordner deployt und die Website dabei ersetzt; der erneute Deploy hat sie wiederhergestellt und die Dateien des anderen Projekts entfernt.
+**Mehrere Projekte auf demselben Webspace:** Jedes Projekt braucht einen eigenen Zielordner, am besten einen eigenen FTP-Benutzer, der nur diesen Ordner sieht. Die Upload-Aktion löscht alles, was in ihrer Statusdatei steht und im neuen Build fehlt. Am 24.11.2026 lud das Projektportal (`we.projektportal`) wegen einer falsch eingetragenen `FTP_SERVER_DIR` rund 16 Minuten lang in den Hauptordner und ersetzte die Website; der erneute Deploy hat sie wiederhergestellt. Seitdem liegt es in `/we/`, prüft vor jedem Upload das Ziel und führt eine eigene Statusdatei.
 
 Manuell geht es weiterhin: Inhalt von `public/` (inkl. `.htaccess`) per FTP ins Webroot laden.
 
@@ -102,6 +102,5 @@ Alles wird in `src/content.py` unter `SITE["tracking"]` eingetragen. Leere Werte
 
 - Impressum: derzeit GG Beratung mit Anschrift und Kontakt. Firmenbuchnummer, UID, Rechtsform und Gewerbe ergänzen, sobald feststeht, wer die Seite dauerhaft betreibt.
 - Datenschutz: Auftragsverarbeitungsvertrag mit World4You abschließen bzw. bestätigen (Kundenbereich).
-- Klären, welches Projekt im November 2026 in den Hauptordner deployt hat, und dort den Zielordner ändern.
 - Mess-ID und Bestätigungscodes eintragen (siehe oben), danach in Search Console und Bing Webmaster Tools die Sitemap einreichen.
 - Google-Unternehmensprofil und LinkedIn-Firmenseite anlegen und unter `sameAs` in `build.py` verlinken.
