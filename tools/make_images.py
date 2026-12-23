@@ -58,15 +58,21 @@ def og_image(name, line_a, line_b, place):
     img.save(STATIC / "assets" / name, quality=86, optimize=True, progressive=True)
 
 
-def vcard_photo(person):
-    """Small square portrait embedded in the downloadable vCard."""
+# Face centre in each portrait, as a fraction of width and height.
+FACES = {"dominik": (0.484, 0.245), "gianluca": (0.487, 0.342)}
+
+
+def avatars(person):
+    """Square crops around the face: round avatar on the site, photo embedded in the vCard."""
     src = Image.open(STATIC / "assets" / f"{person}-960.webp").convert("RGB")
-    side = src.width
-    top = round(src.height * 0.04)
-    crop = src.crop((0, top, side, top + side)).resize((240, 240), Image.LANCZOS)
-    crop.save(STATIC / "assets" / f"{person}-vcard.jpg", quality=78, optimize=True)
-    # Square avatar for hero, contact cards and the mobile quick-contact bar.
-    src.crop((0, top, side, top + side)).resize((160, 160), Image.LANCZOS).save(STATIC / "assets" / f"{person}-160.webp", quality=82)
+    x, y = FACES[person][0] * src.width, FACES[person][1] * src.height
+
+    def crop(share, size):
+        half = src.width * share / 2
+        return src.crop((round(x - half), round(y - half), round(x + half), round(y + half))).resize((size, size), Image.LANCZOS)
+
+    crop(0.52, 160).save(STATIC / "assets" / f"{person}-avatar.webp", quality=84)
+    crop(0.62, 240).save(STATIC / "assets" / f"{person}-vcard.jpg", quality=80, optimize=True)
 
 
 def main():
@@ -76,7 +82,7 @@ def main():
     og_image("og-image.jpg", "Komplexe Vorhaben.", "Klare Umsetzung.", "Wien, Österreich · gl-ventures.at")
     og_image("og-image-en.jpg", "Complex challenges.", "Clear execution.", "Vienna, Austria · gl-ventures.at")
     for person in ("dominik", "gianluca"):
-        vcard_photo(person)
+        avatars(person)
     print("Images written to src/static")
 
 
