@@ -101,6 +101,7 @@ Alles wird in `src/content.py` unter `SITE["tracking"]` eingetragen. Leere Werte
 ## Offen
 
 - Impressum: derzeit GG Beratung mit Anschrift und Kontakt. Firmenbuchnummer, UID, Rechtsform und Gewerbe ergänzen, sobald feststeht, wer die Seite dauerhaft betreibt.
-- Datenschutz: Auftragsverarbeitungsvertrag mit World4You bestätigen.
+- Datenschutz: Auftragsverarbeitungsvertrag mit World4You abschließen bzw. bestätigen (Kundenbereich).
+- Klären, welches Projekt im November 2026 in den Hauptordner deployt hat, und dort den Zielordner ändern.
 - Mess-ID und Bestätigungscodes eintragen (siehe oben), danach in Search Console und Bing Webmaster Tools die Sitemap einreichen.
 - Google-Unternehmensprofil und LinkedIn-Firmenseite anlegen und unter `sameAs` in `build.py` verlinken.
