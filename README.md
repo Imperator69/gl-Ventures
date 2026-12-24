@@ -114,7 +114,12 @@ Alles wird in `src/content.py` unter `SITE["tracking"]` eingetragen. Leere Werte
 
 ## Offen
 
-- Impressum: derzeit GG Beratung mit Anschrift und Kontakt. Firmenbuchnummer, UID, Rechtsform und Gewerbe ergänzen, sobald feststeht, wer die Seite dauerhaft betreibt.
-- Datenschutz: Auftragsverarbeitungsvertrag mit World4You abschließen bzw. bestätigen (Kundenbereich).
-- Mess-ID und Bestätigungscodes eintragen (siehe oben), danach in Search Console und Bing Webmaster Tools die Sitemap einreichen.
-- Google-Unternehmensprofil und LinkedIn-Firmenseite anlegen und in `SITE["profiles"]` (`src/content.py`) eintragen.
+Nach Wirkung geordnet.
+
+1. **Google Search Console:** Property `https://www.gl-ventures.at` anlegen (URL-Präfix, Bestätigung per HTML-Tag), Code in `SITE["tracking"]["google_site_verification"]` eintragen, veröffentlichen, bestätigen, `sitemap.xml` einreichen. Danach Bing Webmaster Tools: dort lässt sich die Property aus der Search Console importieren.
+2. **Referenzen:** zwei bis drei Projekte, auch anonym (Branche, Ausgangslage, eigener Beitrag, Ergebnis). Bisher zeigt die Website kein konkretes Projekt.
+3. **Impressum:** derzeit GG Beratung mit Anschrift und Kontakt. Klären, wer die Seite dauerhaft betreibt, dann Rechtsform, Firmenbuchnummer, Firmenbuchgericht, UID und Gewerbe ergänzen, soweit vorhanden.
+4. **Datenschutz:** Auftragsverarbeitungsvertrag mit World4You abschließen bzw. bestätigen (Kundenbereich).
+5. **Erwähnungen:** LinkedIn-Firmenseite, Google-Unternehmensprofil und Branchenverzeichnisse anlegen, Links in `SITE["profiles"]` (`src/content.py`) eintragen. Auf den LinkedIn-Profilen der Partner die Website verlinken.
+6. **Google Analytics (optional):** Mess-ID in `SITE["tracking"]["google_tag_id"]` eintragen, Einstellungen siehe oben.
+7. **Meta AI (optional):** World4You-Support bitten, den Crawler `meta-externalagent` nicht mehr mit 403 abzuweisen.
