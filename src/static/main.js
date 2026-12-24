@@ -302,7 +302,9 @@ const contact = document.getElementById('contact');
 const spyLinks = [...nav.querySelectorAll('a[href^="#"]')]
   .map(link => ({ link, section: document.querySelector(link.getAttribute('href')) }))
   .filter(item => item.section);
-let activeLink = null;
+/* On subpages the menu marks the current page until a section of its own comes into view. */
+const pageLink = nav.querySelector('.active');
+let activeLink = pageLink;
 let ticking = false;
 
 /* 0 when a line of the page is at `from` (share of the screen height), 1 when it has reached `to`. */
@@ -319,13 +321,13 @@ function onScroll() {
     }
     if (thread) thread.style.setProperty('--p', travel(threaded.getBoundingClientRect().bottom, 1.35, .5).toFixed(4));
     if (approach) {
-      const reveal = travel(approach.canvas.getBoundingClientRect().top, .95, .28);
+      const reveal = travel(approach.canvas.getBoundingClientRect().top, .95, .42);
       if (reveal !== approach.state.reveal) { approach.state.reveal = reveal; approach.request(); }
     }
   }
   updateServices();
   /* Mark the section that crosses the middle of the screen; only touch the DOM when it changes. */
-  let current = null;
+  let current = pageLink;
   for (const item of spyLinks) {
     if (item.section.getBoundingClientRect().top <= viewport * .45) current = item.link;
   }

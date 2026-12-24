@@ -184,13 +184,13 @@ class Field {
     }
   }
   /* All strands except the thread. */
-  strands(c, steps, limit) {
+  strands(c, steps, limit, hair = 1) {
     c.save();
     c.beginPath();
     c.rect(0, 0, this.w, limit);
     c.clip();
     c.lineJoin = c.lineCap = 'round';
-    c.lineWidth = 1;
+    c.lineWidth = hair;
     c.strokeStyle = this.line;
     if (this.glow) c.globalCompositeOperation = 'lighter';
     /* In order, the hero's strands lie on top of each other and become the faint column lines below. */
@@ -229,6 +229,8 @@ class Field {
     const steps = { hero: PER < 13 ? 110 : 150, approach: PER < 13 ? 180 : 240 }[this.kinds[0]] || 84;
     /* Below `limit` only the thread is visible: strands there are neither drawn nor masked. */
     const limit = Math.min(h, this.limit || h);
+    /* Strokes of exactly one pixel can show dots at their joints when the graphics card draws them. */
+    const hair = coarse || ratio > 1 ? 1 : 1.05;
     c.setTransform(ratio, 0, 0, ratio, 0, 0);
     c.clearRect(0, 0, w, h);
     if (this.hold) {
@@ -237,14 +239,14 @@ class Field {
         this.layer = Object.assign(document.createElement('canvas'), { width, height: Math.ceil(limit * ratio) });
         const layer = this.layer.getContext('2d');
         layer.setTransform(ratio, 0, 0, ratio, 0, 0);
-        this.strands(layer, steps, limit);
+        this.strands(layer, steps, limit, hair);
       }
       c.globalAlpha = this.hold;
       c.drawImage(this.layer, 0, 0, this.layer.width / ratio, this.layer.height / ratio);
       c.globalAlpha = 1;
     } else {
       this.layer = null;
-      this.strands(c, steps, limit);
+      this.strands(c, steps, limit, hair);
     }
     c.lineJoin = c.lineCap = 'round';
     c.lineWidth = w < 700 ? 2 : 2.5;

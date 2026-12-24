@@ -102,7 +102,7 @@ ul, ol { list-style: none; padding: 0; }
 img, svg, canvas { display: block; max-width: 100%; }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .28em; }
 a:hover { text-decoration-color: var(--thread); text-decoration-thickness: 2px; }
-a[href^="tel:"] { white-space: nowrap; }
+a[href^="tel:"], a[href^="mailto:"] { white-space: nowrap; }
 address { font-style: normal; }
 button { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
@@ -137,6 +137,8 @@ h1, h2, .display, .lockup {
 }
 em { font-style: normal; font-stretch: var(--wide); letter-spacing: -.038em; }
 h1:not(.lockup) em, h2 em { display: inline-block; }
+/* Firefox balances headlines of two widths badly; there the lines simply fill up. */
+@supports (-moz-appearance: none) { :is(h1, h2, .display):has(em) { text-wrap: wrap; } }
 h1 { font-size: clamp(2.5rem, 6vw, 5rem); }
 h2 { font-size: clamp(2.125rem, 3.9vw, 3.625rem); line-height: 1.02; }
 h3 { font-size: 1.375rem; line-height: 1.25; }
@@ -283,7 +285,8 @@ main section > .wrap, .services-pin > .wrap { padding-block: var(--space); }
   .menu-toggle span::before { content: ""; transform: translateY(8px); }
   .menu-open .menu-toggle span { transform: rotate(45deg); }
   .menu-open .menu-toggle span::before { transform: rotate(-90deg); }
-  .menu-locked, .menu-locked body { overflow: hidden; }
+  /* Not on body: it would become a scroll container of its own and take the sticky header with it. */
+  .menu-locked { overflow: hidden; }
   .js .nav {
     position: fixed;
     inset: var(--bar) 0 0;
@@ -507,7 +510,7 @@ main section > .wrap, .services-pin > .wrap { padding-block: var(--space); }
 .contact-name { display: flex; align-items: center; gap: 1rem; }
 .contact-name img { width: 4.5rem; height: 4.5rem; }
 .contact-name .lockup { font-size: 1.75rem; }
-.contact-name p { font-size: .9375rem; line-height: 1.35; margin-top: .25rem; }
+.contact-name p { font-size: .9375rem; line-height: 1.35; margin-top: .25rem; text-wrap: wrap; }
 .contact-person ul { margin-top: 1.25rem; }
 .contact-person li { border-top: 1px solid #0a123659; }
 .contact-person li:last-child { border-bottom: 1px solid #0a123659; }
@@ -681,7 +684,12 @@ main section > .wrap, .services-pin > .wrap { padding-block: var(--space); }
 }
 @media (forced-colors: active) {
   .button { border-color: ButtonText; }
-  .field { display: none; }
+  .field { display: none !important; }
+  /* Here every line of text sits on a solid ground and must not reach into the line above. */
+  :is(h1, h2, h3, .display, .lockup) { line-height: 1.25 !important; }
+  .menu-toggle span, .menu-toggle span::before, .faq summary i::before, .faq summary i::after, .faq details[open] summary i::after { background: ButtonText; }
+  .nav-link { border-color: Canvas; }
+  .nav-link.active { border-bottom-color: Highlight; }
 }
 @media print {
   .site-header, .quick-contact, .field, .consent, .site-footer nav, .skip-link { display: none !important; }

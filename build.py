@@ -59,6 +59,11 @@ def e(s):
     return escape(str(s), quote=True)
 
 
+def dotted(s):
+    """A separator dot stays at the end of its line and never starts the next one."""
+    return e(s).replace(" · ", "&nbsp;· ")
+
+
 def rich(s):
     """Escape a headline and turn *marked* phrases into the wide setting."""
     return re.sub(r"\*(.+?)\*", r"<em>\1</em>", e(s))
@@ -434,7 +439,6 @@ def head(L, *, path, alt_path, title, description, graph, image=None, indexed=Tr
 <link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="{asset('gl-sans.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{asset('site.css')}">
-<script src="{asset('site.js')}" defer></script>
 {jsonld(graph)}
 </head>
 """
@@ -486,6 +490,7 @@ def footer(L):
 <p>{e(ui['consent_text'])} <a href="{paths['privacy']}">{e(ui['consent_more'])}</a></p>
 <div class="consent-actions"><button type="button" data-consent="denied">{e(ui['consent_decline'])}</button><button type="button" data-consent="granted">{e(ui['consent_accept'])}</button></div>
 </div>"""
+    # The script comes last and is not deferred: Safari runs deferred scripts before the stylesheet has arrived.
     return f"""<footer class="site-footer ink"><div class="wrap">
 <div class="footer-grid">
 <p class="footer-brand lockup">{lockup(SITE['name'])}</p>
@@ -496,6 +501,7 @@ def footer(L):
 <div class="footer-bottom"><span>© {CHANGED[:4]} {e(SITE['name'])}. {e(ui['rights'])}</span>
 <nav aria-label="{e(ui['legal_nav'])}"><a href="{paths['home']}#faq">{e(ui['faq'])}</a><a href="{paths['imprint']}">{e(ui['imprint'])}</a><a href="{paths['privacy']}">{e(ui['privacy'])}</a>{settings}</nav></div>
 </div></footer>{consent}
+<script src="{asset('site.js')}"></script>
 </body>
 </html>
 """
@@ -551,7 +557,7 @@ def person_cards(L, level="h3"):
         cards.append(f"""<article class="person" id="{p['id']}">
 <a class="person-photo" href="{href}" tabindex="-1" aria-hidden="true">{portrait(L, p, "(max-width: 48rem) 100vw, 30vw")}</a>
 <{level} class="lockup"><a href="{href}">{lockup(p['name'])}</a></{level}>
-<p class="role">{e(t['role'])}</p>
+<p class="role">{dotted(t['role'])}</p>
 <p>{e(t['bio'])}</p>
 <p class="person-links"><a href="{href}">{e(ui['profile'])}<span class="sr-only">: {e(p['name'])}</span></a><a href="#contact-{p['id']}">{e(ui['contact'])}<span class="sr-only">: {e(p['name'])}</span></a><a href="{p['linkedin']}" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only">: {e(p['name'])}</span></a></p>
 </article>""")
@@ -562,7 +568,7 @@ def contact_section(L, title=None, lead=None):
     ui, people = L["ui"], []
     for p in SITE["people"]:
         people.append(f"""<article class="contact-person" id="contact-{p['id']}">
-<div class="contact-name">{avatar(p)}<div><h3 class="lockup">{lockup(p['name'])}</h3><p>{e(L['people'][p['id']]['role'])}</p></div></div>
+<div class="contact-name">{avatar(p)}<div><h3 class="lockup">{lockup(p['name'])}</h3><p>{'<br>'.join(e(x) for x in L['people'][p['id']]['role'].split(' · '))}</p></div></div>
 <ul>
 <li><a href="tel:{p['phone']}">{ICON['phone']}<span>{p['phone_display']}</span></a></li>
 <li><a href="mailto:{p['email']}">{ICON['mail']}<span>{p['email']}</span></a></li>
@@ -595,7 +601,7 @@ def breadcrumbs_html(L, crumbs):
 def big_links(items):
     """items: (href, name, note)"""
     return '<ul class="big-links">' + "".join(
-        f'<li><a href="{href}"><span class="lockup">{lockup(name)}</span><span class="note">{e(note)}</span>{ICON["arrow"]}</a></li>'
+        f'<li><a href="{href}"><span class="lockup">{lockup(name)}</span><span class="note">{dotted(note)}</span>{ICON["arrow"]}</a></li>'
         for href, name, note in items
     ) + "</ul>"
 
@@ -634,18 +640,19 @@ def page_home(L):
 <div class="service-columns"><p>{e(s['summary'])}</p><div><ul class="points">{points}</ul>{button(service_path(L, sid), f"{ui['more']} {s['name']}")}</div></div>
 </article>""")
     sectors = "".join(
-        f'<li class="sector"><h3>{e(s["title"])}</h3><p>{e(s["text"])}</p><div>{sector_glyph(i)}<p class="note">{e(s["tags"])}</p></div></li>'
+        f'<li class="sector"><h3>{e(s["title"])}</h3><p>{e(s["text"])}</p><div>{sector_glyph(i)}<p class="note">{dotted(s["tags"])}</p></div></li>'
         for i, s in enumerate(L["sectors"])
     )
     steps = "".join(f'<li><h3>{e(s["title"])}</h3><p>{e(s["text"])}</p></li>' for s in H["approach_steps"])
     principles = "".join(f'<li><h3>{e(p["title"])}</h3><p>{e(p["text"])}</p></li>' for p in H["principles"])
     names = " &amp; ".join(e(p["name"]) for p in SITE["people"])
+    summary = [(k, ", ".join(e(x).replace(" ", "&nbsp;") for x in v.split(", ")) if k == ui["fact_services"] else e(v)) for k, v in key_facts(L)]
 
     body = f"""<main id="main">
 <section class="hero ink" id="top" aria-labelledby="hero-title">
 {field('hero', 'hero-field')}
 <div class="wrap hero-content">
-<h1 id="hero-title"><span class="hero-kicker">{e(H['h1_kicker'])}</span> <span class="hero-a">{e(H['h1_a'])}</span> <span class="hero-b">{e(H['h1_b'])}</span></h1>
+<h1 id="hero-title"><span class="hero-kicker">{dotted(H['h1_kicker'])}</span> <span class="hero-a">{e(H['h1_a'])}</span> <span class="hero-b">{e(H['h1_b'])}</span></h1>
 <div class="grid hero-row"><p class="hero-intro">{e(H['intro'])}</p>
 <div class="hero-actions">{button('#contact', H['cta_primary'], 'button-thread')}<a class="text-link" href="#services">{e(H['cta_secondary'])}</a></div>
 <a class="hero-people" href="#contact"><span class="avatars">{''.join(avatar(p, lazy=False) for p in SITE['people'])}</span><span><strong>{names}</strong> <span>{e(ui['your_contacts'])}</span></span></a></div>
@@ -688,7 +695,7 @@ def page_home(L):
 </section>
 
 <section class="questions" id="faq" aria-labelledby="faq-title"><div class="wrap ruled grid">
-<div class="column-head"><h2 id="faq-title">{rich(H['faq_title'])}</h2>{facts([(k, e(v)) for k, v in key_facts(L)], 'facts key-facts')}</div>
+<div class="column-head"><h2 id="faq-title">{rich(H['faq_title'])}</h2>{facts(summary, 'facts key-facts')}</div>
 {disclosures(H['faq'], 'faq')}
 </div></section>
 {contact_section(L, H['contact_title'], H['contact_lead'])}</main>
@@ -841,9 +848,9 @@ def page_person(L, p):
         breadcrumb_ld(url, crumbs),
     ]
     rows = [
-        (ui["fact_role"], e(t["role"])),
+        (ui["fact_role"], dotted(t["role"])),
         (ui["fact_company"], f'<a href="{paths["home"]}">{e(SITE["name"])}</a>, {e(SITE["city"][L["lang"]])}'),
-        (ui["fact_focus"], e(t["tags"])),
+        (ui["fact_focus"], dotted(t["tags"])),
         (ui["fact_languages"], e(ui["languages_value"])),
         (ui["contact"], f'<a href="mailto:{p["email"]}">{p["email"]}</a><br><a href="tel:{p["phone"]}">{p["phone_display"]}</a>'),
         ("LinkedIn", f'<a href="{p["linkedin"]}" target="_blank" rel="noopener noreferrer me">{e(p["linkedin"].split("//www.")[1].rstrip("/"))}</a>'),
@@ -853,7 +860,7 @@ def page_person(L, p):
 <section class="profile ink" aria-labelledby="page-title"><div class="wrap grid">
 <div class="profile-text">{breadcrumbs_html(L, crumbs)}
 <h1 class="display lockup" id="page-title">{lockup(p['name'])}</h1>
-<p class="tagline">{e(t['role'])}</p>
+<p class="tagline">{dotted(t['role'])}</p>
 <div class="hero-actions">{button(f"#contact-{p['id']}", ui['get_in_touch'], 'button-thread')}<a class="text-link" href="/vcard/{p['id']}.vcf" download="{p['id']}.vcf">{e(ui['save_contact'])}</a></div></div>
 <div class="profile-photo">{portrait(L, p, "(max-width: 48rem) 100vw, 34vw", eager=True)}</div>
 </div></section>
@@ -875,6 +882,7 @@ def legal_page(L, *, key, title, description, h1, inner):
     path, alt = paths[key], other(L)["paths"][key]
     url = f"{D}{path}"
     inner = re.sub(r"(§|Art\.|Abs\.|lit\.) (?=\w)", r"\1&nbsp;", inner)  # references stay on one line
+    inner = re.sub(r'(?<![\w.:>"])([\w.]+@[\w.-]+\w)', r'<a href="mailto:\1">\1</a>', inner)
     crumbs = [(ui["home"], paths["home"]), (ui[key], path)]
     graph = [org_ld(L), website_ld(), webpage_ld(L, url, title, description, og_image("home", L), breadcrumb={"@id": f"{url}#breadcrumb"}), breadcrumb_ld(url, crumbs)]
     body = f"""<main id="main" class="legal"><div class="wrap ruled grid">
@@ -917,7 +925,9 @@ def privacy_sections(L):
 def page_privacy(L):
     P = L["privacy"]
     inner = "".join(f"<h2>{e(h)}</h2>" + "".join(f"<p>{e(p)}</p>" for p in ps) for h, ps in privacy_sections(L))
-    inner += f'<p class="note">{e(P["updated"])}: {P["updated_on"]}</p>'
+    day = datetime.date.fromisoformat(P["updated_on"])
+    shown = f"{day.day}.{day.month}.{day.year}" if L["lang"] == "de" else f"{day.day} {day:%B} {day.year}"
+    inner += f'<p class="note">{e(P["updated"])}: <time datetime="{day}">{shown}</time></p>'
     return legal_page(L, key="privacy", title=P["title"], description=P["description"], h1=P["h1"], inner=inner)
 
 

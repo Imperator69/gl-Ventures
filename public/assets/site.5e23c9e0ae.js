@@ -160,13 +160,13 @@ if (i) c.lineTo(x, y); else c.moveTo(x, y);
 if (i >= end) return;
 }
 }
-strands(c, steps, limit) {
+strands(c, steps, limit, hair = 1) {
 c.save();
 c.beginPath();
 c.rect(0, 0, this.w, limit);
 c.clip();
 c.lineJoin = c.lineCap = 'round';
-c.lineWidth = 1;
+c.lineWidth = hair;
 c.strokeStyle = this.line;
 if (this.glow) c.globalCompositeOperation = 'lighter';
 const alpha = this.alpha * (1 - .955 * smooth(.4, 1, this.state.order));
@@ -200,6 +200,7 @@ const width = Math.round(w * ratio), height = Math.round(h * ratio);
 if (canvas.width !== width || canvas.height !== height) { canvas.width = width; canvas.height = height; }
 const steps = { hero: PER < 13 ? 110 : 150, approach: PER < 13 ? 180 : 240 }[this.kinds[0]] || 84;
 const limit = Math.min(h, this.limit || h);
+const hair = coarse || ratio > 1 ? 1 : 1.05;
 c.setTransform(ratio, 0, 0, ratio, 0, 0);
 c.clearRect(0, 0, w, h);
 if (this.hold) {
@@ -207,14 +208,14 @@ if (!this.layer) {
 this.layer = Object.assign(document.createElement('canvas'), { width, height: Math.ceil(limit * ratio) });
 const layer = this.layer.getContext('2d');
 layer.setTransform(ratio, 0, 0, ratio, 0, 0);
-this.strands(layer, steps, limit);
+this.strands(layer, steps, limit, hair);
 }
 c.globalAlpha = this.hold;
 c.drawImage(this.layer, 0, 0, this.layer.width / ratio, this.layer.height / ratio);
 c.globalAlpha = 1;
 } else {
 this.layer = null;
-this.strands(c, steps, limit);
+this.strands(c, steps, limit, hair);
 }
 c.lineJoin = c.lineCap = 'round';
 c.lineWidth = w < 700 ? 2 : 2.5;
@@ -489,7 +490,8 @@ const contact = document.getElementById('contact');
 const spyLinks = [...nav.querySelectorAll('a[href^="#"]')]
 .map(link => ({ link, section: document.querySelector(link.getAttribute('href')) }))
 .filter(item => item.section);
-let activeLink = null;
+const pageLink = nav.querySelector('.active');
+let activeLink = pageLink;
 let ticking = false;
 const travel = (y, from, to) => clamp((window.innerHeight * from - y) / (window.innerHeight * (from - to)), 0, 1);
 function onScroll() {
@@ -503,12 +505,12 @@ if (Math.abs(order - hero.state.order) > .0005) { hero.state.order = order; hero
 }
 if (thread) thread.style.setProperty('--p', travel(threaded.getBoundingClientRect().bottom, 1.35, .5).toFixed(4));
 if (approach) {
-const reveal = travel(approach.canvas.getBoundingClientRect().top, .95, .28);
+const reveal = travel(approach.canvas.getBoundingClientRect().top, .95, .42);
 if (reveal !== approach.state.reveal) { approach.state.reveal = reveal; approach.request(); }
 }
 }
 updateServices();
-let current = null;
+let current = pageLink;
 for (const item of spyLinks) {
 if (item.section.getBoundingClientRect().top <= viewport * .45) current = item.link;
 }
