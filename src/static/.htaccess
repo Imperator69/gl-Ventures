@@ -17,6 +17,14 @@ DirectoryIndex index.html index.php
   RewriteCond %{HTTP_HOST} ^www\.gl-ventures\.at$ [NC]
   RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html[\s?] [NC]
   RewriteRule ^ /%1 [L,R=301]
+  # AI agents that ask for Markdown get the Markdown version of the page (index.md next to index.html).
+  RewriteCond %{HTTP_HOST} ^www\.gl-ventures\.at$ [NC]
+  RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+  RewriteCond %{REQUEST_FILENAME}index.md -f
+  RewriteRule ^(.*/)?$ %{REQUEST_URI}index.md [L]
+  # PAGE: address of the page a Markdown file belongs to, for its canonical link below.
+  RewriteCond %{HTTP_HOST} ^www\.gl-ventures\.at$ [NC]
+  RewriteRule ^(.*/)?index\.md$ - [E=PAGE:/$1]
 </IfModule>
 
 # Dotfiles (deploy sync state, .git, editor leftovers) are never public; /.well-known/ stays reachable.
@@ -39,13 +47,24 @@ DirectoryIndex index.html index.php
   <IfModule mod_headers.c>
     Header always set X-Frame-Options "DENY"
     Header always set Cross-Origin-Opener-Policy "same-origin"
-    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()"
-    Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; frame-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"
-    # Pages: always revalidate. Styles and scripts carry a content hash (?v=) and fonts
-    # never change: one year. Images keep their name when replaced: one week.
-    Header set Cache-Control "public, max-age=0, must-revalidate" "expr=%{REQUEST_URI} !~ /\.(css|js|woff2|webp|png|jpg|svg|ico)$/"
-    Header set Cache-Control "public, max-age=604800" "expr=%{REQUEST_URI} =~ /\.(css|js|webp|png|jpg|svg|ico)$/"
-    Header set Cache-Control "public, max-age=31536000, immutable" "expr=%{REQUEST_URI} =~ /\.woff2$/ || %{QUERY_STRING} =~ /^v=[0-9a-f]+$/"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+    # Nothing is allowed by default; build.py extends or tightens this line depending on SITE["tracking"].
+    Header always set Content-Security-Policy "default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests"
+    # Other websites may show our images (link previews, search results), nothing else.
+    Header always set Cross-Origin-Resource-Policy "same-origin"
+    Header always set Cross-Origin-Resource-Policy "cross-origin" "expr=%{REQUEST_URI} =~ /\.(webp|png|jpg|svg|ico)$/"
+
+    # Pages: always revalidate. Files with a content hash in their name never change: one year.
+    # Icons keep their name when replaced: one day.
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+    Header set Cache-Control "public, max-age=86400" "expr=%{REQUEST_URI} =~ /\.(png|svg|ico)$/"
+    Header set Cache-Control "public, max-age=31536000, immutable" "expr=%{REQUEST_URI} =~ /\.[0-9a-f]{10}\.[a-z0-9]+$/"
+
+    # The same address answers with HTML or Markdown, depending on what was asked for.
+    Header merge Vary "Accept" "expr=%{REQUEST_URI} =~ m#(/|\.html|\.md)$#"
+    Header set Link "<https://www.gl-ventures.at%{PAGE}e>; rel=\"canonical\"" env=PAGE
+    # Chromium browsers load a page as soon as the pointer rests on its link.
+    Header set Speculation-Rules "\"/speculation-rules.json\"" "expr=%{REQUEST_URI} =~ m#(/|\.html)$#"
   </IfModule>
 </If>
 
@@ -54,12 +73,16 @@ DirectoryIndex index.html index.php
   AddType image/webp .webp
   AddType font/woff2 .woff2
   AddType text/vcard .vcf
-  AddCharset utf-8 .html .css .js .txt .xml .webmanifest .vcf
+  AddType text/markdown .md
+  AddCharset utf-8 .html .css .js .txt .xml .webmanifest .vcf .md
 </IfModule>
+<Files "speculation-rules.json">
+  ForceType application/speculationrules+json
+</Files>
 
 <IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml text/javascript application/javascript application/json application/xml application/manifest+json image/svg+xml
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/markdown text/vcard text/xml text/javascript application/javascript application/json application/xml application/manifest+json image/svg+xml
 </IfModule>
 <IfModule mod_brotli.c>
-  AddOutputFilterByType BROTLI_COMPRESS text/html text/css text/plain text/xml text/javascript application/javascript application/json application/xml application/manifest+json image/svg+xml
+  AddOutputFilterByType BROTLI_COMPRESS text/html text/css text/plain text/markdown text/vcard text/xml text/javascript application/javascript application/json application/xml application/manifest+json image/svg+xml
 </IfModule>

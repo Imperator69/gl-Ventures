@@ -1,287 +1,889 @@
-# GL Ventures (DE)
+# GL Ventures · Strategieberatung und Venture Building in Wien
+
+URL: https://www.gl-ventures.at/  
+Stand: 2026-12-24
+
+> Komplexe Vorhaben. Klare Umsetzung.
 
 GL Ventures verbindet komplexe Dienstleistungen, strategische Beratung und Venture Building. Wir begleiten Unternehmen, Investoren und öffentliche Stakeholder: von Wien aus, mit internationalem Blick.
 
-## Drei Perspektiven. Ein Ansprechpartner.
-Viele Vorhaben scheitern nicht an der Idee, sondern an der Abstimmung zwischen den Beteiligten. Wir kennen die Perspektiven aller Seiten und bringen sie zusammen.
-- Unternehmen: Für Geschäftsführung und Management, die ein anspruchsvolles Projekt umsetzen, ein neues Geschäftsfeld bewerten oder wachsen wollen.
-- Investoren: Für Kapitalgeber, die belastbare Business Cases, eine klare Partnerstruktur und jemanden brauchen, der die Umsetzung koordiniert.
-- Öffentliche Stakeholder: Für öffentliche Akteure, die mit Unternehmen und Partnern kooperieren und dabei unterschiedliche Interessen zusammenführen müssen.
+Komplexe Vorhaben brauchen einen roten Faden. Wir halten ihn: von der ersten Entscheidung bis zur Umsetzung, über Fachgebiete, Organisationen und Länder hinweg.
 
-## Complex Services: Wir machen anspruchsvolle Vorhaben umsetzbar.
-URL: https://www.gl-ventures.at/leistungen/complex-services/
+## GL Ventures auf einen Blick.
+
+- Leistungen: Complex Services, Strategic Advisory, Venture Building
+- Für wen: Unternehmen, Investoren, öffentliche Stakeholder
+- Kompetenzfelder: Defense, Energy, Innovation, Blockchain, Digitalisierung
+- Partner: Dominik Lerch, Gianluca Graf
+- Standort: Wollzeile 18/10, 1010 Wien, Österreich
+- Sprachen: Deutsch, Englisch
+
+## Drei Perspektiven. Ein Ansprechpartner.
+
+Bei komplexen Vorhaben sieht jeder Beteiligte einen anderen Ausschnitt. Wir kennen die Perspektiven aller Seiten und bringen sie zusammen.
+
+- **Unternehmen:** Für Geschäftsführung und Management, die ein anspruchsvolles Projekt umsetzen, ein neues Geschäftsfeld bewerten oder wachsen wollen.
+- **Investoren:** Für Kapitalgeber, die belastbare Business Cases, eine klare Partnerstruktur und jemanden brauchen, der die Umsetzung koordiniert.
+- **Öffentliche Stakeholder:** Für öffentliche Akteure, die mit Unternehmen und Partnern kooperieren und dabei unterschiedliche Interessen zusammenführen müssen.
+
+## Leistungen
+
+Drei Leistungen, die einzeln funktionieren und ineinandergreifen, wenn das Vorhaben es verlangt.
+
+### [Complex Services](https://www.gl-ventures.at/leistungen/complex-services/)
 
 Complex Services bündeln Projektentwicklung, Partnerkoordination und operative Umsetzung. GL Ventures strukturiert anspruchsvolle Aufgaben und koordiniert die Beteiligten über Fachgebiete, Organisationen und Länder hinweg.
 
-- Projektentwicklung & Steuerung: Wir übersetzen ein anspruchsvolles Ziel in einen belastbaren Plan: Arbeitspakete, Verantwortlichkeiten, Budgets und Meilensteine. Anschließend koordinieren wir die Beteiligten und halten die Umsetzung auf Kurs.
-- Partner & Stakeholder: Wir identifizieren geeignete Partner, strukturieren die Zusammenarbeit und koordinieren die Interessen von Unternehmen, Investoren und öffentlichen Akteuren. Für klare Entscheidungen und tragfähige Kooperationen.
-- Internationale Vorhaben: Wir begleiten den Aufbau grenzüberschreitender Kooperationen und Geschäftsaktivitäten: von der Markt- und Partnerauswahl bis zur Abstimmung der operativen Umsetzung mit lokalen Ansprechpartnern.
-- Operative Umsetzung: Wir übernehmen definierte Aufgabenpakete und koordinieren externe Spezialisten. Dazu gehören Projektorganisation, die Begleitung von Standort- und Genehmigungsprozessen sowie die Vorbereitung fundierter Managemententscheidungen.
+- Projektentwicklung & Steuerung
+- Partner & Stakeholder
+- Internationale Vorhaben
+- Operative Umsetzung
+
+### [Strategic Advisory](https://www.gl-ventures.at/leistungen/strategic-advisory/)
+
+Strategic Advisory schafft fundierte Entscheidungsgrundlagen für Wachstum, Positionierung und neue Geschäftsfelder. GL Ventures verbindet Markt- und Geschäftsmodellperspektive mit konkreten Prioritäten, Business Cases und einer umsetzbaren Roadmap.
+
+- Positionierung & Geschäftsstrategie
+- Wachstum & Marktzugang
+- Business Cases & Entscheidungen
+- Governance & Roadmap
+
+### [Venture Building](https://www.gl-ventures.at/leistungen/venture-building/)
+
+Venture Building verbindet die Entwicklung eines Geschäftsmodells mit dem Aufbau des Unternehmens. GL Ventures begleitet Geschäftsidee, Business Case, Partnerstruktur, Governance, Finanzierungsvorbereitung und operative Umsetzung.
+
+- Idee & Marktvalidierung
+- Geschäftsmodell & Business Case
+- Partnerstruktur & Aufbau
+- Markteintritt & Umsetzung
+
+## Team
+
+GL Ventures ist eine Boutique Advisory aus Wien. Dominik Lerch und Gianluca Graf verbinden Unternehmertum und internationale Venture-, Energie- und Technologieerfahrung mit persönlichem Engagement in der Umsetzung.
+
+- **[Dominik Lerch](https://www.gl-ventures.at/team/dominik-lerch/)**, Managing Partner · Strategy & Venture Building. Unternehmer, Company Builder und Stratege mit Investorenblick: erfahren im Aufbau, Wachstum und Exit von Unternehmen und dort stark, wo Technologie, Kapital, Innovation und komplexe Geschäftsmodelle zusammenkommen.
+- **[Gianluca Graf](https://www.gl-ventures.at/team/gianluca-graf/)**, Managing Partner · Ventures & Operations. Verbindet internationale Venture- und Energieerfahrung mit Business Development, Verhandlungsführung und dem Aufbau strategischer Partnerschaften. Übernimmt Verantwortung im operativen Geschäft und begleitet die Umsetzung.
+
+## Kompetenzfelder
+
+Unsere Leistungen verbinden wir mit Erfahrung in Defense, Energy, Innovation, Blockchain und Digitalisierung.
+
+- **Defense:** Strategische Entwicklung und Marktzugang für Defense- und Dual-Use-Initiativen. Wir verbinden Technologie, industrielle Partner und relevante Stakeholder. (Dual Use · Partnerschaften · Marktzugang)
+- **Energy:** Neue Geschäftsmodelle und Partnerschaften für Energie und Infrastruktur. Von der strategischen Einordnung bis zur Entwicklung konkreter Projekte. (Energie · Infrastruktur · Business Development)
+- **Innovation:** Wir machen aus technologischen Möglichkeiten tragfähige Geschäftsmodelle: mit klarer Positionierung, belastbaren Business Cases und einem Weg in den Markt. (Geschäftsmodelle · Roadmaps · Kommerzialisierung)
+- **Blockchain:** Blockchain, Tokenisierung und Web3 mit wirtschaftlichem Zweck. Wir bewerten Anwendungen und entwickeln daraus sinnvolle Geschäfts- und Kooperationsmodelle. (Tokenisierung · Web3 · Geschäftsmodelle)
+- **Digitalisierung:** Digitale Transformation, die beim Geschäft ansetzt. Wir verbinden Prozesse, Technologie und Organisation zu einer umsetzbaren Entwicklungsagenda. (Prozesse · Technologie · Transformation)
+
+## Arbeitsweise
+
+1. **Verstehen:** Ziel, Rahmenbedingungen und entscheidende Fragen auf den Punkt bringen.
+2. **Strukturieren:** Den richtigen Weg, die passenden Partner und klare Verantwortung festlegen.
+3. **Umsetzen:** Entscheidungen vorbereiten, Beteiligte koordinieren und Fortschritt schaffen.
+
+- **Persönliche Verantwortung:** Die Partner arbeiten selbst an Ihrem Vorhaben. Kein Weiterreichen an wechselnde Teams.
+- **Strategie und Umsetzung:** Wir bleiben nicht beim Konzept stehen, sondern übernehmen definierte Aufgaben in der Umsetzung.
+- **International:** Grenzüberschreitende Vorhaben und Zusammenarbeit auf Deutsch oder Englisch.
+
+## FAQ
+
+### Was macht GL Ventures?
+
+GL Ventures bietet Complex Services, Strategic Advisory und Venture Building. Wir begleiten Unternehmen, Investoren und öffentliche Stakeholder bei komplexen Projekten, strategischen Entscheidungen und dem Aufbau neuer Unternehmen.
+
+### Ist GL Ventures ein Investmentfonds?
+
+Nein. GL Ventures ist eine Boutique Advisory mit Sitz in Wien und nicht zu verwechseln mit gleichnamigen Venture-Capital-Firmen in anderen Ländern. Wir steuern Vorhaben, beraten bei strategischen Entscheidungen und bauen Unternehmen mit auf.
+
+### Wie unterscheiden sich die drei Leistungen?
+
+Complex Services konzentrieren sich auf die Steuerung und Umsetzung anspruchsvoller Vorhaben. Strategic Advisory schafft die Grundlage für strategische Entscheidungen. Venture Building verbindet Geschäftsmodellentwicklung mit dem Aufbau eines Unternehmens. Je nach Vorhaben greifen die Leistungen ineinander.
+
+### Für wen arbeitet GL Ventures?
+
+Für Unternehmen, Investoren und öffentliche Stakeholder. Typische Ansprechpartner sind Geschäftsführung, Management und Kapitalgeber, die ein komplexes Vorhaben strukturieren, eine strategische Entscheidung vorbereiten oder ein neues Unternehmen aufbauen.
+
+### In welchen Branchen ist GL Ventures tätig?
+
+Unsere Kompetenzfelder sind Defense und Dual Use, Energie und Infrastruktur, Innovation und Kommerzialisierung von Technologie, Blockchain und Tokenisierung sowie Digitalisierung.
+
+### Übernimmt GL Ventures auch die operative Umsetzung?
+
+Ja. Wir übernehmen definierte Aufgabenpakete, koordinieren externe Spezialisten und begleiten unter anderem Projektorganisation, Standort- und Genehmigungsprozesse sowie die Vorbereitung von Managemententscheidungen.
+
+### Wer steht hinter GL Ventures?
+
+GL Ventures wird von den Managing Partnern Dominik Lerch (Strategy & Venture Building) und Gianluca Graf (Ventures & Operations) geführt. Beide arbeiten persönlich an den Vorhaben ihrer Kunden.
+
+### Was ist der Unterschied zwischen Strategieberatung und Venture Building?
+
+Strategieberatung (Strategic Advisory) schafft die Entscheidungsgrundlage: Positionierung, Business Case und Roadmap. Venture Building geht weiter und baut das Unternehmen selbst mit auf, von der Validierung der Geschäftsidee über Partnerstruktur und Finanzierungsvorbereitung bis zum Markteintritt.
+
+### Wo ist GL Ventures tätig?
+
+GL Ventures hat seinen Standort in der Wollzeile 18/10, 1010 Wien, Österreich. Wir begleiten auch internationale und grenzüberschreitende Vorhaben. Die Zusammenarbeit kann auf Deutsch oder Englisch erfolgen.
+
+### Wie beginnt die Zusammenarbeit?
+
+Kontaktieren Sie Dominik Lerch oder Gianluca Graf per E-Mail oder Telefon. Im ersten Gespräch klären wir Ziel, Rahmenbedingungen und Unterstützungsbedarf. Daraus leiten wir den passenden Leistungsumfang und die nächsten Schritte ab.
+
+## Kontakt
+
+GL Ventures, Wollzeile 18/10, 1010 Wien, Österreich
+
+- Dominik Lerch, Managing Partner · Strategy & Venture Building: lerch@gl-ventures.at, +43 664 621 4729, [vCard](https://www.gl-ventures.at/vcard/dominik-lerch.vcf), [LinkedIn](https://www.linkedin.com/in/lerchd/)
+- Gianluca Graf, Managing Partner · Ventures & Operations: graf@gl-ventures.at, +43 660 646 3329, [vCard](https://www.gl-ventures.at/vcard/gianluca-graf.vcf), [LinkedIn](https://www.linkedin.com/in/gianluca-graf-2723a4242/)
+
+---
+
+# GL Ventures: Unsere Leistungen
+
+URL: https://www.gl-ventures.at/leistungen/  
+Stand: 2026-12-24
+
+Drei Leistungen, die einzeln funktionieren und ineinandergreifen, wenn das Vorhaben es verlangt.
+
+## Welche Leistung passt wann?
+
+Die drei Leistungen im direkten Vergleich. Trifft mehr als eine Spalte zu, kombinieren wir sie.
+
+|  | [Complex Services](https://www.gl-ventures.at/leistungen/complex-services/) | [Strategic Advisory](https://www.gl-ventures.at/leistungen/strategic-advisory/) | [Venture Building](https://www.gl-ventures.at/leistungen/venture-building/) |
+|---|---|---|---|
+| Leistungen | Wir machen anspruchsvolle Vorhaben umsetzbar. | Klarheit für die nächste unternehmerische Entscheidung. | Von der Geschäftsidee zum tragfähigen Unternehmen. |
+| Typische Ausgangslagen | Ein Vorhaben betrifft mehrere Organisationen, Fachbereiche oder Länder und braucht eine zentrale Koordination.<br>Das Ziel steht fest, aber Plan, Verantwortlichkeiten, Budgets und Meilensteine sind noch offen.<br>Partner, Investoren und öffentliche Stellen verfolgen unterschiedliche Interessen, die zusammengeführt werden müssen.<br>Standort-, Genehmigungs- oder Abstimmungsprozesse binden interne Ressourcen, die an anderer Stelle gebraucht werden. | Ein neues Geschäftsfeld oder ein neuer Markt soll bewertet werden, bevor Ressourcen gebunden werden.<br>Mehrere Wachstumsoptionen konkurrieren um Budget und Aufmerksamkeit.<br>Positionierung und Wertangebot sind unscharf geworden.<br>Eine Entscheidung braucht einen belastbaren Business Case für Management, Gremien oder Investoren. | Eine Geschäftsidee ist vielversprechend, aber Markt und Annahmen sind noch nicht geprüft.<br>Eine Technologie soll in ein tragfähiges Geschäftsmodell übersetzt werden.<br>Ein neues Geschäft soll als eigenständiges Unternehmen mit Partnern aufgebaut werden.<br>Finanzierungsgespräche stehen an und brauchen einen belastbaren Business Case. |
+| Das übernehmen wir | Projektentwicklung & Steuerung<br>Partner & Stakeholder<br>Internationale Vorhaben<br>Operative Umsetzung | Positionierung & Geschäftsstrategie<br>Wachstum & Marktzugang<br>Business Cases & Entscheidungen<br>Governance & Roadmap | Idee & Marktvalidierung<br>Geschäftsmodell & Business Case<br>Partnerstruktur & Aufbau<br>Markteintritt & Umsetzung |
+| Das erhalten Sie | Belastbarer Projektplan<br>Klare Partnerstruktur<br>Entscheidungsvorlagen<br>Koordinierte Umsetzung | Geschärfte Positionierung<br>Bewertete Optionen<br>Belastbare Business Cases<br>Umsetzbare Roadmap | Validierte Geschäftsthese<br>Geschäftsmodell & Business Case<br>Partner- & Governance-Struktur<br>Roadmap für den Markteintritt |
+
+## Kontakt
+
+GL Ventures, Wollzeile 18/10, 1010 Wien, Österreich
+
+- Dominik Lerch, Managing Partner · Strategy & Venture Building: lerch@gl-ventures.at, +43 664 621 4729, [vCard](https://www.gl-ventures.at/vcard/dominik-lerch.vcf), [LinkedIn](https://www.linkedin.com/in/lerchd/)
+- Gianluca Graf, Managing Partner · Ventures & Operations: graf@gl-ventures.at, +43 660 646 3329, [vCard](https://www.gl-ventures.at/vcard/gianluca-graf.vcf), [LinkedIn](https://www.linkedin.com/in/gianluca-graf-2723a4242/)
+
+---
+
+# Complex Services (Komplexe Dienstleistungen): GL Ventures
+
+URL: https://www.gl-ventures.at/leistungen/complex-services/  
+Stand: 2026-12-24
+
+> Wir machen anspruchsvolle Vorhaben umsetzbar.
+
+Complex Services bündeln Projektentwicklung, Partnerkoordination und operative Umsetzung. GL Ventures strukturiert anspruchsvolle Aufgaben und koordiniert die Beteiligten über Fachgebiete, Organisationen und Länder hinweg.
+
+## Wann wir unterstützen.
 
 - Ein Vorhaben betrifft mehrere Organisationen, Fachbereiche oder Länder und braucht eine zentrale Koordination.
 - Das Ziel steht fest, aber Plan, Verantwortlichkeiten, Budgets und Meilensteine sind noch offen.
 - Partner, Investoren und öffentliche Stellen verfolgen unterschiedliche Interessen, die zusammengeführt werden müssen.
 - Standort-, Genehmigungs- oder Abstimmungsprozesse binden interne Ressourcen, die an anderer Stelle gebraucht werden.
 
-- Belastbarer Projektplan: Arbeitspakete, Verantwortlichkeiten, Budgets und Meilensteine in einer gemeinsamen Struktur.
-- Klare Partnerstruktur: Definierte Rollen und abgestimmte Interessen aller Beteiligten.
-- Entscheidungsvorlagen: Fundierte Grundlagen für Managemententscheidungen zum richtigen Zeitpunkt.
-- Koordinierte Umsetzung: Ein Ansprechpartner, der Beteiligte und Spezialisten steuert und Fortschritt sichtbar macht.
+## Was wir übernehmen.
 
-Q: Was sind Complex Services?
-A: Complex Services sind Dienstleistungen für Vorhaben, an denen viele Beteiligte, Fachgebiete oder Länder mitwirken. GL Ventures übernimmt Projektentwicklung, Partnerkoordination und definierte Aufgaben in der operativen Umsetzung.
-Q: Übernimmt GL Ventures auch operative Aufgaben?
-A: Ja. Wir übernehmen definierte Aufgabenpakete, koordinieren externe Spezialisten und begleiten Projektorganisation sowie Standort- und Genehmigungsprozesse.
-Q: Begleitet GL Ventures internationale Projekte?
-A: Ja. Wir begleiten grenzüberschreitende Kooperationen von der Markt- und Partnerauswahl bis zur Abstimmung mit lokalen Ansprechpartnern, auf Deutsch oder Englisch.
+- **Projektentwicklung & Steuerung:** Wir übersetzen ein anspruchsvolles Ziel in einen belastbaren Plan: Arbeitspakete, Verantwortlichkeiten, Budgets und Meilensteine. Anschließend koordinieren wir die Beteiligten und halten die Umsetzung auf Kurs.
+- **Partner & Stakeholder:** Wir identifizieren geeignete Partner, strukturieren die Zusammenarbeit und koordinieren die Interessen von Unternehmen, Investoren und öffentlichen Akteuren. Für klare Entscheidungen und tragfähige Kooperationen.
+- **Internationale Vorhaben:** Wir begleiten den Aufbau grenzüberschreitender Kooperationen und Geschäftsaktivitäten: von der Markt- und Partnerauswahl bis zur Abstimmung der operativen Umsetzung mit lokalen Ansprechpartnern.
+- **Operative Umsetzung:** Wir übernehmen definierte Aufgabenpakete und koordinieren externe Spezialisten. Dazu gehören Projektorganisation, die Begleitung von Standort- und Genehmigungsprozessen sowie die Vorbereitung fundierter Managemententscheidungen.
 
-## Strategic Advisory: Klarheit für die nächste unternehmerische Entscheidung.
-URL: https://www.gl-ventures.at/leistungen/strategic-advisory/
+## Was Sie erhalten.
+
+- **Belastbarer Projektplan:** Arbeitspakete, Verantwortlichkeiten, Budgets und Meilensteine in einer gemeinsamen Struktur.
+- **Klare Partnerstruktur:** Definierte Rollen und abgestimmte Interessen aller Beteiligten.
+- **Entscheidungsvorlagen:** Fundierte Grundlagen für Managemententscheidungen zum richtigen Zeitpunkt.
+- **Koordinierte Umsetzung:** Ein Ansprechpartner, der Beteiligte und Spezialisten steuert und Fortschritt sichtbar macht.
+
+## Fragen zu Complex Services
+
+### Was sind Complex Services?
+
+Complex Services sind Dienstleistungen für Vorhaben, an denen viele Beteiligte, Fachgebiete oder Länder mitwirken. GL Ventures übernimmt Projektentwicklung, Partnerkoordination und definierte Aufgaben in der operativen Umsetzung.
+
+### Übernimmt GL Ventures auch operative Aufgaben?
+
+Ja. Wir übernehmen definierte Aufgabenpakete, koordinieren externe Spezialisten und begleiten Projektorganisation sowie Standort- und Genehmigungsprozesse.
+
+### Begleitet GL Ventures internationale Projekte?
+
+Ja. Wir begleiten grenzüberschreitende Kooperationen von der Markt- und Partnerauswahl bis zur Abstimmung mit lokalen Ansprechpartnern, auf Deutsch oder Englisch.
+
+## Kontakt
+
+GL Ventures, Wollzeile 18/10, 1010 Wien, Österreich
+
+- Dominik Lerch, Managing Partner · Strategy & Venture Building: lerch@gl-ventures.at, +43 664 621 4729, [vCard](https://www.gl-ventures.at/vcard/dominik-lerch.vcf), [LinkedIn](https://www.linkedin.com/in/lerchd/)
+- Gianluca Graf, Managing Partner · Ventures & Operations: graf@gl-ventures.at, +43 660 646 3329, [vCard](https://www.gl-ventures.at/vcard/gianluca-graf.vcf), [LinkedIn](https://www.linkedin.com/in/gianluca-graf-2723a4242/)
+
+---
+
+# Strategic Advisory (Strategische Beratung): GL Ventures
+
+URL: https://www.gl-ventures.at/leistungen/strategic-advisory/  
+Stand: 2026-12-24
+
+> Klarheit für die nächste unternehmerische Entscheidung.
 
 Strategic Advisory schafft fundierte Entscheidungsgrundlagen für Wachstum, Positionierung und neue Geschäftsfelder. GL Ventures verbindet Markt- und Geschäftsmodellperspektive mit konkreten Prioritäten, Business Cases und einer umsetzbaren Roadmap.
 
-- Positionierung & Geschäftsstrategie: Wir schärfen das Geschäftsmodell, die strategische Positionierung und das Wertangebot. Gemeinsam definieren wir, welche Chancen verfolgt werden und welche Voraussetzungen dafür erfüllt sein müssen.
-- Wachstum & Marktzugang: Wir strukturieren Wachstumsoptionen, analysieren Zielmärkte und entwickeln Ansätze für Business Development, Partnerschaften und internationale Kooperationen.
-- Business Cases & Entscheidungen: Wir übersetzen strategische Optionen in belastbare Business Cases. Annahmen, Chancen, Risiken und Ressourcenbedarf werden transparent und für Managemententscheidungen vergleichbar.
-- Governance & Roadmap: Wir verbinden Strategie mit einem klaren Vorgehen: Prioritäten, Verantwortlichkeiten, Entscheidungswege und Meilensteine. So wird aus einer Richtung ein konkreter Umsetzungsplan.
+## Wann wir unterstützen.
 
 - Ein neues Geschäftsfeld oder ein neuer Markt soll bewertet werden, bevor Ressourcen gebunden werden.
 - Mehrere Wachstumsoptionen konkurrieren um Budget und Aufmerksamkeit.
 - Positionierung und Wertangebot sind unscharf geworden.
 - Eine Entscheidung braucht einen belastbaren Business Case für Management, Gremien oder Investoren.
 
-- Geschärfte Positionierung: Ein klares Geschäftsmodell und Wertangebot als Basis für alle weiteren Schritte.
-- Bewertete Optionen: Wachstumsoptionen und Zielmärkte, strukturiert und vergleichbar gemacht.
-- Belastbare Business Cases: Transparente Annahmen, Chancen, Risiken und Ressourcenbedarf.
-- Umsetzbare Roadmap: Prioritäten, Verantwortlichkeiten, Entscheidungswege und Meilensteine.
+## Was wir übernehmen.
 
-Q: Was umfasst Strategic Advisory bei GL Ventures?
-A: Positionierung und Geschäftsstrategie, Wachstum und Marktzugang, Business Cases als Entscheidungsgrundlage sowie Governance und Roadmap für die Umsetzung.
-Q: Endet die Beratung mit dem Strategiepapier?
-A: Nein. Ergebnis ist eine umsetzbare Roadmap mit Prioritäten und Verantwortlichkeiten. Auf Wunsch begleiten wir die Umsetzung im Rahmen von Complex Services weiter.
-Q: Für welche Branchen eignet sich Strategic Advisory?
-A: Wir verbinden strategische Beratung besonders mit Erfahrung in Defense, Energy, Innovation, Blockchain und Digitalisierung.
+- **Positionierung & Geschäftsstrategie:** Wir schärfen das Geschäftsmodell, die strategische Positionierung und das Wertangebot. Gemeinsam definieren wir, welche Chancen verfolgt werden und welche Voraussetzungen dafür erfüllt sein müssen.
+- **Wachstum & Marktzugang:** Wir strukturieren Wachstumsoptionen, analysieren Zielmärkte und entwickeln Ansätze für Business Development, Partnerschaften und internationale Kooperationen.
+- **Business Cases & Entscheidungen:** Wir übersetzen strategische Optionen in belastbare Business Cases. Annahmen, Chancen, Risiken und Ressourcenbedarf werden transparent und für Managemententscheidungen vergleichbar.
+- **Governance & Roadmap:** Wir verbinden Strategie mit einem klaren Vorgehen: Prioritäten, Verantwortlichkeiten, Entscheidungswege und Meilensteine. So wird aus einer Richtung ein konkreter Umsetzungsplan.
 
-## Venture Building: Von der Geschäftsidee zum tragfähigen Unternehmen.
-URL: https://www.gl-ventures.at/leistungen/venture-building/
+## Was Sie erhalten.
+
+- **Geschärfte Positionierung:** Ein klares Geschäftsmodell und Wertangebot als Basis für alle weiteren Schritte.
+- **Bewertete Optionen:** Wachstumsoptionen und Zielmärkte, strukturiert und vergleichbar gemacht.
+- **Belastbare Business Cases:** Transparente Annahmen, Chancen, Risiken und Ressourcenbedarf.
+- **Umsetzbare Roadmap:** Prioritäten, Verantwortlichkeiten, Entscheidungswege und Meilensteine.
+
+## Fragen zu Strategic Advisory
+
+### Was umfasst Strategic Advisory bei GL Ventures?
+
+Positionierung und Geschäftsstrategie, Wachstum und Marktzugang, Business Cases als Entscheidungsgrundlage sowie Governance und Roadmap für die Umsetzung.
+
+### Endet die Beratung mit dem Strategiepapier?
+
+Nein. Ergebnis ist eine umsetzbare Roadmap mit Prioritäten und Verantwortlichkeiten. Auf Wunsch begleiten wir die Umsetzung im Rahmen von Complex Services weiter.
+
+### Für welche Branchen eignet sich Strategic Advisory?
+
+Wir verbinden strategische Beratung besonders mit Erfahrung in Defense, Energy, Innovation, Blockchain und Digitalisierung.
+
+## Kontakt
+
+GL Ventures, Wollzeile 18/10, 1010 Wien, Österreich
+
+- Dominik Lerch, Managing Partner · Strategy & Venture Building: lerch@gl-ventures.at, +43 664 621 4729, [vCard](https://www.gl-ventures.at/vcard/dominik-lerch.vcf), [LinkedIn](https://www.linkedin.com/in/lerchd/)
+- Gianluca Graf, Managing Partner · Ventures & Operations: graf@gl-ventures.at, +43 660 646 3329, [vCard](https://www.gl-ventures.at/vcard/gianluca-graf.vcf), [LinkedIn](https://www.linkedin.com/in/gianluca-graf-2723a4242/)
+
+---
+
+# Venture Building (Unternehmen aufbauen): GL Ventures
+
+URL: https://www.gl-ventures.at/leistungen/venture-building/  
+Stand: 2026-12-24
+
+> Von der Geschäftsidee zum tragfähigen Unternehmen.
 
 Venture Building verbindet die Entwicklung eines Geschäftsmodells mit dem Aufbau des Unternehmens. GL Ventures begleitet Geschäftsidee, Business Case, Partnerstruktur, Governance, Finanzierungsvorbereitung und operative Umsetzung.
 
-- Idee & Marktvalidierung: Wir prüfen Zielgruppen, Kundenbedarf und wirtschaftliche Annahmen. Daraus entwickeln wir eine klare Geschäftsthese und die nächsten Schritte zur Validierung im Markt.
-- Geschäftsmodell & Business Case: Wir strukturieren Wertangebot, Erlösmodell, Kostenlogik und Wachstumspfad. Der Business Case bildet die Grundlage für unternehmerische Entscheidungen und Finanzierungsgespräche.
-- Partnerstruktur & Aufbau: Wir entwickeln die Partner- und Governance-Struktur, bereiten Finanzierungsgespräche vor und koordinieren den Unternehmensaufbau mit den jeweils erforderlichen Fachleuten.
-- Markteintritt & Umsetzung: Wir übersetzen das Konzept in eine operative Roadmap und begleiten den Markteintritt. Im Mittelpunkt stehen Kundenansprache, Business Development und die Koordination der nächsten Wachstumsschritte.
+## Wann wir unterstützen.
 
 - Eine Geschäftsidee ist vielversprechend, aber Markt und Annahmen sind noch nicht geprüft.
 - Eine Technologie soll in ein tragfähiges Geschäftsmodell übersetzt werden.
 - Ein neues Geschäft soll als eigenständiges Unternehmen mit Partnern aufgebaut werden.
 - Finanzierungsgespräche stehen an und brauchen einen belastbaren Business Case.
 
-- Validierte Geschäftsthese: Geprüfte Annahmen zu Zielgruppe, Kundenbedarf und Wirtschaftlichkeit.
-- Geschäftsmodell & Business Case: Wertangebot, Erlösmodell, Kostenlogik und Wachstumspfad als Entscheidungsbasis.
-- Partner- & Governance-Struktur: Eine tragfähige Struktur und vorbereitete Finanzierungsgespräche.
-- Roadmap für den Markteintritt: Konkrete nächste Schritte für Kundenansprache und Business Development.
+## Was wir übernehmen.
 
-Q: Was ist Venture Building?
-A: Venture Building verbindet die Entwicklung eines Geschäftsmodells mit dem Aufbau des Unternehmens selbst: von der Validierung der Idee über Business Case, Partner- und Governance-Struktur bis zum Markteintritt.
-Q: In welcher Phase steigt GL Ventures ein?
-A: Von der ersten Geschäftsidee bis zum Markteintritt. Je nach Bedarf begleiten wir einzelne Phasen oder den gesamten Aufbau.
-Q: Unterstützt GL Ventures bei der Finanzierung?
-A: Wir erarbeiten den Business Case, entwickeln die Partner- und Governance-Struktur und bereiten Finanzierungsgespräche vor.
+- **Idee & Marktvalidierung:** Wir prüfen Zielgruppen, Kundenbedarf und wirtschaftliche Annahmen. Daraus entwickeln wir eine klare Geschäftsthese und die nächsten Schritte zur Validierung im Markt.
+- **Geschäftsmodell & Business Case:** Wir strukturieren Wertangebot, Erlösmodell, Kostenlogik und Wachstumspfad. Der Business Case bildet die Grundlage für unternehmerische Entscheidungen und Finanzierungsgespräche.
+- **Partnerstruktur & Aufbau:** Wir entwickeln die Partner- und Governance-Struktur, bereiten Finanzierungsgespräche vor und koordinieren den Unternehmensaufbau mit den jeweils erforderlichen Fachleuten.
+- **Markteintritt & Umsetzung:** Wir übersetzen das Konzept in eine operative Roadmap und begleiten den Markteintritt. Im Mittelpunkt stehen Kundenansprache, Business Development und die Koordination der nächsten Wachstumsschritte.
 
-## Unsere Kompetenzfelder.
-- Defense: Strategische Entwicklung und Marktzugang für Defense- und Dual-Use-Initiativen. Wir verbinden Technologie, industrielle Partner und relevante Stakeholder.
-- Energy: Neue Geschäftsmodelle und Partnerschaften für Energie und Infrastruktur. Von der strategischen Einordnung bis zur Entwicklung konkreter Projekte.
-- Innovation: Wir machen aus technologischen Möglichkeiten tragfähige Geschäftsmodelle: mit klarer Positionierung, belastbaren Business Cases und einem Weg in den Markt.
-- Blockchain: Blockchain, Tokenisierung und Web3 mit wirtschaftlichem Zweck. Wir bewerten Anwendungen und entwickeln daraus sinnvolle Geschäfts- und Kooperationsmodelle.
-- Digitalisierung: Digitale Transformation, die beim Geschäft ansetzt. Wir verbinden Prozesse, Technologie und Organisation zu einer umsetzbaren Entwicklungsagenda.
+## Was Sie erhalten.
 
-## So arbeiten wir.
-1. Verstehen: Ziel, Rahmenbedingungen und entscheidende Fragen auf den Punkt bringen.
-2. Strukturieren: Den richtigen Weg, die passenden Partner und klare Verantwortung festlegen.
-3. Umsetzen: Entscheidungen vorbereiten, Beteiligte koordinieren und Fortschritt schaffen.
-- Persönliche Verantwortung: Die Partner arbeiten selbst an Ihrem Vorhaben. Kein Weiterreichen an wechselnde Teams.
-- Strategie und Umsetzung: Wir bleiben nicht beim Konzept stehen, sondern übernehmen definierte Aufgaben in der Umsetzung.
-- International: Grenzüberschreitende Vorhaben und Zusammenarbeit auf Deutsch oder Englisch.
+- **Validierte Geschäftsthese:** Geprüfte Annahmen zu Zielgruppe, Kundenbedarf und Wirtschaftlichkeit.
+- **Geschäftsmodell & Business Case:** Wertangebot, Erlösmodell, Kostenlogik und Wachstumspfad als Entscheidungsbasis.
+- **Partner- & Governance-Struktur:** Eine tragfähige Struktur und vorbereitete Finanzierungsgespräche.
+- **Roadmap für den Markteintritt:** Konkrete nächste Schritte für Kundenansprache und Business Development.
 
-## Persönliche Verantwortung.
-GL Ventures ist eine Boutique Advisory aus Wien. Dominik Lerch und Gianluca Graf verbinden Unternehmertum und internationale Venture-, Energie- und Technologieerfahrung mit persönlichem Engagement in der Umsetzung.
-- Dominik Lerch, Managing Partner · Strategy & Venture Building: Unternehmer, Company Builder und Stratege mit Investorenblick: erfahren im Aufbau, Wachstum und Exit von Unternehmen und dort stark, wo Technologie, Kapital, Innovation und komplexe Geschäftsmodelle zusammenkommen. (lerch@gl-ventures.at, +43 664 621 4729, https://www.linkedin.com/in/lerchd/)
-- Gianluca Graf, Managing Partner · Ventures & Operations: Verbindet internationale Venture- und Energieerfahrung mit Business Development, Verhandlungsführung und dem Aufbau strategischer Partnerschaften. Übernimmt Verantwortung im operativen Geschäft und begleitet die Umsetzung. (graf@gl-ventures.at, +43 660 646 3329, https://www.linkedin.com/in/gianluca-graf-2723a4242/)
+## Fragen zu Venture Building
 
-## FAQ
-Q: Was macht GL Ventures?
-A: GL Ventures bietet Complex Services, Strategic Advisory und Venture Building. Wir begleiten Unternehmen, Investoren und öffentliche Stakeholder bei komplexen Projekten, strategischen Entscheidungen und dem Aufbau neuer Unternehmen.
+### Was ist Venture Building?
 
-Q: Wie unterscheiden sich die drei Leistungen?
-A: Complex Services konzentrieren sich auf die Steuerung und Umsetzung anspruchsvoller Vorhaben. Strategic Advisory schafft die Grundlage für strategische Entscheidungen. Venture Building verbindet Geschäftsmodellentwicklung mit dem Aufbau eines Unternehmens. Je nach Vorhaben greifen die Leistungen ineinander.
+Venture Building verbindet die Entwicklung eines Geschäftsmodells mit dem Aufbau des Unternehmens selbst: von der Validierung der Idee über Business Case, Partner- und Governance-Struktur bis zum Markteintritt.
 
-Q: Für wen arbeitet GL Ventures?
-A: Für Unternehmen, Investoren und öffentliche Stakeholder. Typische Ansprechpartner sind Geschäftsführung, Management und Kapitalgeber, die ein komplexes Vorhaben strukturieren, eine strategische Entscheidung vorbereiten oder ein neues Unternehmen aufbauen.
+### In welcher Phase steigt GL Ventures ein?
 
-Q: In welchen Branchen ist GL Ventures tätig?
-A: Unsere Kompetenzfelder sind Defense und Dual Use, Energie und Infrastruktur, Innovation und Kommerzialisierung von Technologie, Blockchain und Tokenisierung sowie Digitalisierung.
+Von der ersten Geschäftsidee bis zum Markteintritt. Je nach Bedarf begleiten wir einzelne Phasen oder den gesamten Aufbau.
 
-Q: Übernimmt GL Ventures auch die operative Umsetzung?
-A: Ja. Wir übernehmen definierte Aufgabenpakete, koordinieren externe Spezialisten und begleiten unter anderem Projektorganisation, Standort- und Genehmigungsprozesse sowie die Vorbereitung von Managemententscheidungen.
+### Unterstützt GL Ventures bei der Finanzierung?
 
-Q: Wer steht hinter GL Ventures?
-A: GL Ventures wird von den Managing Partnern Dominik Lerch (Strategy & Venture Building) und Gianluca Graf (Ventures & Operations) geführt. Beide arbeiten persönlich an den Vorhaben ihrer Kunden.
-
-Q: Was ist der Unterschied zwischen Strategieberatung und Venture Building?
-A: Strategieberatung (Strategic Advisory) schafft die Entscheidungsgrundlage: Positionierung, Business Case und Roadmap. Venture Building geht weiter und baut das Unternehmen selbst mit auf, von der Validierung der Geschäftsidee über Partnerstruktur und Finanzierungsvorbereitung bis zum Markteintritt.
-
-Q: Wo ist GL Ventures tätig?
-A: GL Ventures hat seinen Standort in der Wollzeile 18/10, 1010 Wien, Österreich. Wir begleiten auch internationale und grenzüberschreitende Vorhaben. Die Zusammenarbeit kann auf Deutsch oder Englisch erfolgen.
-
-Q: Wie beginnt die Zusammenarbeit?
-A: Kontaktieren Sie Dominik Lerch oder Gianluca Graf per E-Mail oder Telefon. Im ersten Gespräch klären wir Ziel, Rahmenbedingungen und Unterstützungsbedarf. Daraus leiten wir den passenden Leistungsumfang und die nächsten Schritte ab.
+Wir erarbeiten den Business Case, entwickeln die Partner- und Governance-Struktur und bereiten Finanzierungsgespräche vor.
 
 ## Kontakt
+
 GL Ventures, Wollzeile 18/10, 1010 Wien, Österreich
+
+- Dominik Lerch, Managing Partner · Strategy & Venture Building: lerch@gl-ventures.at, +43 664 621 4729, [vCard](https://www.gl-ventures.at/vcard/dominik-lerch.vcf), [LinkedIn](https://www.linkedin.com/in/lerchd/)
+- Gianluca Graf, Managing Partner · Ventures & Operations: graf@gl-ventures.at, +43 660 646 3329, [vCard](https://www.gl-ventures.at/vcard/gianluca-graf.vcf), [LinkedIn](https://www.linkedin.com/in/gianluca-graf-2723a4242/)
 
 ---
 
-# GL Ventures (EN)
+# GL Ventures: Team
+
+URL: https://www.gl-ventures.at/team/  
+Stand: 2026-12-24
+
+GL Ventures ist eine Boutique Advisory aus Wien. Dominik Lerch und Gianluca Graf verbinden Unternehmertum und internationale Venture-, Energie- und Technologieerfahrung mit persönlichem Engagement in der Umsetzung.
+
+## [Dominik Lerch](https://www.gl-ventures.at/team/dominik-lerch/)
+
+Managing Partner · Strategy & Venture Building. Unternehmer, Company Builder und Stratege mit Investorenblick: erfahren im Aufbau, Wachstum und Exit von Unternehmen und dort stark, wo Technologie, Kapital, Innovation und komplexe Geschäftsmodelle zusammenkommen.
+
+## [Gianluca Graf](https://www.gl-ventures.at/team/gianluca-graf/)
+
+Managing Partner · Ventures & Operations. Verbindet internationale Venture- und Energieerfahrung mit Business Development, Verhandlungsführung und dem Aufbau strategischer Partnerschaften. Übernimmt Verantwortung im operativen Geschäft und begleitet die Umsetzung.
+
+## Kontakt
+
+GL Ventures, Wollzeile 18/10, 1010 Wien, Österreich
+
+- Dominik Lerch, Managing Partner · Strategy & Venture Building: lerch@gl-ventures.at, +43 664 621 4729, [vCard](https://www.gl-ventures.at/vcard/dominik-lerch.vcf), [LinkedIn](https://www.linkedin.com/in/lerchd/)
+- Gianluca Graf, Managing Partner · Ventures & Operations: graf@gl-ventures.at, +43 660 646 3329, [vCard](https://www.gl-ventures.at/vcard/gianluca-graf.vcf), [LinkedIn](https://www.linkedin.com/in/gianluca-graf-2723a4242/)
+
+---
+
+# Dominik Lerch, GL Ventures
+
+URL: https://www.gl-ventures.at/team/dominik-lerch/  
+Stand: 2026-12-24
+
+Unternehmer, Company Builder und Stratege mit Investorenblick: erfahren im Aufbau, Wachstum und Exit von Unternehmen und dort stark, wo Technologie, Kapital, Innovation und komplexe Geschäftsmodelle zusammenkommen.
+
+- Rolle: Managing Partner · Strategy & Venture Building
+- Unternehmen: GL Ventures, Wien
+- Schwerpunkte: Entrepreneurship · Innovation · Company Building
+- Sprachen: Deutsch, Englisch
+- E-Mail: lerch@gl-ventures.at
+- Tel.: +43 664 621 4729
+- LinkedIn: https://www.linkedin.com/in/lerchd/
+- vCard: https://www.gl-ventures.at/vcard/dominik-lerch.vcf
+
+---
+
+# Gianluca Graf, GL Ventures
+
+URL: https://www.gl-ventures.at/team/gianluca-graf/  
+Stand: 2026-12-24
+
+Verbindet internationale Venture- und Energieerfahrung mit Business Development, Verhandlungsführung und dem Aufbau strategischer Partnerschaften. Übernimmt Verantwortung im operativen Geschäft und begleitet die Umsetzung.
+
+- Rolle: Managing Partner · Ventures & Operations
+- Unternehmen: GL Ventures, Wien
+- Schwerpunkte: Energy · Ventures · Operations
+- Sprachen: Deutsch, Englisch
+- E-Mail: graf@gl-ventures.at
+- Tel.: +43 660 646 3329
+- LinkedIn: https://www.linkedin.com/in/gianluca-graf-2723a4242/
+- vCard: https://www.gl-ventures.at/vcard/gianluca-graf.vcf
+
+---
+
+# Impressum: GL Ventures
+
+URL: https://www.gl-ventures.at/impressum/  
+Stand: 2026-12-24
+
+Informationen gemäß § 5 E-Commerce-Gesetz und Offenlegung gemäß § 25 Mediengesetz.
+
+- Medieninhaber und Betreiber der Website: GG Beratung
+- Anschrift: Wollzeile 18/10, 1010 Wien, Österreich
+- Kontakt: Dominik Lerch, lerch@gl-ventures.at, +43 664 621 4729; Gianluca Graf, graf@gl-ventures.at, +43 660 646 3329
+
+## Offenlegung gemäß § 25 MedienG
+
+Medieninhaber und Herausgeber: GG Beratung, Wollzeile 18/10, 1010 Wien. Grundlegende Richtung: Information über GL Ventures und dessen Leistungen.
+
+## Haftung für Inhalte und Links
+
+Die Inhalte dieser Website wurden mit Sorgfalt erstellt. Für Richtigkeit, Vollständigkeit und Aktualität übernehmen wir keine Gewähr. Für Inhalte externer Websites, auf die verlinkt wird, sind ausschließlich deren Betreiber verantwortlich.
+
+## Urheberrecht
+
+Texte, Bilder und Gestaltung dieser Website unterliegen dem Urheberrecht. Eine Verwendung außerhalb der Grenzen des Urheberrechts bedarf der Zustimmung des Medieninhabers.
+
+
+---
+
+# Datenschutzerklärung: GL Ventures
+
+URL: https://www.gl-ventures.at/datenschutz/  
+Stand: 2026-12-24
+
+## Verantwortlicher
+
+GG Beratung, Wollzeile 18/10, 1010 Wien, Österreich. E-Mail: lerch@gl-ventures.at, graf@gl-ventures.at.
+
+## Grundsatz
+
+Wir verarbeiten personenbezogene Daten nur im Rahmen der Datenschutz-Grundverordnung (DSGVO) und des österreichischen Datenschutzgesetzes (DSG). Diese Website verwendet keine Cookies, keine Analyse- oder Tracking-Werkzeuge und lädt keine Inhalte von Drittanbietern. Schriften und Bilder werden direkt von unserem Server ausgeliefert.
+
+## Hosting und Server-Logfiles
+
+Die Website wird bei der World4You Internet Services GmbH, Österreich, gehostet. Beim Aufruf der Website verarbeitet der Server technisch notwendige Daten: IP-Adresse, Datum und Uhrzeit, aufgerufene Seite, übertragene Datenmenge, Referrer sowie Browser und Betriebssystem.
+
+Die Verarbeitung erfolgt zur sicheren und stabilen Bereitstellung der Website auf Grundlage unseres berechtigten Interesses (Art. 6 Abs. 1 lit. f DSGVO). Die Logfiles werden nach den Vorgaben des Hosting-Anbieters automatisch gelöscht. World4You verarbeitet diese Daten in unserem Auftrag (Art. 28 DSGVO).
+
+## Kontaktaufnahme per E-Mail oder Telefon
+
+Wenn Sie uns kontaktieren, verarbeiten wir Ihre Angaben zur Bearbeitung der Anfrage und für Anschlussfragen. Rechtsgrundlage ist die Durchführung vorvertraglicher Maßnahmen (Art. 6 Abs. 1 lit. b DSGVO) bzw. unser berechtigtes Interesse an der Beantwortung (Art. 6 Abs. 1 lit. f DSGVO). Wir speichern die Daten, solange es für die Anfrage erforderlich ist oder gesetzliche Aufbewahrungspflichten bestehen. Eine Weitergabe ohne Ihre Einwilligung erfolgt nicht.
+
+## Externe Links
+
+Diese Website enthält Links zu LinkedIn. Erst wenn Sie einen solchen Link anklicken, werden Daten an LinkedIn übertragen. Es gelten dann die Datenschutzbestimmungen von LinkedIn.
+
+## Ihre Rechte
+
+Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch (Art. 15 bis 21 DSGVO). Wenden Sie sich dazu an eine der oben genannten E-Mail-Adressen.
+
+Wenn Sie der Ansicht sind, dass die Verarbeitung Ihrer Daten gegen das Datenschutzrecht verstößt, können Sie Beschwerde bei der Österreichischen Datenschutzbehörde einlegen (Barichgasse 40–42, 1030 Wien, www.dsb.gv.at).
+
+Stand: 2026-12-23
+
+---
+
+# GL Ventures · Strategic advisory and Venture Building in Vienna
+
+URL: https://www.gl-ventures.at/en/  
+Updated: 2026-12-24
+
+> Complex challenges. Clear execution.
 
 GL Ventures combines complex project delivery, strategic advisory and Venture Building. We work with businesses, investors and public stakeholders: from Vienna, with an international perspective.
 
-## Three perspectives. One point of contact.
-Many projects fail not because of the idea, but because the people involved are not aligned. We understand every side and bring them together.
-- Businesses: For leadership teams delivering a demanding project, assessing a new business area or pursuing growth.
-- Investors: For capital providers who need robust business cases, a clear partnership structure and someone to coordinate delivery.
-- Public stakeholders: For public institutions working with businesses and partners, where different interests have to be aligned.
+Complex projects need a guiding thread. We hold it: from the first decision to delivery, across disciplines, organisations and borders.
 
-## Complex Services: Making ambitious projects work.
-URL: https://www.gl-ventures.at/en/services/complex-services/
+## GL Ventures at a glance.
+
+- Services: Complex Services, Strategic Advisory, Venture Building
+- Who for: Businesses, investors, public stakeholders
+- Areas of expertise: Defense, Energy, Innovation, Blockchain, Digitalisation
+- Partners: Dominik Lerch, Gianluca Graf
+- Location: Wollzeile 18/10, 1010 Vienna, Austria
+- Languages: German, English
+
+## Three perspectives. One point of contact.
+
+In complex projects, everyone involved sees a different part of the picture. We understand every side and bring them together.
+
+- **Businesses:** For leadership teams delivering a demanding project, assessing a new business area or pursuing growth.
+- **Investors:** For capital providers who need robust business cases, a clear partnership structure and someone to coordinate delivery.
+- **Public stakeholders:** For public institutions working with businesses and partners, where different interests have to be aligned.
+
+## Services
+
+Three services that work on their own and combine when a project calls for it.
+
+### [Complex Services](https://www.gl-ventures.at/en/services/complex-services/)
 
 Complex Services combine project development, partner coordination and operational execution. GL Ventures structures demanding assignments and coordinates delivery across disciplines, organisations and borders.
 
-- Project development & management: Turning an ambitious objective into a workable plan: workstreams, responsibilities, budgets and milestones. We then coordinate everyone involved and keep delivery on track.
-- Partners & stakeholders: Identifying suitable partners, structuring collaboration and coordinating the interests of businesses, investors and public institutions. Creating the conditions for clear decisions and lasting partnerships.
-- International projects: Supporting cross-border partnerships and business activities: from selecting markets and partners to coordinating practical delivery with local counterparts.
-- Operational execution: Taking responsibility for defined workstreams and coordinating external specialists. This includes project organisation, support for site development and permitting processes, and preparing well-founded management decisions.
+- Project development & management
+- Partners & stakeholders
+- International projects
+- Operational execution
+
+### [Strategic Advisory](https://www.gl-ventures.at/en/services/strategic-advisory/)
+
+Strategic Advisory creates a sound basis for decisions on growth, positioning and new business opportunities. GL Ventures combines market and business model perspectives with clear priorities, business cases and an actionable roadmap.
+
+- Positioning & business strategy
+- Growth & market access
+- Business cases & decisions
+- Governance & roadmap
+
+### [Venture Building](https://www.gl-ventures.at/en/services/venture-building/)
+
+Venture Building connects business model development with building the company itself. GL Ventures supports the business idea, business case, partnerships, governance, funding preparation and operational execution.
+
+- Idea & market validation
+- Business model & business case
+- Partnerships & company development
+- Market entry & execution
+
+## Team
+
+GL Ventures is a boutique advisory based in Vienna. Dominik Lerch and Gianluca Graf combine entrepreneurship and international experience in ventures, energy and technology with personal commitment to delivery.
+
+- **[Dominik Lerch](https://www.gl-ventures.at/en/team/dominik-lerch/)**, Managing Partner · Strategy & Venture Building. Entrepreneur, investor-minded strategist and proven company builder with a track record across ventures, growth and exits, bringing together entrepreneurship, innovation and execution experience at the intersection of technology, capital and complex business.
+- **[Gianluca Graf](https://www.gl-ventures.at/en/team/gianluca-graf/)**, Managing Partner · Ventures & Operations. Combines international venture and energy experience with business development, negotiation and the creation of strategic partnerships. Takes responsibility for business operations and hands-on execution.
+
+## Expertise
+
+Our services draw on experience in defense, energy, innovation, blockchain and digitalisation.
+
+- **Defense:** Strategic development and market access for defense and dual-use initiatives. Connecting technology, industrial partners and the stakeholders that matter. (Dual use · Partnerships · Market access)
+- **Energy:** New business models and partnerships in energy and infrastructure. From strategic assessment to the development of concrete projects. (Energy · Infrastructure · Business development)
+- **Innovation:** Turning technological potential into viable business models: with clear positioning, robust business cases and a route to market. (Business models · Roadmaps · Commercialisation)
+- **Blockchain:** Blockchain, tokenisation and Web3 with a business purpose. Assessing use cases and developing practical business and partnership models. (Tokenisation · Web3 · Business models)
+- **Digitalisation:** Digital transformation that starts with the business. Aligning processes, technology and organisation around a practical development agenda. (Processes · Technology · Transformation)
+
+## Approach
+
+1. **Understand:** Get to the heart of the objective, the constraints and the questions that matter.
+2. **Structure:** Define the right approach, bring in the right partners and establish clear responsibility.
+3. **Deliver:** Enable decisions, coordinate the people involved and create tangible progress.
+
+- **Personal responsibility:** The partners work on your project themselves. No hand-offs to changing teams.
+- **Strategy and delivery:** We do not stop at the concept. We take on defined responsibilities in execution.
+- **International:** Cross-border projects and collaboration in German or English.
+
+## FAQ
+
+### What does GL Ventures do?
+
+GL Ventures provides Complex Services, Strategic Advisory and Venture Building. We support businesses, investors and public stakeholders with complex projects, strategic decisions and the development of new companies.
+
+### Is GL Ventures an investment fund?
+
+No. GL Ventures is a boutique advisory based in Vienna and is not to be confused with venture capital firms of the same name in other countries. We manage projects, advise on strategic decisions and help build companies.
+
+### How do the three services differ?
+
+Complex Services focus on managing and delivering demanding projects. Strategic Advisory provides the basis for strategic decisions. Venture Building combines business model development with building a company. The services can be combined depending on the project.
+
+### Who does GL Ventures work with?
+
+Businesses, investors and public stakeholders. Typical clients are leadership teams and capital providers who need to structure a complex project, prepare a strategic decision or build a new company.
+
+### Which sectors does GL Ventures cover?
+
+Our areas of expertise are defense and dual use, energy and infrastructure, innovation and technology commercialisation, blockchain and tokenisation, and digitalisation.
+
+### Does GL Ventures also handle execution?
+
+Yes. We take responsibility for defined workstreams, coordinate external specialists and support project organisation, site development and permitting processes, and the preparation of management decisions.
+
+### Who is behind GL Ventures?
+
+GL Ventures is led by its Managing Partners Dominik Lerch (Strategy & Venture Building) and Gianluca Graf (Ventures & Operations). Both work on their clients’ projects personally.
+
+### What is the difference between strategic advisory and Venture Building?
+
+Strategic Advisory provides the basis for a decision: positioning, business case and roadmap. Venture Building goes further and helps build the company itself, from validating the business idea through partnership structure and funding preparation to market entry.
+
+### Where does GL Ventures work?
+
+GL Ventures is based at Wollzeile 18/10, 1010 Vienna, Austria. We also support international and cross-border projects and work in German and English.
+
+### How does an engagement start?
+
+Contact Dominik Lerch or Gianluca Graf by email or phone. In an initial conversation, we discuss your objective, constraints and support needs, then define an appropriate scope and next steps.
+
+## Contact
+
+GL Ventures, Wollzeile 18/10, 1010 Vienna, Austria
+
+- Dominik Lerch, Managing Partner · Strategy & Venture Building: lerch@gl-ventures.at, +43 664 621 4729, [vCard](https://www.gl-ventures.at/vcard/dominik-lerch.vcf), [LinkedIn](https://www.linkedin.com/in/lerchd/)
+- Gianluca Graf, Managing Partner · Ventures & Operations: graf@gl-ventures.at, +43 660 646 3329, [vCard](https://www.gl-ventures.at/vcard/gianluca-graf.vcf), [LinkedIn](https://www.linkedin.com/in/gianluca-graf-2723a4242/)
+
+---
+
+# GL Ventures: Our services
+
+URL: https://www.gl-ventures.at/en/services/  
+Updated: 2026-12-24
+
+Three services that work on their own and combine when a project calls for it.
+
+## Which service fits when?
+
+The three services side by side. If more than one column applies, we combine them.
+
+|  | [Complex Services](https://www.gl-ventures.at/en/services/complex-services/) | [Strategic Advisory](https://www.gl-ventures.at/en/services/strategic-advisory/) | [Venture Building](https://www.gl-ventures.at/en/services/venture-building/) |
+|---|---|---|---|
+| Services | Making ambitious projects work. | Clarity for your next business decision. | From a business idea to a viable company. |
+| Typical situations | A project spans several organisations, disciplines or countries and needs central coordination.<br>The objective is clear, but the plan, responsibilities, budgets and milestones are still open.<br>Partners, investors and public bodies have different interests that need to be aligned.<br>Site, permitting or coordination processes tie up internal resources needed elsewhere. | A new business area or market needs to be assessed before resources are committed.<br>Several growth options compete for budget and attention.<br>Positioning and value proposition have become blurred.<br>A decision needs a robust business case for management, boards or investors. | A business idea looks promising, but the market and assumptions have not yet been tested.<br>A technology needs to be turned into a viable business model.<br>A new business is to be built as a standalone company with partners.<br>Funding discussions are coming up and need a robust business case. |
+| What we take on | Project development & management<br>Partners & stakeholders<br>International projects<br>Operational execution | Positioning & business strategy<br>Growth & market access<br>Business cases & decisions<br>Governance & roadmap | Idea & market validation<br>Business model & business case<br>Partnerships & company development<br>Market entry & execution |
+| What you receive | A workable project plan<br>A clear partnership structure<br>Decision papers<br>Coordinated delivery | Sharper positioning<br>Assessed options<br>Robust business cases<br>An actionable roadmap | A validated business thesis<br>Business model & business case<br>Partnership & governance structure<br>A market entry roadmap |
+
+## Contact
+
+GL Ventures, Wollzeile 18/10, 1010 Vienna, Austria
+
+- Dominik Lerch, Managing Partner · Strategy & Venture Building: lerch@gl-ventures.at, +43 664 621 4729, [vCard](https://www.gl-ventures.at/vcard/dominik-lerch.vcf), [LinkedIn](https://www.linkedin.com/in/lerchd/)
+- Gianluca Graf, Managing Partner · Ventures & Operations: graf@gl-ventures.at, +43 660 646 3329, [vCard](https://www.gl-ventures.at/vcard/gianluca-graf.vcf), [LinkedIn](https://www.linkedin.com/in/gianluca-graf-2723a4242/)
+
+---
+
+# Complex Services (Complex project delivery): GL Ventures
+
+URL: https://www.gl-ventures.at/en/services/complex-services/  
+Updated: 2026-12-24
+
+> Making ambitious projects work.
+
+Complex Services combine project development, partner coordination and operational execution. GL Ventures structures demanding assignments and coordinates delivery across disciplines, organisations and borders.
+
+## When we can help.
 
 - A project spans several organisations, disciplines or countries and needs central coordination.
 - The objective is clear, but the plan, responsibilities, budgets and milestones are still open.
 - Partners, investors and public bodies have different interests that need to be aligned.
 - Site, permitting or coordination processes tie up internal resources needed elsewhere.
 
-- A workable project plan: Workstreams, responsibilities, budgets and milestones in one shared structure.
-- A clear partnership structure: Defined roles and aligned interests across everyone involved.
-- Decision papers: Well-founded input for management decisions at the right time.
-- Coordinated delivery: One point of contact who steers partners and specialists and makes progress visible.
+## What we take on.
 
-Q: What are Complex Services?
-A: Complex Services support projects involving many parties, disciplines or countries. GL Ventures takes on project development, partner coordination and defined responsibilities in operational execution.
-Q: Does GL Ventures take on operational work?
-A: Yes. We take responsibility for defined workstreams, coordinate external specialists and support project organisation as well as site development and permitting processes.
-Q: Does GL Ventures support international projects?
-A: Yes. We support cross-border partnerships from market and partner selection through to coordination with local counterparts, in German or English.
+- **Project development & management:** Turning an ambitious objective into a workable plan: workstreams, responsibilities, budgets and milestones. We then coordinate everyone involved and keep delivery on track.
+- **Partners & stakeholders:** Identifying suitable partners, structuring collaboration and coordinating the interests of businesses, investors and public institutions. Creating the conditions for clear decisions and lasting partnerships.
+- **International projects:** Supporting cross-border partnerships and business activities: from selecting markets and partners to coordinating practical delivery with local counterparts.
+- **Operational execution:** Taking responsibility for defined workstreams and coordinating external specialists. This includes project organisation, support for site development and permitting processes, and preparing well-founded management decisions.
 
-## Strategic Advisory: Clarity for your next business decision.
-URL: https://www.gl-ventures.at/en/services/strategic-advisory/
+## What you receive.
+
+- **A workable project plan:** Workstreams, responsibilities, budgets and milestones in one shared structure.
+- **A clear partnership structure:** Defined roles and aligned interests across everyone involved.
+- **Decision papers:** Well-founded input for management decisions at the right time.
+- **Coordinated delivery:** One point of contact who steers partners and specialists and makes progress visible.
+
+## Questions about Complex Services
+
+### What are Complex Services?
+
+Complex Services support projects involving many parties, disciplines or countries. GL Ventures takes on project development, partner coordination and defined responsibilities in operational execution.
+
+### Does GL Ventures take on operational work?
+
+Yes. We take responsibility for defined workstreams, coordinate external specialists and support project organisation as well as site development and permitting processes.
+
+### Does GL Ventures support international projects?
+
+Yes. We support cross-border partnerships from market and partner selection through to coordination with local counterparts, in German or English.
+
+## Contact
+
+GL Ventures, Wollzeile 18/10, 1010 Vienna, Austria
+
+- Dominik Lerch, Managing Partner · Strategy & Venture Building: lerch@gl-ventures.at, +43 664 621 4729, [vCard](https://www.gl-ventures.at/vcard/dominik-lerch.vcf), [LinkedIn](https://www.linkedin.com/in/lerchd/)
+- Gianluca Graf, Managing Partner · Ventures & Operations: graf@gl-ventures.at, +43 660 646 3329, [vCard](https://www.gl-ventures.at/vcard/gianluca-graf.vcf), [LinkedIn](https://www.linkedin.com/in/gianluca-graf-2723a4242/)
+
+---
+
+# Strategic Advisory (Strategic business advice): GL Ventures
+
+URL: https://www.gl-ventures.at/en/services/strategic-advisory/  
+Updated: 2026-12-24
+
+> Clarity for your next business decision.
 
 Strategic Advisory creates a sound basis for decisions on growth, positioning and new business opportunities. GL Ventures combines market and business model perspectives with clear priorities, business cases and an actionable roadmap.
 
-- Positioning & business strategy: We sharpen the business model, strategic positioning and value proposition. Together, we define which opportunities to pursue and what needs to be in place to pursue them.
-- Growth & market access: We structure growth options, assess target markets and develop approaches to business development, partnerships and international collaboration.
-- Business cases & decisions: We turn strategic options into robust business cases. Assumptions, opportunities, risks and resource requirements become transparent and comparable for management decisions.
-- Governance & roadmap: We connect strategy with a clear way forward: priorities, responsibilities, decision processes and milestones. Turning direction into a practical implementation plan.
+## When we can help.
 
 - A new business area or market needs to be assessed before resources are committed.
 - Several growth options compete for budget and attention.
 - Positioning and value proposition have become blurred.
 - A decision needs a robust business case for management, boards or investors.
 
-- Sharper positioning: A clear business model and value proposition as the basis for every next step.
-- Assessed options: Growth options and target markets, structured and made comparable.
-- Robust business cases: Transparent assumptions, opportunities, risks and resource requirements.
-- An actionable roadmap: Priorities, responsibilities, decision processes and milestones.
+## What we take on.
 
-Q: What does Strategic Advisory at GL Ventures cover?
-A: Positioning and business strategy, growth and market access, business cases as a basis for decisions, and governance and a roadmap for implementation.
-Q: Does the work end with a strategy paper?
-A: No. The result is an actionable roadmap with priorities and responsibilities. If required, we continue to support implementation as part of Complex Services.
-Q: Which sectors is Strategic Advisory suited to?
-A: We combine strategic advisory in particular with experience in defense, energy, innovation, blockchain and digitalisation.
+- **Positioning & business strategy:** We sharpen the business model, strategic positioning and value proposition. Together, we define which opportunities to pursue and what needs to be in place to pursue them.
+- **Growth & market access:** We structure growth options, assess target markets and develop approaches to business development, partnerships and international collaboration.
+- **Business cases & decisions:** We turn strategic options into robust business cases. Assumptions, opportunities, risks and resource requirements become transparent and comparable for management decisions.
+- **Governance & roadmap:** We connect strategy with a clear way forward: priorities, responsibilities, decision processes and milestones. Turning direction into a practical implementation plan.
 
-## Venture Building: From a business idea to a viable company.
-URL: https://www.gl-ventures.at/en/services/venture-building/
+## What you receive.
+
+- **Sharper positioning:** A clear business model and value proposition as the basis for every next step.
+- **Assessed options:** Growth options and target markets, structured and made comparable.
+- **Robust business cases:** Transparent assumptions, opportunities, risks and resource requirements.
+- **An actionable roadmap:** Priorities, responsibilities, decision processes and milestones.
+
+## Questions about Strategic Advisory
+
+### What does Strategic Advisory at GL Ventures cover?
+
+Positioning and business strategy, growth and market access, business cases as a basis for decisions, and governance and a roadmap for implementation.
+
+### Does the work end with a strategy paper?
+
+No. The result is an actionable roadmap with priorities and responsibilities. If required, we continue to support implementation as part of Complex Services.
+
+### Which sectors is Strategic Advisory suited to?
+
+We combine strategic advisory in particular with experience in defense, energy, innovation, blockchain and digitalisation.
+
+## Contact
+
+GL Ventures, Wollzeile 18/10, 1010 Vienna, Austria
+
+- Dominik Lerch, Managing Partner · Strategy & Venture Building: lerch@gl-ventures.at, +43 664 621 4729, [vCard](https://www.gl-ventures.at/vcard/dominik-lerch.vcf), [LinkedIn](https://www.linkedin.com/in/lerchd/)
+- Gianluca Graf, Managing Partner · Ventures & Operations: graf@gl-ventures.at, +43 660 646 3329, [vCard](https://www.gl-ventures.at/vcard/gianluca-graf.vcf), [LinkedIn](https://www.linkedin.com/in/gianluca-graf-2723a4242/)
+
+---
+
+# Venture Building (Building new businesses): GL Ventures
+
+URL: https://www.gl-ventures.at/en/services/venture-building/  
+Updated: 2026-12-24
+
+> From a business idea to a viable company.
 
 Venture Building connects business model development with building the company itself. GL Ventures supports the business idea, business case, partnerships, governance, funding preparation and operational execution.
 
-- Idea & market validation: We assess target customers, market needs and commercial assumptions. The result is a clear business thesis and practical next steps for market validation.
-- Business model & business case: We structure the value proposition, revenue model, cost base and growth path. The business case provides a basis for entrepreneurial decisions and funding discussions.
-- Partnerships & company development: We develop the partnership and governance structure, prepare funding discussions and coordinate company development with the relevant specialists.
-- Market entry & execution: We turn the concept into an operational roadmap and support market entry, focusing on customer outreach, business development and the coordination of the next growth steps.
+## When we can help.
 
 - A business idea looks promising, but the market and assumptions have not yet been tested.
 - A technology needs to be turned into a viable business model.
 - A new business is to be built as a standalone company with partners.
 - Funding discussions are coming up and need a robust business case.
 
-- A validated business thesis: Tested assumptions on target customers, needs and commercial viability.
-- Business model & business case: Value proposition, revenue model, cost base and growth path as a basis for decisions.
-- Partnership & governance structure: A sound structure and well-prepared funding discussions.
-- A market entry roadmap: Concrete next steps for customer outreach and business development.
+## What we take on.
 
-Q: What is Venture Building?
-A: Venture Building connects business model development with building the company itself: from validating the idea through business case, partnership and governance structure to market entry.
-Q: At what stage does GL Ventures get involved?
-A: From the first business idea through to market entry. Depending on your needs, we support individual stages or the entire build.
-Q: Does GL Ventures support funding?
-A: We develop the business case, set up the partnership and governance structure and prepare funding discussions.
+- **Idea & market validation:** We assess target customers, market needs and commercial assumptions. The result is a clear business thesis and practical next steps for market validation.
+- **Business model & business case:** We structure the value proposition, revenue model, cost base and growth path. The business case provides a basis for entrepreneurial decisions and funding discussions.
+- **Partnerships & company development:** We develop the partnership and governance structure, prepare funding discussions and coordinate company development with the relevant specialists.
+- **Market entry & execution:** We turn the concept into an operational roadmap and support market entry, focusing on customer outreach, business development and the coordination of the next growth steps.
 
-## Our areas of expertise.
-- Defense: Strategic development and market access for defense and dual-use initiatives. Connecting technology, industrial partners and the stakeholders that matter.
-- Energy: New business models and partnerships in energy and infrastructure. From strategic assessment to the development of concrete projects.
-- Innovation: Turning technological potential into viable business models: with clear positioning, robust business cases and a route to market.
-- Blockchain: Blockchain, tokenisation and Web3 with a business purpose. Assessing use cases and developing practical business and partnership models.
-- Digitalisation: Digital transformation that starts with the business. Aligning processes, technology and organisation around a practical development agenda.
+## What you receive.
 
-## How we work.
-1. Understand: Get to the heart of the objective, the constraints and the questions that matter.
-2. Structure: Define the right approach, bring in the right partners and establish clear responsibility.
-3. Deliver: Enable decisions, coordinate the people involved and create tangible progress.
-- Personal responsibility: The partners work on your project themselves. No hand-offs to changing teams.
-- Strategy and delivery: We do not stop at the concept. We take on defined responsibilities in execution.
-- International: Cross-border projects and collaboration in German or English.
+- **A validated business thesis:** Tested assumptions on target customers, needs and commercial viability.
+- **Business model & business case:** Value proposition, revenue model, cost base and growth path as a basis for decisions.
+- **Partnership & governance structure:** A sound structure and well-prepared funding discussions.
+- **A market entry roadmap:** Concrete next steps for customer outreach and business development.
 
-## Personal commitment.
-GL Ventures is a boutique advisory based in Vienna. Dominik Lerch and Gianluca Graf combine entrepreneurship and international experience in ventures, energy and technology with personal commitment to delivery.
-- Dominik Lerch, Managing Partner · Strategy & Venture Building: Entrepreneur, investor-minded strategist and proven company builder with a track record across ventures, growth and exits, bringing together entrepreneurship, innovation and execution experience at the intersection of technology, capital and complex business. (lerch@gl-ventures.at, +43 664 621 4729, https://www.linkedin.com/in/lerchd/)
-- Gianluca Graf, Managing Partner · Ventures & Operations: Combines international venture and energy experience with business development, negotiation and the creation of strategic partnerships. Takes responsibility for business operations and hands-on execution. (graf@gl-ventures.at, +43 660 646 3329, https://www.linkedin.com/in/gianluca-graf-2723a4242/)
+## Questions about Venture Building
 
-## FAQ
-Q: What does GL Ventures do?
-A: GL Ventures provides Complex Services, Strategic Advisory and Venture Building. We support businesses, investors and public stakeholders with complex projects, strategic decisions and the development of new companies.
+### What is Venture Building?
 
-Q: How do the three services differ?
-A: Complex Services focus on managing and delivering demanding projects. Strategic Advisory provides the basis for strategic decisions. Venture Building combines business model development with building a company. The services can be combined depending on the project.
+Venture Building connects business model development with building the company itself: from validating the idea through business case, partnership and governance structure to market entry.
 
-Q: Who does GL Ventures work with?
-A: Businesses, investors and public stakeholders. Typical clients are leadership teams and capital providers who need to structure a complex project, prepare a strategic decision or build a new company.
+### At what stage does GL Ventures get involved?
 
-Q: Which sectors does GL Ventures cover?
-A: Our areas of expertise are defense and dual use, energy and infrastructure, innovation and technology commercialisation, blockchain and tokenisation, and digitalisation.
+From the first business idea through to market entry. Depending on your needs, we support individual stages or the entire build.
 
-Q: Does GL Ventures also handle execution?
-A: Yes. We take responsibility for defined workstreams, coordinate external specialists and support project organisation, site development and permitting processes, and the preparation of management decisions.
+### Does GL Ventures support funding?
 
-Q: Who is behind GL Ventures?
-A: GL Ventures is led by its Managing Partners Dominik Lerch (Strategy & Venture Building) and Gianluca Graf (Ventures & Operations). Both work on their clients’ projects personally.
-
-Q: What is the difference between strategic advisory and Venture Building?
-A: Strategic Advisory provides the basis for a decision: positioning, business case and roadmap. Venture Building goes further and helps build the company itself, from validating the business idea through partnership structure and funding preparation to market entry.
-
-Q: Where does GL Ventures work?
-A: GL Ventures is based at Wollzeile 18/10, 1010 Vienna, Austria. We also support international and cross-border projects and work in German and English.
-
-Q: How does an engagement start?
-A: Contact Dominik Lerch or Gianluca Graf by email or phone. In an initial conversation, we discuss your objective, constraints and support needs, then define an appropriate scope and next steps.
+We develop the business case, set up the partnership and governance structure and prepare funding discussions.
 
 ## Contact
+
 GL Ventures, Wollzeile 18/10, 1010 Vienna, Austria
 
+- Dominik Lerch, Managing Partner · Strategy & Venture Building: lerch@gl-ventures.at, +43 664 621 4729, [vCard](https://www.gl-ventures.at/vcard/dominik-lerch.vcf), [LinkedIn](https://www.linkedin.com/in/lerchd/)
+- Gianluca Graf, Managing Partner · Ventures & Operations: graf@gl-ventures.at, +43 660 646 3329, [vCard](https://www.gl-ventures.at/vcard/gianluca-graf.vcf), [LinkedIn](https://www.linkedin.com/in/gianluca-graf-2723a4242/)
+
 ---
+
+# GL Ventures: Team
+
+URL: https://www.gl-ventures.at/en/team/  
+Updated: 2026-12-24
+
+GL Ventures is a boutique advisory based in Vienna. Dominik Lerch and Gianluca Graf combine entrepreneurship and international experience in ventures, energy and technology with personal commitment to delivery.
+
+## [Dominik Lerch](https://www.gl-ventures.at/en/team/dominik-lerch/)
+
+Managing Partner · Strategy & Venture Building. Entrepreneur, investor-minded strategist and proven company builder with a track record across ventures, growth and exits, bringing together entrepreneurship, innovation and execution experience at the intersection of technology, capital and complex business.
+
+## [Gianluca Graf](https://www.gl-ventures.at/en/team/gianluca-graf/)
+
+Managing Partner · Ventures & Operations. Combines international venture and energy experience with business development, negotiation and the creation of strategic partnerships. Takes responsibility for business operations and hands-on execution.
+
+## Contact
+
+GL Ventures, Wollzeile 18/10, 1010 Vienna, Austria
+
+- Dominik Lerch, Managing Partner · Strategy & Venture Building: lerch@gl-ventures.at, +43 664 621 4729, [vCard](https://www.gl-ventures.at/vcard/dominik-lerch.vcf), [LinkedIn](https://www.linkedin.com/in/lerchd/)
+- Gianluca Graf, Managing Partner · Ventures & Operations: graf@gl-ventures.at, +43 660 646 3329, [vCard](https://www.gl-ventures.at/vcard/gianluca-graf.vcf), [LinkedIn](https://www.linkedin.com/in/gianluca-graf-2723a4242/)
+
+---
+
+# Dominik Lerch, GL Ventures
+
+URL: https://www.gl-ventures.at/en/team/dominik-lerch/  
+Updated: 2026-12-24
+
+Entrepreneur, investor-minded strategist and proven company builder with a track record across ventures, growth and exits, bringing together entrepreneurship, innovation and execution experience at the intersection of technology, capital and complex business.
+
+- Role: Managing Partner · Strategy & Venture Building
+- Company: GL Ventures, Vienna
+- Focus areas: Entrepreneurship · Innovation · Company Building
+- Languages: German, English
+- E-Mail: lerch@gl-ventures.at
+- Tel.: +43 664 621 4729
+- LinkedIn: https://www.linkedin.com/in/lerchd/
+- vCard: https://www.gl-ventures.at/vcard/dominik-lerch.vcf
+
+---
+
+# Gianluca Graf, GL Ventures
+
+URL: https://www.gl-ventures.at/en/team/gianluca-graf/  
+Updated: 2026-12-24
+
+Combines international venture and energy experience with business development, negotiation and the creation of strategic partnerships. Takes responsibility for business operations and hands-on execution.
+
+- Role: Managing Partner · Ventures & Operations
+- Company: GL Ventures, Vienna
+- Focus areas: Energy · Ventures · Operations
+- Languages: German, English
+- E-Mail: graf@gl-ventures.at
+- Tel.: +43 660 646 3329
+- LinkedIn: https://www.linkedin.com/in/gianluca-graf-2723a4242/
+- vCard: https://www.gl-ventures.at/vcard/gianluca-graf.vcf
+
+---
+
+# Legal notice: GL Ventures
+
+URL: https://www.gl-ventures.at/en/legal-notice/  
+Updated: 2026-12-24
+
+Information pursuant to § 5 Austrian E-Commerce Act and disclosure pursuant to § 25 Austrian Media Act. The German version is legally binding.
+
+- Media owner and website operator: GG Beratung
+- Address: Wollzeile 18/10, 1010 Vienna, Austria
+- Contact: Dominik Lerch, lerch@gl-ventures.at, +43 664 621 4729; Gianluca Graf, graf@gl-ventures.at, +43 660 646 3329
+
+## Disclosure pursuant to § 25 Austrian Media Act
+
+Media owner and publisher: GG Beratung, Wollzeile 18/10, 1010 Vienna, Austria. Editorial line: information about GL Ventures and its services.
+
+## Liability for content and links
+
+The content of this website has been prepared with care. We accept no liability for its accuracy, completeness or timeliness. The operators of linked external websites are solely responsible for their content.
+
+## Copyright
+
+The texts, images and design of this website are protected by copyright. Any use beyond the limits of copyright law requires the consent of the media owner.
+
+
+---
+
+# Privacy policy: GL Ventures
+
+URL: https://www.gl-ventures.at/en/privacy/  
+Updated: 2026-12-24
+
+## Controller
+
+GG Beratung, Wollzeile 18/10, 1010 Vienna, Austria. Email: lerch@gl-ventures.at, graf@gl-ventures.at.
+
+## Principle
+
+We process personal data only in accordance with the General Data Protection Regulation (GDPR) and the Austrian Data Protection Act (DSG). This website uses no cookies, no analytics or tracking tools and loads no third-party content. Fonts and images are served directly from our own server.
+
+## Hosting and server log files
+
+This website is hosted by World4You Internet Services GmbH, Austria. When you visit the website, the server processes technically necessary data: IP address, date and time, requested page, amount of data transferred, referrer, and browser and operating system.
+
+This processing serves the secure and stable operation of the website and is based on our legitimate interest (Art. 6(1)(f) GDPR). Log files are deleted automatically in line with the hosting provider’s retention rules. World4You processes this data on our behalf (Art. 28 GDPR).
+
+## Contact by email or phone
+
+If you contact us, we process your details to handle your enquiry and any follow-up questions. The legal basis is the performance of pre-contractual measures (Art. 6(1)(b) GDPR) or our legitimate interest in responding (Art. 6(1)(f) GDPR). We keep the data for as long as the enquiry requires or statutory retention obligations apply. We do not share it without your consent.
+
+## External links
+
+This website contains links to LinkedIn. Data is only transferred to LinkedIn once you click such a link. LinkedIn’s privacy policy then applies.
+
+## Your rights
+
+You have the right of access, rectification, erasure, restriction of processing, data portability and objection (Art. 15 to 21 GDPR). Please contact us at one of the email addresses above.
+
+If you believe that the processing of your data violates data protection law, you can lodge a complaint with the Austrian Data Protection Authority (Barichgasse 40–42, 1030 Vienna, www.dsb.gv.at).
+
+Last updated: 2026-12-23

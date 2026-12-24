@@ -3,8 +3,8 @@
 
     python3 build.py          # writes the complete site to ./public
 
-Content lives in src/content.py, styles/scripts/images in src/static.
-Upload the contents of ./public to the web root.
+Content lives in src/content.py, styles, scripts and images in src/static.
+Every page is written twice: as HTML and as Markdown (index.md) for AI assistants.
 """
 import base64
 import datetime
@@ -43,13 +43,24 @@ CHANGED = last_changed()
 D = SITE["domain"]
 ORG_ID = f"{D}/#organization"
 
+# Values from src/content.py; an environment variable of the same name in capitals overrides (used for local tests).
+TRACKING = {key: os.environ.get(key.upper(), value) for key, value in SITE["tracking"].items()}
+TAG_ID = TRACKING["google_tag_id"].strip()
+if TAG_ID and not re.fullmatch(r"(G|GT|AW)-[A-Z0-9-]+", TAG_ID):
+    raise SystemExit(f"google_tag_id {TAG_ID!r}: expected a Google tag ID such as G-AB12CD34EF (GTM containers are not supported)")
+
+# The line drawing that belongs to each service (see src/static/lines.js).
+FORMATION = {"complex-services": "converge", "strategic-advisory": "branch", "venture-building": "build"}
+
+
+# ---------------------------------------------------------------- text helpers
 
 def e(s):
     return escape(str(s), quote=True)
 
 
 def rich(s):
-    """Escape a headline and turn *marked* phrases into the italic accent."""
+    """Escape a headline and turn *marked* phrases into the wide setting."""
     return re.sub(r"\*(.+?)\*", r"<em>\1</em>", e(s))
 
 
@@ -57,45 +68,14 @@ def plain(s):
     return s.replace("*", "")
 
 
-def asset_version(name):
-    return hashlib.sha256((STATIC / name).read_bytes()).hexdigest()[:10]
+def lockup(name):
+    """Names follow the brand: first word narrow, the rest wide."""
+    first, _, rest = name.partition(" ")
+    return f"{e(first)} <em>{e(rest)}</em>" if rest else e(first)
 
 
-ICON = {
-    "arrow": '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>',
-    "down": '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6"/></svg>',
-    "out": '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>',
-    "mail": '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
-    "phone": '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>',
-    "pin": '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg>',
-    "check": '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>',
-    "save": '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 19a6.5 6.5 0 0 1 11.6-4M18 14v6m-3-3h6"/></svg>',
-    "linkedin": '<svg class="i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0h.01Z"/></svg>',
-}
-
-SECTOR_ICON = {
-    "Defense": '<path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z"/>',
-    "Energy": '<path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/>',
-    "Innovation": '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z"/>',
-    "Blockchain": '<path d="M12 2 3 7v10l9 5 9-5V7l-9-5Z"/><path d="m3 7 9 5 9-5M12 12v10"/>',
-    "Digitalisierung": '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
-}
-SECTOR_ICON["Digitalisation"] = SECTOR_ICON["Digitalisierung"]
-
-
-def sector_icon(title):
-    return f'<svg class="sector-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true">{SECTOR_ICON[title]}</svg>'
-
-
-def og_image_name(L):
-    return "og-image.jpg" if L["lang"] == "de" else "og-image-en.jpg"
-
-
-# Values from src/content.py; an environment variable of the same name in capitals overrides (used for local tests).
-TRACKING = {key: os.environ.get(key.upper(), value) for key, value in SITE["tracking"].items()}
-TAG_ID = TRACKING["google_tag_id"].strip()
-if TAG_ID and not re.fullmatch(r"(G|GT|AW)-[A-Z0-9-]+", TAG_ID):
-    raise SystemExit(f"google_tag_id {TAG_ID!r}: expected a Google tag ID such as G-AB12CD34EF (GTM containers are not supported)")
+def other(L):
+    return [x for x in LANGS if x is not L][0]
 
 
 def person_path(L, pid):
@@ -106,8 +86,122 @@ def service_path(L, sid):
     return L["paths"]["service"].format(id=sid)
 
 
-def other(L):
-    return [x for x in LANGS if x is not L][0]
+def plain_address(L):
+    return f"{SITE['street']}, {SITE['postal_code']} {SITE['city'][L['lang']]}, {SITE['country'][L['lang']]}"
+
+
+# ---------------------------------------------------------------- assets
+
+# These keep their names because other places refer to them (browsers, search engines, Apache).
+FIXED_NAMES = {".htaccess", "speculation-rules.json", "favicon.ico", "favicon.svg", "apple-touch-icon.png", "assets/logo-512.png"}
+SOURCES = {"styles.css", "lines.js", "main.js"}  # published as one stylesheet and one script
+
+
+def hashed(name, data):
+    stem, _, suffix = name.rpartition(".")
+    return f"{stem}.{hashlib.sha256(data).hexdigest()[:10]}.{suffix}"
+
+
+def collect_assets():
+    """Map each public path to its bytes. Everything except FIXED_NAMES carries a content hash
+    in its file name: browsers may cache it for a year, and a half-finished upload can never
+    pair a new page with an old stylesheet."""
+    files, urls = {}, {}
+    for source in sorted(STATIC.rglob("*")):
+        name = source.relative_to(STATIC).as_posix()
+        if source.is_dir() or name in SOURCES:
+            continue
+        data = source.read_bytes()
+        target = name if name in FIXED_NAMES or name.endswith(".txt") else hashed(name, data)
+        files[target] = data
+        urls[name.removeprefix("assets/")] = f"/{target}"
+
+    css = (STATIC / "styles.css").read_text(encoding="utf-8")
+    css = re.sub(r'url\("/assets/([^"]+)"\)', lambda m: f'url("{urls[m.group(1)]}")', css)
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    css = re.sub(r"\s+", " ", css)
+    css = re.sub(r"\s*([{};,])\s*", r"\1", css).replace(";}", "}").strip()
+
+    # One block scope for both files; indentation and full-line comments are dropped.
+    js = "\n".join((STATIC / name).read_text(encoding="utf-8") for name in ("lines.js", "main.js"))
+    js = re.sub(r"^\s*/\*.*?\*/\s*$", "", js, flags=re.S | re.M)
+    js = "{\n" + "\n".join(line.strip() for line in js.splitlines() if line.strip()) + "\n}\n"
+
+    for name, text in (("site.css", css), ("site.js", js)):
+        data = text.encode("utf-8")
+        target = "assets/" + hashed(name, data)
+        files[target] = data
+        urls[name] = f"/{target}"
+    return files, urls
+
+
+FILES, ASSET = collect_assets()
+
+
+def asset(name):
+    return ASSET[name]
+
+
+def og_image(key, L):
+    """Preview image for shared links; pages without their own use the home image."""
+    return ASSET.get(f"og-{key}-{L['lang']}.jpg") or ASSET[f"og-home-{L['lang']}.jpg"]
+
+
+# ---------------------------------------------------------------- drawings
+
+def svg(body, cls="i", box="0 0 24 24", extra=""):
+    return f'<svg class="{cls}" viewBox="{box}" fill="none" stroke="currentColor" aria-hidden="true"{extra}>{body}</svg>'
+
+
+ICON = {
+    "arrow": svg('<path d="M4 12h16m-6-6 6 6-6 6"/>'),
+    "mail": svg('<path d="M3 5.5h18v13H3z"/><path d="m3 7 9 6 9-6"/>'),
+    "phone": svg('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>'),
+    "save": svg('<circle cx="10" cy="8" r="3.5"/><path d="M3.5 19a6.5 6.5 0 0 1 11.6-4M18 14v6m-3-3h6"/>'),
+    "linkedin": '<svg class="i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg>',
+}
+
+# The mark: one thread, one loop, then straight on.
+MARK = svg('<path d="M2 23H14C29 23 31 4 20.5 4S12 23 27 23H39"/>', "mark", "0 0 41 27")
+
+
+def sector_glyph(index):
+    """Small line drawings in the language of the big ones: many lines, one of them red."""
+    lines, thread = [], ""
+    if index == 0:  # defense: range rings around a protected point
+        lines = [f'<circle cx="60" cy="48" r="{r}"/>' for r in range(12, 350, 14)]
+        thread = "M60 48H400"
+    elif index == 1:  # energy: waves of growing amplitude
+        for i in range(9):
+            swing = (5 - abs(i - 4)) * 8
+            d = f"M0 {8 + i * 10}q20-{swing} 40 0" + "t40 0" * 9
+            if i == 4:
+                thread = d
+            else:
+                lines.append(f'<path d="{d}"/>')
+    elif index == 2:  # innovation: rays from one spark
+        ends = [(22, 0), (52, 0), (86, 0), (126, 0), (176, 0), (244, 0), (342, 0), (400, 41), (400, 57), (400, 70), (400, 81), (400, 90)]
+        lines = [f'<path d="M1 95L{x} {y}"/>' for x, y in ends]
+        thread = "M1 95L400 21"
+    elif index == 3:  # blockchain: links of a chain
+        for i in range(5):
+            x = 40 + i * 80
+            lines += [f'<rect x="{x - w / 2:g}" y="{48 - h / 2:g}" width="{w}" height="{h}" rx="{h / 2:g}"/>' for w, h in ((106, 78), (92, 64), (78, 50))]
+        thread = "M0 48H400"
+    else:  # digitalisation: analogue waves become steps
+        for i in range(9):
+            y = 13 + i * 9
+            d = f"M0 {y}q12.5-18 25 0" + "t25 0" * 7 + "".join("v-8h20v8h20" for _ in range(5))
+            if i == 4:
+                thread = d
+            else:
+                lines.append(f'<path d="{d}"/>')
+    return svg("".join(lines) + f'<path class="thread" d="{thread}" pathLength="1"/>', "glyph", "0 0 400 96", ' preserveAspectRatio="xMinYMid slice"')
+
+
+def field(kind, cls=""):
+    """Canvas for a line drawing; purely decorative, drawn by lines.js."""
+    return f'<canvas class="field {cls}" data-field="{kind}" aria-hidden="true"></canvas>'
 
 
 # ---------------------------------------------------------------- structured data
@@ -122,25 +216,30 @@ def address_ld(L):
     }
 
 
+def image_ld(path, width, height):
+    return {"@type": "ImageObject", "url": f"{D}{path}", "width": width, "height": height}
+
+
 def org_ld(L):
     org = {
         "@type": ["Organization", "ProfessionalService"],
         "@id": ORG_ID,
         "name": SITE["name"],
-        "alternateName": f"{SITE['name']} {SITE['city'][L['lang']]}",
+        "alternateName": [f"{SITE['name']} {city}" for city in SITE["city"].values()],
         "url": f"{D}/",
         "description": L["home"]["description"],
-        "slogan": L["ui"]["tagline"],
-        "logo": {"@type": "ImageObject", "url": f"{D}/assets/logo-512.png", "width": 512, "height": 512},
-        "image": f"{D}/assets/og-image.jpg",
+        "disambiguatingDescription": SITE["disambiguation"][L["lang"]],
+        "slogan": f"{L['home']['h1_a']} {L['home']['h1_b']}",
+        "logo": image_ld("/assets/logo-512.png", 512, 512),
+        "image": f"{D}{og_image('home', L)}",
         "address": address_ld(L),
         "hasMap": SITE["maps"],
         "geo": {"@type": "GeoCoordinates", "latitude": SITE["geo"]["lat"], "longitude": SITE["geo"]["lng"]},
         "telephone": SITE["people"][0]["phone"],
         "email": SITE["people"][0]["email"],
         "areaServed": [{"@type": "Country", "name": "Austria"}, {"@type": "Place", "name": "Europe"}, "International"],
-        "availableLanguage": ["de", "en"],
-        "knowsAbout": [s["title"] for s in L["sectors"]] + [L["services"][sid]["name"] for sid in SERVICE_IDS],
+        "knowsLanguage": ["de", "en"],
+        "knowsAbout": [s["title"] for s in L["sectors"]] + [L["services"][sid]["kicker"] for sid in SERVICE_IDS],
         "contactPoint": [
             {
                 "@type": "ContactPoint",
@@ -152,17 +251,28 @@ def org_ld(L):
             }
             for p in SITE["people"]
         ],
-        "employee": [{"@id": f"{D}/#{p['id']}"} for p in SITE["people"]],
+        "employee": [person_ref(L, p) for p in SITE["people"]],
         "hasOfferCatalog": {
             "@type": "OfferCatalog",
-            "name": f"{SITE['name']} Services",
+            "name": L["ui"]["services"],
             "itemListElement": [
-                {"@type": "Offer", "itemOffered": {"@id": f"{D}{service_path(L, sid)}#service"}} for sid in SERVICE_IDS
+                {"@type": "Offer", "itemOffered": service_ref(L, sid)} for sid in SERVICE_IDS
             ],
         },
-        "sameAs": [],
     }
+    if SITE["profiles"]:
+        org["sameAs"] = SITE["profiles"]
     return org
+
+
+def person_ref(L, p):
+    """Short form for pages that only mention a person: each page stays readable on its own."""
+    return {"@type": "Person", "@id": f"{D}/#{p['id']}", "name": p["name"], "url": f"{D}{person_path(L, p['id'])}"}
+
+
+def service_ref(L, sid):
+    url = f"{D}{service_path(L, sid)}"
+    return {"@type": "Service", "@id": f"{url}#service", "name": L["services"][sid]["name"], "url": url}
 
 
 def person_ld(L, p):
@@ -171,9 +281,11 @@ def person_ld(L, p):
         "@type": "Person",
         "@id": f"{D}/#{p['id']}",
         "name": p["name"],
-        "jobTitle": t["role"],
+        "givenName": p["given"],
+        "familyName": p["family"],
+        "jobTitle": t["role"].replace(" · ", ", "),
         "description": t["bio"],
-        "image": f"{D}/assets/{p['image']}-960.webp",
+        "image": image_ld(asset(f"{p['image']}-portrait.webp"), 800, 1000),
         "email": p["email"],
         "telephone": p["phone"],
         "worksFor": {"@id": ORG_ID},
@@ -195,10 +307,10 @@ def service_ld(L, sid):
         "serviceType": s["kicker"],
         "description": s["summary"],
         "url": url,
+        "image": f"{D}{og_image(sid, L)}",
         "provider": {"@id": ORG_ID},
         "areaServed": "International",
-        "availableLanguage": ["de", "en"],
-        "audience": [{"@type": "BusinessAudience", "name": a["title"]} for a in L["home"]["audiences"]],
+        "audience": [{"@type": "BusinessAudience", "name": a["title"], "audienceType": a["title"]} for a in L["home"]["audiences"]],
         "hasOfferCatalog": {
             "@type": "OfferCatalog",
             "name": s["name"],
@@ -231,9 +343,20 @@ def breadcrumb_ld(url, crumbs):
     }
 
 
-def webpage_ld(L, url, title, description, extra=None):
-    page = {
-        "@type": "WebPage",
+def service_list_ld(L, url):
+    return {
+        "@type": "ItemList",
+        "@id": f"{url}#services",
+        "name": f"{SITE['name']}: {L['ui']['services']}",
+        "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "item": service_ld(L, sid)} for i, sid in enumerate(SERVICE_IDS)
+        ],
+    }
+
+
+def webpage_ld(L, url, title, description, image, kind="WebPage", **extra):
+    return {
+        "@type": kind,
         "@id": f"{url}#webpage",
         "url": url,
         "name": title,
@@ -242,10 +365,9 @@ def webpage_ld(L, url, title, description, extra=None):
         "isPartOf": {"@id": f"{D}/#website"},
         "about": {"@id": ORG_ID},
         "dateModified": CHANGED,
-        "primaryImageOfPage": f"{D}/assets/{og_image_name(L)}",
+        "primaryImageOfPage": image_ld(image, 1200, 630),
+        **extra,
     }
-    page.update(extra or {})
-    return page
 
 
 def website_ld():
@@ -260,6 +382,8 @@ def website_ld():
 
 
 def jsonld(graph):
+    if not graph:
+        return ""
     data = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, separators=(",", ":"))
     data = data.replace("</", "<\\/")
     return f'<script type="application/ld+json">{data}</script>'
@@ -276,22 +400,20 @@ def verification_meta():
     return out
 
 
-def head(L, *, path, alt_path, title, description, graph, robots="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1", preload_hero=False):
+def head(L, *, path, alt_path, title, description, graph, image=None, indexed=True, og_type="website"):
     url = f"{D}{path}"
-    de_path, en_path = (path, alt_path) if L["lang"] == "de" else (alt_path, path)
-    css_v, js_v = asset_version("styles.css"), asset_version("main.js")
-    hero = ""
-    if preload_hero:
-        hero = '<link rel="preload" href="/assets/hero-1672.webp" as="image" imagesrcset="/assets/hero-640.webp 640w, /assets/hero-1080.webp 1080w, /assets/hero-1672.webp 1672w" imagesizes="100vw" fetchpriority="high">'
-    alternates = ""
+    image = image or og_image("home", L)
+    alternates = markdown = ""
     if alt_path:
+        de_path, en_path = (path, alt_path) if L["lang"] == "de" else (alt_path, path)
         alternates = (
             f'<link rel="alternate" hreflang="de" href="{D}{de_path}">'
             f'<link rel="alternate" hreflang="en" href="{D}{en_path}">'
             f'<link rel="alternate" hreflang="x-default" href="{D}{de_path}">'
         )
-    og_alt = "en_GB" if L["lang"] == "de" else "de_AT"
-    og_img = f"{D}/assets/{og_image_name(L)}"
+        markdown = f'\n<link rel="alternate" type="text/markdown" href="{path}index.md">'
+    robots = "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" if indexed else "noindex,follow"
+    canonical = f'<link rel="canonical" href="{url}">' if indexed else ""
     return f"""<!doctype html>
 <html lang="{L['lang']}"{f' data-gtag="{e(TAG_ID)}"' if TAG_ID else ''}>
 <head>
@@ -302,545 +424,672 @@ def head(L, *, path, alt_path, title, description, graph, robots="index,follow,m
 <meta name="robots" content="{robots}">
 <meta name="author" content="{e(SITE['name'])}">
 <meta name="format-detection" content="telephone=no">{verification_meta()}
-<meta name="theme-color" content="#0a111c">
-<meta name="geo.region" content="AT-9"><meta name="geo.placename" content="{e(SITE['city'][L['lang']])}"><meta name="geo.position" content="{SITE['geo']['lat']};{SITE['geo']['lng']}"><meta name="ICBM" content="{SITE['geo']['lat']}, {SITE['geo']['lng']}">
-<link rel="canonical" href="{url}">{alternates}
-<meta property="og:type" content="website"><meta property="og:site_name" content="{e(SITE['name'])}"><meta property="og:locale" content="{L['locale']}"><meta property="og:locale:alternate" content="{og_alt}">
+<meta name="theme-color" content="#0a1236" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0d1640" media="(prefers-color-scheme: dark)">
+<meta name="geo.region" content="AT-9"><meta name="geo.placename" content="{e(SITE['city'][L['lang']])}"><meta name="geo.position" content="{SITE['geo']['lat']};{SITE['geo']['lng']}">
+{canonical}{alternates}{markdown}
+<meta property="og:type" content="{og_type}"><meta property="og:site_name" content="{e(SITE['name'])}"><meta property="og:locale" content="{L['locale']}"><meta property="og:locale:alternate" content="{other(L)['locale']}">
 <meta property="og:url" content="{url}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(description)}">
-<meta property="og:image" content="{og_img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{e(SITE['name'])}: {e(L['ui']['tagline'])}">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(description)}"><meta name="twitter:image" content="{og_img}">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
-<link rel="alternate" type="text/markdown" title="LLM summary" href="/llms.txt">
-<link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/instrument-serif-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>{hero}
-<link rel="stylesheet" href="/styles.css?v={css_v}">
-<script src="/main.js?v={js_v}" defer></script>
+<meta property="og:image" content="{D}{image}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{e(title)}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="{asset('gl-sans.woff2')}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{asset('site.css')}">
+<script src="{asset('site.js')}" defer></script>
 {jsonld(graph)}
 </head>
 """
 
 
-def header(L, *, alt_path, home, plain=False):
-    ui = L["ui"]
-    h = L["paths"]["home"]
-    base = "" if home else h
+def header(L, *, path, alt_path, kind):
+    """kind: "home" (section links), "sub" (pages with their own contact section) or "plain"."""
+    ui, paths, o = L["ui"], L["paths"], other(L)
+    base = "" if kind == "home" else paths["home"]
     links = [
-        (f"{base}#services", ui["services"]),
-        (f"{base}#about", ui["about"]),
+        ("#services" if kind == "home" else paths["services"], ui["services"]),
+        ("#about" if kind == "home" else paths["team"], ui["team"]),
         (f"{base}#sectors", ui["sectors"]),
         (f"{base}#approach", ui["approach"]),
-        (f"{base}#faq", ui["faq"]),
     ]
-    nav = "".join(f'<a class="nav-link" href="{href}">{e(label)}</a>' for href, label in links)
-    o = other(L)
-    switch = f'<span class="lang-current" aria-current="true" title="{e(ui["lang_name"])}">{L["lang"].upper()}</span>'
-    if alt_path:
-        switch += f'<a class="lang-link" href="{alt_path}" lang="{o["lang"]}" hreflang="{o["lang"]}" title="{e(o["ui"]["lang_name"])}">{o["lang"].upper()}</a>'
-    return f"""<body class="{'page-home' if home else ('page-plain' if plain else 'page-sub')}">
+    def link(href, label):
+        current = ' aria-current="page"' if href == path else ""
+        active = " active" if href.startswith("/") and "#" not in href and path.startswith(href) else ""
+        return f'<a class="nav-link{active}" href="{href}"{current}>{e(label)}</a>'
+
+    nav = "".join(link(*item) for item in links)
+    contact = "#contact" if kind != "plain" else f"{paths['home']}#contact"
+    switch = "".join(
+        f'<span aria-current="true"><span class="sr-only">{e(ui["lang_name"])}</span><span aria-hidden="true">{L["lang"].upper()}</span></span>' if x is L else
+        f'<a class="lang-link" href="{alt_path or o["paths"]["home"]}" lang="{x["lang"]}" hreflang="{x["lang"]}"><span class="sr-only">{e(x["ui"]["lang_name"])}</span><span aria-hidden="true">{x["lang"].upper()}</span></a>'
+        for x in LANGS
+    )
+    return f"""<body class="page-{kind}">
 <a class="skip-link" href="#main">{e(ui['skip'])}</a>
 <header class="site-header" id="header"><div class="wrap header-inner">
-<a class="brand" href="{h}" title="{e(ui['home'])}"><span class="brand-mark">GL</span> <span class="brand-word">Ventures</span></a>
-<nav class="nav" id="main-nav" aria-label="{e(ui['nav_label'])}">{nav}<a class="nav-link nav-cta" href="{base}#contact">{e(ui['contact'])}{ICON['arrow']}</a></nav>
+<a class="brand" href="{paths['home']}">{MARK}<span class="lockup">{lockup(SITE['name'])}</span></a>
+<nav class="nav" id="main-nav" aria-label="{e(ui['nav_label'])}">{nav}<a class="nav-link nav-cta" href="{contact}">{e(ui['contact'])}</a></nav>
 <div class="header-tools"><div class="lang-switch">{switch}</div>
 <button class="menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="{e(ui['menu_open'])}" data-open-label="{e(ui['menu_open'])}" data-close-label="{e(ui['menu_close'])}"><span></span></button></div>
-</div><div class="scroll-progress" aria-hidden="true"></div></header>
+</div></header>
 """
 
 
 def footer(L):
-    ui = L["ui"]
-    year = CHANGED[:4]
-    services = "".join(
-        f'<li><a href="{service_path(L, sid)}">{e(L["services"][sid]["name"])}</a></li>' for sid in SERVICE_IDS
-    )
-    people = "".join(
-f'<li class="footer-person"><a class="footer-name" href="{person_path(L, p["id"])}">{e(p["name"])}</a><a href="tel:{p["phone"]}">{p["phone_display"]}</a><a href="mailto:{p["email"]}">{p["email"]}</a></li>'
-        for p in SITE["people"]
-    )
+    ui, paths = L["ui"], L["paths"]
+    services = "".join(f'<li><a href="{service_path(L, sid)}">{e(L["services"][sid]["name"])}</a></li>' for sid in SERVICE_IDS)
+    people = "".join(f'<li><a href="{person_path(L, p["id"])}">{e(p["name"])}</a></li>' for p in SITE["people"])
     settings = consent = ""
     if TAG_ID:
         # Google Analytics loads only after "accept"; both buttons carry equal weight.
-        settings = f'<button type="button" class="footer-button" data-consent-open>{e(ui["consent_settings"])}</button>'
+        settings = f'<button type="button" class="link-button" data-consent-open>{e(ui["consent_settings"])}</button>'
         consent = f"""
 <div class="consent" id="consent" role="dialog" aria-label="{e(ui['consent_label'])}" hidden>
-<p>{e(ui['consent_text'])} <a href="{L['paths']['privacy']}">{e(ui['consent_more'])}</a></p>
+<p>{e(ui['consent_text'])} <a href="{paths['privacy']}">{e(ui['consent_more'])}</a></p>
 <div class="consent-actions"><button type="button" data-consent="denied">{e(ui['consent_decline'])}</button><button type="button" data-consent="granted">{e(ui['consent_accept'])}</button></div>
 </div>"""
-    return f"""<footer class="site-footer"><div class="wrap">
+    return f"""<footer class="site-footer ink"><div class="wrap">
 <div class="footer-grid">
-<div class="footer-brand"><a class="brand" href="{L['paths']['home']}"><span class="brand-mark">GL</span> <span class="brand-word">Ventures</span></a><p>{e(ui['tagline'])}</p></div>
-<div><p class="footer-title">{e(ui['services'])}</p><ul>{services}</ul></div>
-<div><p class="footer-title">{e(ui['contact'])}</p><ul>{people}</ul></div>
-<div><p class="footer-title">{e(ui['location'])}</p><address>{e(SITE['name'])}<br>{e(SITE['street'])}<br>{SITE['postal_code']} {e(SITE['city'][L['lang']])}, {e(SITE['country'][L['lang']])}</address></div>
+<p class="footer-brand lockup">{lockup(SITE['name'])}</p>
+<div><p class="footer-title"><a href="{paths['services']}">{e(ui['services'])}</a></p><ul>{services}</ul></div>
+<div><p class="footer-title"><a href="{paths['team']}">{e(ui['team'])}</a></p><ul>{people}</ul></div>
+<address><p class="footer-title">{e(ui['location'])}</p>{e(SITE['street'])}<br>{SITE['postal_code']} {e(SITE['city'][L['lang']])}, {e(SITE['country'][L['lang']])}<br><a href="{e(SITE['maps'])}" target="_blank" rel="noopener noreferrer">{e(ui['route'])}</a></address>
 </div>
-<div class="footer-bottom"><span>© {year} {e(SITE['name'])}. {e(ui['rights'])}</span>
-<nav aria-label="{e(ui['legal_nav'])}"><a href="{L['paths']['imprint']}">{e(ui['imprint'])}</a><a href="{L['paths']['privacy']}">{e(ui['privacy'])}</a>{settings}<a href="/sitemap.xml">Sitemap</a></nav></div>
-</div><p class="footer-wordmark" aria-hidden="true">GL <em>Ventures</em></p></footer>{consent}
+<div class="footer-bottom"><span>© {CHANGED[:4]} {e(SITE['name'])}. {e(ui['rights'])}</span>
+<nav aria-label="{e(ui['legal_nav'])}"><a href="{paths['home']}#faq">{e(ui['faq'])}</a><a href="{paths['imprint']}">{e(ui['imprint'])}</a><a href="{paths['privacy']}">{e(ui['privacy'])}</a>{settings}</nav></div>
+</div></footer>{consent}
 </body>
 </html>
 """
 
 
-def section_head(eyebrow, title, lead=None, hid=None, cls="", extra=""):
-    lead_html = (f'<p class="lead">{e(lead)}</p>' if lead else "") + extra
-    return f'<div class="section-head {cls} reveal"><div><p class="eyebrow">{e(eyebrow)}</p><h2 id="{hid}">{rich(title)}</h2></div>{lead_html}</div>'
+# ---------------------------------------------------------------- components
+
+def disclosures(items, group):
+    rows = "".join(
+        f'<details name="{group}"{" open" if i == 0 else ""}><summary><span>{e(f["q"])}</span><i aria-hidden="true"></i></summary><p>{e(f["a"])}</p></details>'
+        for i, f in enumerate(items)
+    )
+    return f'<div class="faq">{rows}</div>'
 
 
-def disclosures(items, group, numbered=False):
-    out = []
-    for i, f in enumerate(items):
-        num = f'<span class="num">{i + 1:02d}</span>' if numbered else ""
-        out.append(
-            f'<details class="disclosure" name="{group}"{" open" if i == 0 else ""}><summary>{num}<span class="q">{e(f["q"])}</span><span class="plus" aria-hidden="true"></span></summary>'
-            f'<div class="disclosure-body"><p>{e(f["a"])}</p></div></details>'
-        )
-    return f'<div class="disclosures">{"".join(out)}</div>'
+def facts(rows, cls="facts"):
+    """rows: (label, html)"""
+    return f'<dl class="{cls}">' + "".join(f"<div><dt>{e(k)}</dt><dd>{v}</dd></div>" for k, v in rows) + "</dl>"
 
 
-def contact_cards(L):
+def key_facts(L):
+    """The short answers search and answer engines look for, in plain sight."""
     ui = L["ui"]
-    cards = []
-    for p in SITE["people"]:
-        t = L["people"][p["id"]]
-        cards.append(f"""<article class="contact-card" id="contact-{p['id']}">
-<div class="contact-person"><img src="/assets/{p['image']}-avatar.webp" width="160" height="160" alt="" loading="lazy" decoding="async"><div><h3>{e(p['name'])}</h3><p class="meta">{e(t['role'])}</p></div></div>
-<div class="contact-actions">
-<a class="action action-primary" href="tel:{p['phone']}">{ICON['phone']}<span>{p['phone_display']}</span></a>
-<a class="action action-primary" href="mailto:{p['email']}">{ICON['mail']}<span>{p['email']}</span></a>
-<a class="action" href="/vcard/{p['id']}.vcf" download="{p['id']}.vcf">{ICON['save']}<span>{e(ui['save_contact'])}</span></a>
-<a class="action" href="{p['linkedin']}" target="_blank" rel="noopener noreferrer">{ICON['linkedin']}<span>LinkedIn</span><span class="sr-only">: {e(p['name'])}</span></a>
-</div></article>""")
-    return "".join(cards)
-
-
-def plain_address(L):
-    return f"{SITE['street']}, {SITE['postal_code']} {SITE['city'][L['lang']]}, {SITE['country'][L['lang']]}"
-
-
-def address_line(L):
-    return f"{e(SITE['street'])}, {SITE['postal_code']} {e(SITE['city'][L['lang']])}, {e(SITE['country'][L['lang']])}"
-
-
-def contact_address(L):
-    return (f'<p class="cta-address">{ICON["pin"]}<span>{address_line(L)}<br>'
-            f'<a href="{e(SITE["maps"])}" target="_blank" rel="noopener noreferrer">{e(L["ui"]["route"])}</a></span></p>')
-
-
-def quick_contact(L):
-    """Mobile bar: business-card visitors usually know which partner they met."""
-    links = "".join(
-        f'<a href="#contact-{p["id"]}"><img src="/assets/{p["image"]}-avatar.webp" width="160" height="160" alt="" loading="lazy" decoding="async"><span>{e(p["name"])}</span></a>'
-        for p in SITE["people"]
-    )
-    return f'<nav class="quick-contact" aria-label="{e(L["ui"]["quick_contact"])}">{links}</nav>\n'
-
-
-def cta_band(L, title=None, lead=None):
-    ui = L["ui"]
-    return f"""<section class="cta-band" id="contact" aria-labelledby="contact-title"><div class="wrap">
-<div class="cta-head reveal"><div><p class="eyebrow">{e(ui['contact'])}</p><h2 id="contact-title">{rich(title or ui['cta_title'])}</h2></div>
-<div><p class="lead">{e(lead or ui['cta_text'])}</p>{contact_address(L)}</div></div>
-<div class="contact-cards reveal">{contact_cards(L)}</div>
-</div></section>
-"""
-
-
-def hero_media(priority=False):
-    prio = ' fetchpriority="high"' if priority else ""
-    return ('<div class="hero-media" aria-hidden="true"><img class="hero-image" src="/assets/hero-1672.webp" '
-            'srcset="/assets/hero-640.webp 640w, /assets/hero-1080.webp 1080w, /assets/hero-1672.webp 1672w" sizes="100vw" '
-            f'width="1672" height="941" alt=""{prio} decoding="async"><div class="hero-shade"></div></div>')
-
-
-# ---------------------------------------------------------------- pages
-
-def page_home(L):
-    H, ui = L["home"], L["ui"]
-    path, alt = L["paths"]["home"], other(L)["paths"]["home"]
-    url = f"{D}{path}"
-    graph = [
-        org_ld(L),
-        website_ld(),
-        webpage_ld(L, url, H["title"], H["description"], {
-            "mainEntity": {"@id": f"{url}#services"},
-            "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".hero-intro", ".facts-compact"]},
-        }),
-        {
-            "@type": "ItemList",
-            "@id": f"{url}#services",
-            "name": f"{SITE['name']} Services",
-            "itemListElement": [
-                {"@type": "ListItem", "position": i + 1, "item": service_ld(L, sid)} for i, sid in enumerate(SERVICE_IDS)
-            ],
-        },
-        *[person_ld(L, p) for p in SITE["people"]],
-        faq_ld(url, H["faq"]),
-    ]
-
-    audiences = "".join(
-        f'<li class="audience reveal"><span class="num">{i + 1:02d}</span><h3>{e(a["title"])}</h3><p>{e(a["text"])}</p></li>'
-        for i, a in enumerate(H["audiences"])
-    )
-
-    services, services_nav = [], []
-    for i, sid in enumerate(SERVICE_IDS):
-        s = L["services"][sid]
-        points = "".join(f'<li><span class="num">{j + 1:02d}</span>{e(m["title"])}</li>' for j, m in enumerate(s["modules"]))
-        services_nav.append(f'<li><a href="#{sid}"><span class="num">{i + 1:02d}</span><span>{e(s["name"])}</span></a></li>')
-        services.append(f"""<article class="service reveal" id="{sid}" aria-labelledby="{sid}-title">
-<span class="service-numeral" aria-hidden="true">{i + 1:02d}</span>
-<p class="eyebrow">{e(s['kicker'])}</p><h3 id="{sid}-title">{e(s['name'])}</h3><p class="service-tagline">{e(s['tagline'])}</p>
-<p class="service-summary">{e(s['summary'])}</p>
-<ul class="service-points">{points}</ul>
-<a class="button button-light" href="{service_path(L, sid)}">{e(ui['more'])}<span class="sr-only">: {e(s['name'])}</span>{ICON['arrow']}</a></article>""")
-
-    sectors = "".join(
-        f'<li class="sector reveal">{sector_icon(s["title"])}<h3>{e(s["title"])}</h3><p>{e(s["text"])}</p><p class="tags">{e(s["tags"])}</p></li>'
-        for s in L["sectors"]
-    )
-    steps = "".join(
-        f'<li class="reveal"><span class="step-num" aria-hidden="true">{i + 1:02d}</span><h3>{e(s["title"])}</h3><p>{e(s["text"])}</p></li>'
-        for i, s in enumerate(H["approach_steps"])
-    )
-    principles = "".join(
-        f'<div class="principle reveal">{ICON["check"]}<div><h3>{e(p["title"])}</h3><p>{e(p["text"])}</p></div></div>'
-        for p in H["principles"]
-    )
-    people = []
-    for p in SITE["people"]:
-        t = L["people"][p["id"]]
-        people.append(f"""<article class="person reveal" id="{p['id']}">
-<div class="portrait" data-drift><img src="/assets/{p['image']}-960.webp" srcset="/assets/{p['image']}-480.webp 480w, /assets/{p['image']}-960.webp 960w" sizes="(max-width: 48rem) 100vw, 45vw" width="960" height="{p['image_h']}" alt="{e(t['alt'])}" loading="lazy" decoding="async"></div>
-<div class="person-body"><p class="role">{e(t['role'])}</p><h3><a href="{person_path(L, p['id'])}">{e(p['name'])}</a></h3><p>{e(t['bio'])}</p><p class="tags">{e(t['tags'])}</p>
-<div class="person-links"><a href="{person_path(L, p['id'])}">{ICON['arrow']}<span>{e(ui['profile'])}</span><span class="sr-only">: {e(p['name'])}</span></a><a href="#contact-{p['id']}">{ICON['phone']}<span>{e(ui['contact'])}</span></a><a href="{p['linkedin']}" target="_blank" rel="noopener noreferrer">{ICON['linkedin']}<span>LinkedIn</span><span class="sr-only">: {e(p['name'])}</span></a></div></div>
-</article>""")
-    # Key facts in plain sight: the short answers search and answer engines look for.
-    fact_rows = [
+    return [
         (ui["fact_services"], ", ".join(L["services"][sid]["name"] for sid in SERVICE_IDS)),
-        (ui["fact_for"], ", ".join(a["title"] for a in H["audiences"])),
+        (ui["fact_for"], ui["fact_for_value"]),
         (ui["fact_sectors"], ", ".join(x["title"] for x in L["sectors"])),
         (ui["fact_partners"], ", ".join(p["name"] for p in SITE["people"])),
         (ui["location"], plain_address(L)),
         (ui["fact_languages"], ui["languages_value"]),
     ]
-    facts = '<dl class="facts-compact">' + "".join(f"<dt>{e(k)}</dt><dd>{e(v)}</dd>" for k, v in fact_rows) + "</dl>"
-    avatars = "".join(
-        f'<img src="/assets/{p["image"]}-avatar.webp" width="160" height="160" alt="" decoding="async">' for p in SITE["people"]
-    )
-    names = " &amp; ".join(e(p["name"]) for p in SITE["people"])
-    words = [s["title"] for s in L["sectors"]] + [L["services"][sid]["name"] for sid in SERVICE_IDS]
-    group = '<div class="marquee-group">' + "".join(f"<span>{e(w)}</span><i></i>" for w in words * 2) + "</div>"
 
-    body = f"""<main id="main">
-<section class="hero" id="top" aria-labelledby="hero-title">
-{hero_media(priority=True)}
-<div class="wrap hero-content">
-<h1 id="hero-title"><span class="hero-kicker"><span class="dot" aria-hidden="true"></span>{e(H['h1_kicker'])}</span><span class="h1-main"><span class="line"><span>{e(H['h1_a'])}</span></span> <span class="line"><span><em>{e(H['h1_b'])}</em></span></span></span></h1>
-<div class="hero-row"><p class="hero-intro">{e(H['intro'])}</p>
-<div class="hero-actions"><a class="button button-light" href="#contact">{e(H['cta_primary'])}{ICON['arrow']}</a><a class="button button-outline" href="#services">{e(H['cta_secondary'])}{ICON['down']}</a></div></div>
-<div class="hero-bottom"><a class="hero-people" href="#contact"><span class="avatars">{avatars}</span><span><strong>{names}</strong><span>{e(ui['your_contacts'])}<span class="reach"> · {e(ui['reach_directly'])}</span></span></span>{ICON['arrow']}</a>
-<p class="hero-location">{ICON['pin']}{e(ui['location_line'])}</p>
-<a class="scroll-hint" href="#audience"><span>{e(ui['scroll'])}</span><span class="scroll-line" aria-hidden="true"></span></a></div>
-</div>
-</section>
-<div class="marquee" aria-hidden="true"><div class="marquee-track">{group}{group}</div></div>
 
-<section class="section audience-section" id="audience" aria-labelledby="audience-title"><div class="wrap">
-{section_head(H['audience_eyebrow'], H['audience_title'], H['audience_lead'], 'audience-title')}
-<ol class="audiences">{audiences}</ol>
+def button(href, label, cls=""):
+    return f'<a class="button {cls}" href="{href}"><span>{e(label)}</span>{ICON["arrow"]}</a>'
+
+
+def portrait(L, p, sizes, eager=False):
+    small, large = asset(f"{p['image']}-portrait-480.webp"), asset(f"{p['image']}-portrait.webp")
+    load = ' fetchpriority="high"' if eager else ' loading="lazy"'
+    return (f'<img class="portrait" src="{large}" srcset="{small} 480w, {large} 800w" sizes="{sizes}" width="800" height="1000" '
+            f'alt="{e(L["people"][p["id"]]["alt"])}"{load} decoding="async">')
+
+
+def avatar(p, lazy=True):
+    return f'<img src="{asset(p["image"] + "-avatar.webp")}" width="160" height="160" alt=""{" loading=" + chr(34) + "lazy" + chr(34) if lazy else ""} decoding="async">'
+
+
+def person_cards(L, level="h3"):
+    ui, cards = L["ui"], []
+    for p in SITE["people"]:
+        t, href = L["people"][p["id"]], person_path(L, p["id"])
+        cards.append(f"""<article class="person" id="{p['id']}">
+<a class="person-photo" href="{href}" tabindex="-1" aria-hidden="true">{portrait(L, p, "(max-width: 48rem) 100vw, 30vw")}</a>
+<{level} class="lockup"><a href="{href}">{lockup(p['name'])}</a></{level}>
+<p class="role">{e(t['role'])}</p>
+<p>{e(t['bio'])}</p>
+<p class="person-links"><a href="{href}">{e(ui['profile'])}<span class="sr-only">: {e(p['name'])}</span></a><a href="#contact-{p['id']}">{e(ui['contact'])}<span class="sr-only">: {e(p['name'])}</span></a><a href="{p['linkedin']}" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only">: {e(p['name'])}</span></a></p>
+</article>""")
+    return "".join(cards)
+
+
+def contact_section(L, title=None, lead=None):
+    ui, people = L["ui"], []
+    for p in SITE["people"]:
+        people.append(f"""<article class="contact-person" id="contact-{p['id']}">
+<div class="contact-name">{avatar(p)}<div><h3 class="lockup">{lockup(p['name'])}</h3><p>{e(L['people'][p['id']]['role'])}</p></div></div>
+<ul>
+<li><a href="tel:{p['phone']}">{ICON['phone']}<span>{p['phone_display']}</span></a></li>
+<li><a href="mailto:{p['email']}">{ICON['mail']}<span>{p['email']}</span></a></li>
+<li><a href="/vcard/{p['id']}.vcf" download="{p['id']}.vcf">{ICON['save']}<span>{e(ui['save_contact'])}</span></a></li>
+<li><a href="{p['linkedin']}" target="_blank" rel="noopener noreferrer">{ICON['linkedin']}<span>LinkedIn<span class="sr-only">: {e(p['name'])}</span></span></a></li>
+</ul></article>""")
+    return f"""<section class="contact" id="contact" aria-labelledby="contact-title"><div class="wrap">
+<h2 class="display" id="contact-title">{rich(title or ui['cta_title'])}</h2>
+<div class="grid"><div class="contact-intro"><p class="lead">{e(lead or ui['cta_text'])}</p>
+<address>{e(SITE['street'])}<br>{SITE['postal_code']} {e(SITE['city'][L['lang']])}, {e(SITE['country'][L['lang']])}<br><a href="{e(SITE['maps'])}" target="_blank" rel="noopener noreferrer">{e(ui['route'])}</a></address></div>
+{''.join(people)}</div>
 </div></section>
+"""
 
-<section class="services-section" id="services" aria-labelledby="services-title"><div class="services-pin"><div class="wrap services-layout">
-<div class="services-aside"><p class="eyebrow">{e(H['services_eyebrow'])}</p><h2 id="services-title">{rich(H['services_title'])}</h2><p class="lead">{e(H['services_lead'])}</p>
-<ol class="services-nav">{''.join(services_nav)}</ol><div class="services-progress" aria-hidden="true"><span></span></div></div>
-<div class="services-stage">{''.join(services)}</div>
-</div></div></section>
 
-<section class="section about-section" id="about" aria-labelledby="about-title"><div class="wrap">
-{section_head(H['about_eyebrow'], H['about_title'], H['about_lead'], 'about-title')}
-<div class="people">{''.join(people)}</div>
-</div></section>
-
-<section class="section alt sectors-section" id="sectors" aria-labelledby="sectors-title"><div class="wrap">
-{section_head(H['sectors_eyebrow'], H['sectors_title'], H['sectors_lead'], 'sectors-title')}
-<ul class="sectors">{sectors}</ul>
-</div></section>
-
-<section class="section approach-section" id="approach" aria-labelledby="approach-title"><div class="wrap">
-{section_head(H['approach_eyebrow'], H['approach_title'], None, 'approach-title')}
-<ol class="steps">{steps}</ol>
-<div class="principles">{principles}</div>
-</div></section>
-
-<section class="section alt faq-section" id="faq" aria-labelledby="faq-title"><div class="wrap split">
-{section_head(H['faq_eyebrow'], H['faq_title'], None, 'faq-title', 'sticky', extra=facts)}
-{disclosures(H['faq'], 'faq')}
-</div></section>
-{cta_band(L, H['contact_title'], H['contact_lead'])}</main>
-{quick_contact(L)}"""
-    return path, head(L, path=path, alt_path=alt, title=H["title"], description=H["description"], graph=graph, preload_hero=True) + header(L, alt_path=alt, home=True) + body + footer(L)
+def quick_contact(L):
+    """Mobile bar: business-card visitors usually know which partner they met."""
+    links = "".join(f'<a href="#contact-{p["id"]}">{avatar(p)}<span>{e(p["name"])}</span></a>' for p in SITE["people"])
+    return f'<nav class="quick-contact" aria-label="{e(L["ui"]["quick_contact"])}">{links}</nav>\n'
 
 
 def breadcrumbs_html(L, crumbs):
-    items = []
-    for i, (name, path) in enumerate(crumbs):
-        if i < len(crumbs) - 1:
-            items.append(f'<li><a href="{path}">{e(name)}</a></li>')
-        else:
-            items.append(f'<li aria-current="page">{e(name)}</li>')
-    return f'<nav class="breadcrumbs" aria-label="{e(L["ui"]["breadcrumb"])}"><ol>{"".join(items)}</ol></nav>'
+    items = "".join(
+        f'<li><a href="{path}">{e(name)}</a></li>' if i < len(crumbs) - 1 else f'<li aria-current="page">{e(name)}</li>'
+        for i, (name, path) in enumerate(crumbs)
+    )
+    return f'<nav class="breadcrumbs" aria-label="{e(L["ui"]["breadcrumb"])}"><ol>{items}</ol></nav>'
 
 
-def page_service(L, sid):
-    ui, s = L["ui"], L["services"][sid]
-    path, alt = service_path(L, sid), service_path(other(L), sid)
+def big_links(items):
+    """items: (href, name, note)"""
+    return '<ul class="big-links">' + "".join(
+        f'<li><a href="{href}"><span class="lockup">{lockup(name)}</span><span class="note">{e(note)}</span>{ICON["arrow"]}</a></li>'
+        for href, name, note in items
+    ) + "</ul>"
+
+
+def page(L, *, path, alt, kind, body, title, description, graph, **options):
+    """Assemble one HTML page."""
+    html = head(L, path=path, alt_path=alt, title=title, description=description, graph=graph, **options)
+    return path, html + header(L, path=path, alt_path=alt, kind=kind) + body + footer(L)
+
+
+# ---------------------------------------------------------------- pages
+
+def page_home(L):
+    H, ui, paths = L["home"], L["ui"], L["paths"]
+    path, alt = paths["home"], other(L)["paths"]["home"]
     url = f"{D}{path}"
-    crumbs = [(ui["home"], L["paths"]["home"]), (ui["services"], f"{L['paths']['home']}#services"), (s["name"], path)]
     graph = [
         org_ld(L),
         website_ld(),
-        webpage_ld(L, url, s["title"], s["description"], {"mainEntity": {"@id": f"{url}#service"}, "breadcrumb": {"@id": f"{url}#breadcrumb"}}),
+        webpage_ld(L, url, H["title"], H["description"], og_image("home", L), mainEntity={"@id": f"{url}#services"},
+                   speakable={"@type": "SpeakableSpecification", "cssSelector": [".hero-intro", ".key-facts"]}),
+        service_list_ld(L, url),
+        *[person_ld(L, p) for p in SITE["people"]],
+        faq_ld(url, H["faq"]),
+    ]
+    audiences = "".join(f'<li><h3>{e(a["title"])}</h3><p>{e(a["text"])}</p></li>' for a in H["audiences"])
+    tabs, services = [], []
+    for sid in SERVICE_IDS:
+        s = L["services"][sid]
+        points = "".join(f"<li>{e(m['title'])}</li>" for m in s["modules"])
+        tabs.append(f'<li><a class="lockup" href="#{sid}">{lockup(s["name"])}</a></li>')
+        services.append(f"""<article class="service" id="{sid}" aria-labelledby="{sid}-title">
+{field(FORMATION[sid], 'service-field')}
+<h3 class="lockup" id="{sid}-title">{lockup(s['name'])}</h3>
+<p class="tagline">{e(s['tagline'])}</p>
+<div class="service-columns"><p>{e(s['summary'])}</p><div><ul class="points">{points}</ul>{button(service_path(L, sid), f"{ui['more']} {s['name']}")}</div></div>
+</article>""")
+    sectors = "".join(
+        f'<li class="sector"><h3>{e(s["title"])}</h3><p>{e(s["text"])}</p><div>{sector_glyph(i)}<p class="note">{e(s["tags"])}</p></div></li>'
+        for i, s in enumerate(L["sectors"])
+    )
+    steps = "".join(f'<li><h3>{e(s["title"])}</h3><p>{e(s["text"])}</p></li>' for s in H["approach_steps"])
+    principles = "".join(f'<li><h3>{e(p["title"])}</h3><p>{e(p["text"])}</p></li>' for p in H["principles"])
+    names = " &amp; ".join(e(p["name"]) for p in SITE["people"])
+
+    body = f"""<main id="main">
+<section class="hero ink" id="top" aria-labelledby="hero-title">
+{field('hero', 'hero-field')}
+<div class="wrap hero-content">
+<h1 id="hero-title"><span class="hero-kicker">{e(H['h1_kicker'])}</span> <span class="hero-a">{e(H['h1_a'])}</span> <span class="hero-b">{e(H['h1_b'])}</span></h1>
+<div class="grid hero-row"><p class="hero-intro">{e(H['intro'])}</p>
+<div class="hero-actions">{button('#contact', H['cta_primary'], 'button-thread')}<a class="text-link" href="#services">{e(H['cta_secondary'])}</a></div>
+<a class="hero-people" href="#contact"><span class="avatars">{''.join(avatar(p, lazy=False) for p in SITE['people'])}</span><span><strong>{names}</strong> <span>{e(ui['your_contacts'])}</span></span></a></div>
+</div>
+</section>
+
+<section class="statement" aria-labelledby="statement-title"><div class="wrap ruled grid">
+<h2 class="display" id="statement-title">{e(H['statement_a'])} <span class="threaded">{e(H['statement_b'])}</span></h2>
+<p class="lead">{e(H['statement_text'])}</p>
+</div></section>
+
+<section class="audiences" id="audience" aria-labelledby="audience-title"><div class="wrap ruled">
+<div class="grid section-head"><h2 id="audience-title">{rich(H['audience_title'])}</h2><p class="lead">{e(H['audience_lead'])}</p></div>
+<ul class="grid triple">{audiences}</ul>
+</div></section>
+
+<section class="services ink" id="services" aria-labelledby="services-title"><div class="services-pin">
+{field('converge branch build', 'services-field')}
+<div class="wrap grid services-layout">
+<div class="services-head"><h2 id="services-title">{rich(H['services_title'])}</h2><p class="lead">{e(H['services_lead'])}</p>
+<ol class="services-tabs">{''.join(tabs)}</ol><a class="text-link" href="{paths['services']}">{e(ui['all_services'])}</a></div>
+<div class="services-stage">{''.join(services)}</div>
+</div></div></section>
+
+<section class="people" id="about" aria-labelledby="about-title"><div class="wrap ruled grid">
+<div class="column-head"><h2 id="about-title">{rich(H['about_title'])}</h2><p class="lead">{e(H['about_lead'])}</p></div>
+{person_cards(L)}
+</div></section>
+
+<section class="sectors" id="sectors" aria-labelledby="sectors-title"><div class="wrap ruled">
+<div class="grid section-head"><h2 id="sectors-title">{rich(H['sectors_title'])}</h2><p class="lead">{e(H['sectors_lead'])}</p></div>
+<ul>{sectors}</ul>
+</div></section>
+
+<section class="approach" id="approach" aria-labelledby="approach-title">
+<div class="wrap"><h2 id="approach-title">{rich(H['approach_title'])}</h2></div>
+{field('approach', 'approach-field')}
+<div class="wrap ruled"><ol class="grid triple steps">{steps}</ol>
+<ul class="grid triple principles">{principles}</ul></div>
+</section>
+
+<section class="questions" id="faq" aria-labelledby="faq-title"><div class="wrap ruled grid">
+<div class="column-head"><h2 id="faq-title">{rich(H['faq_title'])}</h2>{facts([(k, e(v)) for k, v in key_facts(L)], 'facts key-facts')}</div>
+{disclosures(H['faq'], 'faq')}
+</div></section>
+{contact_section(L, H['contact_title'], H['contact_lead'])}</main>
+{quick_contact(L)}"""
+    return page(L, path=path, alt=alt, kind="home", body=body, title=H["title"], description=H["description"], graph=graph)
+
+
+def page_services(L):
+    """Overview: the three services side by side."""
+    I, H, ui, paths = L["services_index"], L["home"], L["ui"], L["paths"]
+    path, alt = paths["services"], other(L)["paths"]["services"]
+    url = f"{D}{path}"
+    crumbs = [(ui["home"], paths["home"]), (ui["services"], path)]
+    graph = [
+        org_ld(L),
+        website_ld(),
+        webpage_ld(L, url, I["title"], I["description"], og_image("home", L), kind="CollectionPage",
+                   mainEntity={"@id": f"{url}#services"}, breadcrumb={"@id": f"{url}#breadcrumb"}),
+        service_list_ld(L, url),
+        breadcrumb_ld(url, crumbs),
+    ]
+    columns = []
+    for sid in SERVICE_IDS:
+        s = L["services"][sid]
+        when = "".join(f"<li>{e(x)}</li>" for x in s["starting_points"])
+        what = "".join(f"<li>{e(m['title'])}</li>" for m in s["modules"])
+        result = "".join(f"<li>{e(o['title'])}</li>" for o in s["outcomes"])
+        columns.append(f"""<article class="compare-column" id="{sid}">
+<div class="compare-top">{field(FORMATION[sid])}<h3 class="lockup"><a href="{service_path(L, sid)}">{lockup(s['name'])}</a></h3><p>{e(s['tagline'])}</p></div>
+<div><h4>{e(I['row_when'])}</h4><ul>{when}</ul></div>
+<div><h4>{e(I['row_what'])}</h4><ul>{what}</ul></div>
+<div><h4>{e(I['row_result'])}</h4><ul>{result}</ul></div>
+<div>{button(service_path(L, sid), f"{ui['more']} {s['name']}")}</div>
+</article>""")
+    body = f"""<main id="main">
+<section class="page-hero ink" aria-labelledby="page-title">
+<div class="wrap">{breadcrumbs_html(L, crumbs)}</div>
+{field('converge', 'page-field')}
+<div class="wrap"><h1 class="display" id="page-title">{rich(I['h1'])}</h1>
+<p class="tagline">{e(H['services_lead'])}</p></div>
+</section>
+<section class="compare" aria-labelledby="compare-title"><div class="wrap ruled">
+<div class="grid section-head"><h2 id="compare-title">{rich(I['compare_title'])}</h2><p class="lead">{e(I['compare_lead'])}</p></div>
+<div class="grid compare-grid">{''.join(columns)}</div>
+</div></section>
+{contact_section(L)}</main>
+{quick_contact(L)}"""
+    return page(L, path=path, alt=alt, kind="sub", body=body, title=I["title"], description=I["description"], graph=graph)
+
+
+def page_service(L, sid):
+    ui, paths, s = L["ui"], L["paths"], L["services"][sid]
+    path, alt = service_path(L, sid), service_path(other(L), sid)
+    url = f"{D}{path}"
+    crumbs = [(ui["home"], paths["home"]), (ui["services"], paths["services"]), (s["name"], path)]
+    image = og_image(sid, L)
+    graph = [
+        org_ld(L),
+        website_ld(),
+        webpage_ld(L, url, s["title"], s["description"], image, mainEntity={"@id": f"{url}#service"}, breadcrumb={"@id": f"{url}#breadcrumb"}),
         service_ld(L, sid),
         breadcrumb_ld(url, crumbs),
         faq_ld(url, s["faq"]),
     ]
-    idx = SERVICE_IDS.index(sid)
-    starting = "".join(f'<li class="reveal">{ICON["check"]}<span>{e(x)}</span></li>' for x in s["starting_points"])
-    mods = "".join(
-        f'<li class="reveal"><span class="num">{j + 1:02d}</span><div><h3>{e(m["title"])}</h3><p>{e(m["text"])}</p></div></li>'
-        for j, m in enumerate(s["modules"])
-    )
-    outcomes = "".join(
-        f'<article class="outcome reveal"><h3>{e(o["title"])}</h3><p>{e(o["text"])}</p></article>' for o in s["outcomes"]
-    )
-    others = "".join(
-        f'<a class="other-service reveal" href="{service_path(L, o)}"><span class="num">{SERVICE_IDS.index(o) + 1:02d}</span><span class="name">{e(L["services"][o]["name"])}</span><span class="tag">{e(L["services"][o]["tagline"])}</span>{ICON["arrow"]}</a>'
-        for o in SERVICE_IDS if o != sid
-    )
+    starting = "".join(f"<li>{e(x)}</li>" for x in s["starting_points"])
+    modules = "".join(f'<li><h3>{e(m["title"])}</h3><p>{e(m["text"])}</p></li>' for m in s["modules"])
+    outcomes = "".join(f"<div><dt>{e(o['title'])}</dt><dd>{e(o['text'])}</dd></div>" for o in s["outcomes"])
+    others = [(service_path(L, x), L["services"][x]["name"], L["services"][x]["tagline"]) for x in SERVICE_IDS if x != sid]
     body = f"""<main id="main">
-<section class="page-hero" aria-labelledby="page-title">
-{hero_media(priority=True)}
-<div class="wrap page-hero-content">
-{breadcrumbs_html(L, crumbs)}
-<p class="eyebrow">{idx + 1:02d} / {e(s['kicker'])}</p>
-<h1 id="page-title">{e(s['name'])}</h1>
-<p class="page-tagline">{e(s['tagline'])}</p>
-<p class="hero-intro">{e(s['summary'])}</p>
-<div class="hero-actions"><a class="button button-light" href="#contact">{e(ui['get_in_touch'])}{ICON['arrow']}</a></div>
+<section class="page-hero ink" aria-labelledby="page-title">
+<div class="wrap">{breadcrumbs_html(L, crumbs)}</div>
+{field(FORMATION[sid], 'page-field')}
+<div class="wrap"><h1 class="display lockup" id="page-title">{lockup(s['name'])}</h1>
+<p class="tagline">{e(s['tagline'])}</p>
+<div class="grid"><p class="summary">{e(s['summary'])}</p><div class="hero-actions">{button('#contact', ui['get_in_touch'], 'button-thread')}<a class="text-link" href="{paths['services']}">{e(ui['all_services'])}</a></div></div>
 </div></section>
 
-<section class="section" aria-labelledby="starting-title"><div class="wrap split">
-{section_head(ui['starting_points'], ui['starting_points_title'], None, 'starting-title', 'sticky')}
-<ul class="checklist">{starting}</ul>
+<section aria-labelledby="starting-title"><div class="wrap ruled grid">
+<div class="column-head"><h2 id="starting-title">{rich(ui['starting_points_title'])}</h2></div>
+<ul class="situations">{starting}</ul>
 </div></section>
 
-<section class="section alt" aria-labelledby="modules-title"><div class="wrap">
-{section_head(ui['modules'], ui['modules_title'], None, 'modules-title')}
-<ol class="module-grid">{mods}</ol>
+<section class="alt" aria-labelledby="modules-title"><div class="wrap ruled grid">
+<div class="column-head"><h2 id="modules-title">{rich(ui['modules_title'])}</h2></div>
+<ul class="modules">{modules}</ul>
 </div></section>
 
-<section class="section" aria-labelledby="outcomes-title"><div class="wrap">
-{section_head(ui['outcomes'], ui['outcomes_title'], None, 'outcomes-title')}
-<div class="outcomes">{outcomes}</div>
+<section aria-labelledby="outcomes-title"><div class="wrap ruled grid">
+<div class="column-head"><h2 id="outcomes-title">{rich(ui['outcomes_title'])}</h2></div>
+<dl class="outcomes">{outcomes}</dl>
 </div></section>
 
-<section class="section alt" aria-labelledby="sfaq-title"><div class="wrap split">
-{section_head(ui['faq'], f"{ui['service_faq']} *{s['name']}*", None, 'sfaq-title', 'sticky')}
-{disclosures(s['faq'], 'sfaq')}
+<section class="alt questions" id="faq" aria-labelledby="faq-title"><div class="wrap ruled grid">
+<div class="column-head"><h2 id="faq-title">{rich(f"{ui['service_faq']} *{s['name']}*")}</h2></div>
+{disclosures(s['faq'], 'faq')}
 </div></section>
 
-<section class="section" aria-labelledby="others-title"><div class="wrap">
-<div class="section-head reveal"><div><h2 id="others-title">{rich(ui['other_services'])}</h2></div></div>
-<div class="other-services">{others}</div>
+<section aria-labelledby="others-title"><div class="wrap ruled grid">
+<div class="column-head"><h2 id="others-title">{rich(ui['other_services'])}</h2></div>
+{big_links(others)}
 </div></section>
-{cta_band(L)}</main>
+{contact_section(L)}</main>
 {quick_contact(L)}"""
-    return path, head(L, path=path, alt_path=alt, title=s["title"], description=s["description"], graph=graph) + header(L, alt_path=alt, home=False) + body + footer(L)
+    return page(L, path=path, alt=alt, kind="sub", body=body, title=s["title"], description=s["description"], graph=graph, image=image)
 
 
-def page_person(L, p):
-    ui, t = L["ui"], L["people"][p["id"]]
-    path, alt = person_path(L, p["id"]), person_path(other(L), p["id"])
+def page_team(L):
+    """Overview: both partners."""
+    I, H, ui, paths = L["team_index"], L["home"], L["ui"], L["paths"]
+    path, alt = paths["team"], other(L)["paths"]["team"]
     url = f"{D}{path}"
-    crumbs = [(ui["home"], L["paths"]["home"]), (ui["team"], f"{L['paths']['home']}#about"), (p["name"], path)]
+    crumbs = [(ui["home"], paths["home"]), (ui["team"], path)]
     graph = [
         org_ld(L),
         website_ld(),
-        {**webpage_ld(L, url, t["title"], t["description"], {"mainEntity": {"@id": f"{D}/#{p['id']}"}, "breadcrumb": {"@id": f"{url}#breadcrumb"}}), "@type": "ProfilePage"},
+        webpage_ld(L, url, I["title"], I["description"], og_image("home", L), kind="AboutPage",
+                   mainEntity={"@id": ORG_ID}, breadcrumb={"@id": f"{url}#breadcrumb"}),
+        *[person_ld(L, p) for p in SITE["people"]],
+        breadcrumb_ld(url, crumbs),
+    ]
+    principles = "".join(f'<li><h3>{e(p["title"])}</h3><p>{e(p["text"])}</p></li>' for p in H["principles"])
+    body = f"""<main id="main">
+<section class="page-hero page-hero-slim ink" aria-labelledby="page-title">
+<div class="wrap">{breadcrumbs_html(L, crumbs)}</div>
+<div class="wrap"><h1 class="display" id="page-title">{rich(I['h1'])}</h1></div>
+</section>
+<section class="people" aria-labelledby="team-title"><div class="wrap ruled grid">
+<div class="column-head"><h2 id="team-title">{rich(H['about_title'])}</h2><p class="lead">{e(H['about_lead'])}</p></div>
+{person_cards(L)}
+</div></section>
+<section class="alt" aria-labelledby="principles-title"><div class="wrap ruled"><h2 id="principles-title">{rich(H['approach_title'])}</h2>
+<ul class="grid triple principles">{principles}</ul>
+</div></section>
+{contact_section(L)}</main>
+{quick_contact(L)}"""
+    return page(L, path=path, alt=alt, kind="sub", body=body, title=I["title"], description=I["description"], graph=graph)
+
+
+def page_person(L, p):
+    ui, paths, t = L["ui"], L["paths"], L["people"][p["id"]]
+    path, alt = person_path(L, p["id"]), person_path(other(L), p["id"])
+    url = f"{D}{path}"
+    crumbs = [(ui["home"], paths["home"]), (ui["team"], paths["team"]), (p["name"], path)]
+    image = og_image(p["id"], L)
+    graph = [
+        org_ld(L),
+        website_ld(),
+        webpage_ld(L, url, t["title"], t["description"], image, kind="ProfilePage", mainEntity={"@id": f"{D}/#{p['id']}"}, breadcrumb={"@id": f"{url}#breadcrumb"}),
         person_ld(L, p),
         breadcrumb_ld(url, crumbs),
     ]
     rows = [
         (ui["fact_role"], e(t["role"])),
-        (ui["fact_company"], f'<a href="{L["paths"]["home"]}">{e(SITE["name"])}</a>, {e(SITE["city"][L["lang"]])}'),
+        (ui["fact_company"], f'<a href="{paths["home"]}">{e(SITE["name"])}</a>, {e(SITE["city"][L["lang"]])}'),
         (ui["fact_focus"], e(t["tags"])),
         (ui["fact_languages"], e(ui["languages_value"])),
         (ui["contact"], f'<a href="mailto:{p["email"]}">{p["email"]}</a><br><a href="tel:{p["phone"]}">{p["phone_display"]}</a>'),
-        ("LinkedIn", f'<a href="{p["linkedin"]}" target="_blank" rel="noopener noreferrer me">{e(p["linkedin"].split("//")[1].rstrip("/"))}</a>'),
+        ("LinkedIn", f'<a href="{p["linkedin"]}" target="_blank" rel="noopener noreferrer me">{e(p["linkedin"].split("//www.")[1].rstrip("/"))}</a>'),
     ]
-    dl = "".join(f"<dt>{e(k)}</dt><dd>{v}</dd>" for k, v in rows)
-    others = "".join(
-        f'<a class="other-service reveal" href="{person_path(L, o["id"])}"><span class="num">{i + 1:02d}</span><span class="name">{e(o["name"])}</span><span class="tag">{e(L["people"][o["id"]]["role"])}</span>{ICON["arrow"]}</a>'
-        for i, o in enumerate(SITE["people"]) if o is not p
-    )
+    o = next(x for x in SITE["people"] if x is not p)
     body = f"""<main id="main">
-<section class="page-hero" aria-labelledby="page-title">
-{hero_media(priority=True)}
-<div class="wrap page-hero-content">
-{breadcrumbs_html(L, crumbs)}
-<p class="eyebrow">{e(t['role'])}</p>
-<h1 id="page-title">{e(p['name'])}</h1>
-<p class="page-tagline">{e(t['tags'])}</p>
-<div class="hero-actions"><a class="button button-light" href="#contact-{p['id']}">{e(ui['get_in_touch'])}{ICON['arrow']}</a><a class="button button-outline" href="/vcard/{p['id']}.vcf" download="{p['id']}.vcf">{e(ui['save_contact'])}{ICON['down']}</a></div>
+<section class="profile ink" aria-labelledby="page-title"><div class="wrap grid">
+<div class="profile-text">{breadcrumbs_html(L, crumbs)}
+<h1 class="display lockup" id="page-title">{lockup(p['name'])}</h1>
+<p class="tagline">{e(t['role'])}</p>
+<div class="hero-actions">{button(f"#contact-{p['id']}", ui['get_in_touch'], 'button-thread')}<a class="text-link" href="/vcard/{p['id']}.vcf" download="{p['id']}.vcf">{e(ui['save_contact'])}</a></div></div>
+<div class="profile-photo">{portrait(L, p, "(max-width: 48rem) 100vw, 34vw", eager=True)}</div>
 </div></section>
-
-<section class="section" aria-labelledby="profile-title"><div class="wrap profile">
-<div class="portrait reveal" data-drift><img src="/assets/{p['image']}-960.webp" srcset="/assets/{p['image']}-480.webp 480w, /assets/{p['image']}-960.webp 960w" sizes="(max-width: 56rem) 100vw, 40vw" width="960" height="{p['image_h']}" alt="{e(t['alt'])}" decoding="async"></div>
-<div class="reveal"><p class="eyebrow">{e(ui['profile_title'])}</p><h2 id="profile-title" class="sr-only">{e(ui['profile_title'])}: {e(p['name'])}</h2>
-<p class="profile-bio">{e(t['bio'])}</p>
-<dl class="facts">{dl}</dl></div>
+<section aria-labelledby="facts-title"><div class="wrap ruled grid">
+<div class="column-head"><h2 class="sr-only" id="facts-title">{e(ui['profile'])}: {e(p['name'])}</h2>{facts(rows)}</div>
+<p class="bio">{e(t['bio'])}</p>
 </div></section>
-
-<section class="section alt" aria-labelledby="others-title"><div class="wrap">
-<div class="section-head reveal"><div><h2 id="others-title">{rich(ui['other_partner'])}</h2></div></div>
-<div class="other-services">{others}</div>
+<section class="alt" aria-labelledby="others-title"><div class="wrap ruled grid">
+<div class="column-head"><h2 id="others-title">{rich(ui['other_partner'])}</h2></div>
+{big_links([(person_path(L, o["id"]), o["name"], L["people"][o["id"]]["role"])])}
 </div></section>
-{cta_band(L)}</main>
+{contact_section(L)}</main>
 {quick_contact(L)}"""
-    return path, head(L, path=path, alt_path=alt, title=t["title"], description=t["description"], graph=graph) + header(L, alt_path=alt, home=False) + body + footer(L)
+    return page(L, path=path, alt=alt, kind="sub", body=body, title=t["title"], description=t["description"], graph=graph, image=image, og_type="profile")
 
 
-def legal_shell(L, *, key, path, alt, title, description, h1, inner):
-    ui = L["ui"]
+def legal_page(L, *, key, title, description, h1, inner):
+    ui, paths = L["ui"], L["paths"]
+    path, alt = paths[key], other(L)["paths"][key]
     url = f"{D}{path}"
-    crumbs = [(ui["home"], L["paths"]["home"]), (ui[key], path)]
-    graph = [org_ld(L), website_ld(), webpage_ld(L, url, title, description, {"breadcrumb": {"@id": f"{url}#breadcrumb"}}), breadcrumb_ld(url, crumbs)]
-    body = f"""<main id="main" class="legal">
-<div class="wrap legal-wrap">
-{breadcrumbs_html(L, crumbs)}
-<h1>{e(h1)}</h1>
-{inner}
+    inner = re.sub(r"(§|Art\.|Abs\.|lit\.) (?=\w)", r"\1&nbsp;", inner)  # references stay on one line
+    crumbs = [(ui["home"], paths["home"]), (ui[key], path)]
+    graph = [org_ld(L), website_ld(), webpage_ld(L, url, title, description, og_image("home", L), breadcrumb={"@id": f"{url}#breadcrumb"}), breadcrumb_ld(url, crumbs)]
+    body = f"""<main id="main" class="legal"><div class="wrap ruled grid">
+<div class="column-head">{breadcrumbs_html(L, crumbs)}<h1>{e(h1)}</h1></div>
+<div class="legal-text">{inner}</div>
 </div></main>
 """
-    return path, head(L, path=path, alt_path=alt, title=title, description=description, graph=graph) + header(L, alt_path=alt, home=False, plain=True) + body + footer(L)
+    return page(L, path=path, alt=alt, kind="plain", body=body, title=title, description=description, graph=graph)
+
+
+def imprint_rows(L):
+    lb = L["imprint"]["labels"]
+    return [
+        (lb["operator"], SITE["operator"]),
+        (lb["address"], plain_address(L)),
+        (lb["contact"], [(p["name"], p["email"], p["phone"], p["phone_display"]) for p in SITE["people"]]),
+    ]
 
 
 def page_imprint(L):
-    I = L["imprint"]
-    lb = I["labels"]
-    op = SITE["operator"]
+    I, op = L["imprint"], SITE["operator"]
     rows = [
-        (lb["operator"], e(op)),
-        (lb["address"], address_line(L)),
-        (lb["contact"], "<br>".join(f'{e(p["name"])}: <a href="mailto:{p["email"]}">{p["email"]}</a>, <a href="tel:{p["phone"]}">{p["phone_display"]}</a>' for p in SITE["people"])),
+        (label, e(value) if isinstance(value, str) else "<br>".join(f'{e(n)}: <a href="mailto:{m}">{m}</a>, <a href="tel:{t}">{d}</a>' for n, m, t, d in value))
+        for label, value in imprint_rows(L)
     ]
-    dl = "".join(f"<dt>{e(k)}</dt><dd>{v}</dd>" for k, v in rows)
     inner = f"""<p class="lead">{e(I['intro'])}</p>
-<dl class="facts">{dl}</dl>
+{facts(rows)}
 <h2>{e(I['media_title'])}</h2><p>{e(I['media_text'].format(operator=op))}</p>
 <h2>{e(I['liability_title'])}</h2><p>{e(I['liability_text'])}</p>
 <h2>{e(I['copyright_title'])}</h2><p>{e(I['copyright_text'])}</p>"""
-    return legal_shell(L, key="imprint", path=L["paths"]["imprint"], alt=other(L)["paths"]["imprint"], title=I["title"], description=I["description"].format(operator=op), h1=I["h1"], inner=inner)
+    return legal_page(L, key="imprint", title=I["title"], description=I["description"].format(operator=op), h1=I["h1"], inner=inner)
+
+
+def privacy_sections(L):
+    """(heading, paragraphs); the analytics sections appear only when a Google tag is configured."""
+    active = (None, "tracking" if TAG_ID else "no_tracking")
+    return [(s["h"], [p.format(operator=SITE["operator"]) for p in s["p"]]) for s in L["privacy"]["sections"] if s.get("when") in active]
 
 
 def page_privacy(L):
     P = L["privacy"]
-    secs = "".join(f"<h2>{e(s['h'])}</h2>" + "".join(f"<p>{e(p.format(operator=SITE['operator']))}</p>" for p in s["p"])
-                   for s in P["sections"] if s.get("when") in (None, "tracking" if TAG_ID else "no_tracking"))
-    inner = secs + f'<p class="meta">{e(P["updated"])}: {P["updated_on"]}</p>'
-    return legal_shell(L, key="privacy", path=L["paths"]["privacy"], alt=other(L)["paths"]["privacy"], title=P["title"], description=P["description"], h1=P["h1"], inner=inner)
+    inner = "".join(f"<h2>{e(h)}</h2>" + "".join(f"<p>{e(p)}</p>" for p in ps) for h, ps in privacy_sections(L))
+    inner += f'<p class="note">{e(P["updated"])}: {P["updated_on"]}</p>'
+    return legal_page(L, key="privacy", title=P["title"], description=P["description"], h1=P["h1"], inner=inner)
 
 
 def page_404():
     de, en = LANGS
-    graph = [website_ld()]
-    body = f"""<main id="main" class="notfound"><div class="wrap">
-<p class="eyebrow">404</p>
-<h1>{e(de['ui']['not_found_title'])}</h1><p class="lead">{e(de['ui']['not_found_text'])}</p>
-<p lang="en" class="lead">{e(en['ui']['not_found_text'])}</p>
-<div class="hero-actions"><a class="button button-dark" href="/">{e(de['ui']['to_home'])}{ICON['arrow']}</a><a class="button button-ghost" href="/en/" lang="en">{e(en['ui']['to_home'])}{ICON['arrow']}</a></div>
+    body = f"""<main id="main" class="notfound ink">{field('hero', 'hero-field')}<div class="wrap">
+<h1 class="display">{rich(de['ui']['not_found_title'])}</h1>
+<div class="grid"><div><p>{e(de['ui']['not_found_text'])}</p>{button('/', de['ui']['to_home'], 'button-thread')}</div>
+<div lang="en"><p>{e(en['ui']['not_found_text'])}</p><a class="text-link" href="/en/">{e(en['ui']['to_home'])}</a></div></div>
 </div></main>
 """
-    return "/404.html", head(de, path="/404.html", alt_path=None, title=f"404 | {SITE['name']}", description=de["ui"]["not_found_text"], graph=graph, robots="noindex,follow") + header(de, alt_path=None, home=False, plain=True) + body + footer(de)
+    return page(de, path="/404.html", alt=None, kind="plain", body=body, title=f"404 | {SITE['name']}", description=de["ui"]["not_found_text"], graph=[], indexed=False)
+
+
+# ---------------------------------------------------------------- Markdown twins (index.md next to every index.html)
+
+def md_doc(L, path, title, lines):
+    return "\n".join([f"# {title}", "", f"URL: {D}{path}  ", f"{'Stand' if L['lang'] == 'de' else 'Updated'}: {CHANGED}", "", *lines, ""])
+
+
+def md_faq(items):
+    return [x for f in items for x in (f"### {f['q']}", "", f["a"], "")]
+
+
+def md_contact(L):
+    ui = L["ui"]
+    return [f"## {ui['contact']}", "", f"{SITE['name']}, {plain_address(L)}", ""] + [
+        f"- {p['name']}, {L['people'][p['id']]['role']}: {p['email']}, {p['phone_display']}, [vCard]({D}/vcard/{p['id']}.vcf), [LinkedIn]({p['linkedin']})"
+        for p in SITE["people"]
+    ]
+
+
+def md_table(header, rows):
+    return ["| " + " | ".join(header) + " |", "|" + "---|" * len(header)] + ["| " + " | ".join(r) + " |" for r in rows]
+
+
+def md_home(L):
+    H, ui = L["home"], L["ui"]
+    lines = [f"> {H['h1_a']} {H['h1_b']}", "", H["intro"], "", f"{H['statement_a']} {H['statement_b']} {H['statement_text']}", ""]
+    lines += [f"## {plain(H['faq_title'])}", ""] + [f"- {k}: {v}" for k, v in key_facts(L)] + [""]
+    lines += [f"## {plain(H['audience_title'])}", "", H["audience_lead"], ""] + [f"- **{a['title']}:** {a['text']}" for a in H["audiences"]] + [""]
+    lines += [f"## {ui['services']}", "", H["services_lead"], ""]
+    for sid in SERVICE_IDS:
+        s = L["services"][sid]
+        lines += [f"### [{s['name']}]({D}{service_path(L, sid)})", "", s["summary"], ""] + [f"- {m['title']}" for m in s["modules"]] + [""]
+    lines += [f"## {ui['team']}", "", H["about_lead"], ""] + [f"- **[{p['name']}]({D}{person_path(L, p['id'])})**, {L['people'][p['id']]['role']}. {L['people'][p['id']]['bio']}" for p in SITE["people"]] + [""]
+    lines += [f"## {ui['sectors']}", "", H["sectors_lead"], ""] + [f"- **{s['title']}:** {s['text']} ({s['tags']})" for s in L["sectors"]] + [""]
+    lines += [f"## {ui['approach']}", ""] + [f"{i + 1}. **{s['title']}:** {s['text']}" for i, s in enumerate(H["approach_steps"])] + [""] + [f"- **{p['title']}:** {p['text']}" for p in H["principles"]] + [""]
+    lines += ["## FAQ", ""] + md_faq(H["faq"]) + md_contact(L)
+    return md_doc(L, L["paths"]["home"], H["h1_kicker"], lines)
+
+
+def md_services(L):
+    I, S = L["services_index"], L["services"]
+    names = [f"[{S[sid]['name']}]({D}{service_path(L, sid)})" for sid in SERVICE_IDS]
+    join = lambda pick: ["<br>".join(pick(S[sid])) for sid in SERVICE_IDS]
+    rows = [
+        [L["ui"]["services"], *[S[sid]["tagline"] for sid in SERVICE_IDS]],
+        [I["row_when"], *join(lambda s: s["starting_points"])],
+        [I["row_what"], *join(lambda s: [m["title"] for m in s["modules"]])],
+        [I["row_result"], *join(lambda s: [o["title"] for o in s["outcomes"]])],
+    ]
+    lines = [L["home"]["services_lead"], "", f"## {plain(I['compare_title'])}", "", I["compare_lead"], "", *md_table(["", *names], rows), "", *md_contact(L)]
+    return md_doc(L, L["paths"]["services"], f"{SITE['name']}: {plain(I['h1']).rstrip('.')}", lines)
+
+
+def md_service(L, sid):
+    s, ui = L["services"][sid], L["ui"]
+    lines = [f"> {s['tagline']}", "", s["summary"], ""]
+    lines += [f"## {plain(ui['starting_points_title'])}", ""] + [f"- {x}" for x in s["starting_points"]] + [""]
+    lines += [f"## {plain(ui['modules_title'])}", ""] + [f"- **{m['title']}:** {m['text']}" for m in s["modules"]] + [""]
+    lines += [f"## {plain(ui['outcomes_title'])}", ""] + [f"- **{o['title']}:** {o['text']}" for o in s["outcomes"]] + [""]
+    lines += [f"## {ui['service_faq']} {s['name']}", ""] + md_faq(s["faq"]) + md_contact(L)
+    return md_doc(L, service_path(L, sid), f"{s['name']} ({s['kicker']}): {SITE['name']}", lines)
+
+
+def md_team(L):
+    lines = [L["home"]["about_lead"], ""]
+    for p in SITE["people"]:
+        t = L["people"][p["id"]]
+        lines += [f"## [{p['name']}]({D}{person_path(L, p['id'])})", "", f"{t['role']}. {t['bio']}", ""]
+    return md_doc(L, L["paths"]["team"], f"{SITE['name']}: {L['ui']['team']}", lines + md_contact(L))
+
+
+def md_person(L, p):
+    ui, t = L["ui"], L["people"][p["id"]]
+    lines = [t["bio"], "", f"- {ui['fact_role']}: {t['role']}", f"- {ui['fact_company']}: {SITE['name']}, {SITE['city'][L['lang']]}", f"- {ui['fact_focus']}: {t['tags']}",
+             f"- {ui['fact_languages']}: {ui['languages_value']}", f"- E-Mail: {p['email']}", f"- Tel.: {p['phone_display']}", f"- LinkedIn: {p['linkedin']}", f"- vCard: {D}/vcard/{p['id']}.vcf"]
+    return md_doc(L, person_path(L, p["id"]), f"{p['name']}, {SITE['name']}", lines)
+
+
+def md_imprint(L):
+    I, op = L["imprint"], SITE["operator"]
+    lines = [I["intro"], ""] + [f"- {label}: " + (value if isinstance(value, str) else "; ".join(f"{n}, {m}, {d}" for n, m, _, d in value)) for label, value in imprint_rows(L)] + [""]
+    for key in ("media", "liability", "copyright"):
+        lines += [f"## {I[key + '_title']}", "", I[key + "_text"].format(operator=op), ""]
+    return md_doc(L, L["paths"]["imprint"], f"{I['h1']}: {SITE['name']}", lines)
+
+
+def md_privacy(L):
+    P = L["privacy"]
+    lines = [x for h, ps in privacy_sections(L) for x in (f"## {h}", "", *[y for p in ps for y in (p, "")])]
+    return md_doc(L, L["paths"]["privacy"], f"{P['h1']}: {SITE['name']}", lines + [f"{P['updated']}: {P['updated_on']}"])
 
 
 # ---------------------------------------------------------------- machine-readable files
 
 def sitemap(pages):
     rows = []
-    for path, alt in pages:
-        de_p, en_p = (path, alt) if not path.startswith("/en/") else (alt, path)
-        prio = "1.0" if path in ("/", "/en/") else ("0.8" if "/leistungen/" in path or "/services/" in path else "0.6" if "/team/" in path else "0.3")
+    for path, alt, priority in pages:
+        de_p, en_p = (alt, path) if path.startswith("/en/") else (path, alt)
+        images = "".join(
+            f"<image:image><image:loc>{D}{asset(p['image'] + '-portrait.webp')}</image:loc></image:image>"
+            for p in SITE["people"] if path.endswith((f"/{p['id']}/", "/team/"))
+        )
         rows.append(
-            f"<url><loc>{D}{path}</loc><lastmod>{CHANGED}</lastmod><priority>{prio}</priority>"
+            f"<url><loc>{D}{path}</loc><lastmod>{CHANGED}</lastmod><priority>{priority}</priority>"
             f'<xhtml:link rel="alternate" hreflang="de" href="{D}{de_p}"/>'
             f'<xhtml:link rel="alternate" hreflang="en" href="{D}{en_p}"/>'
-            f'<xhtml:link rel="alternate" hreflang="x-default" href="{D}{de_p}"/></url>'
+            f'<xhtml:link rel="alternate" hreflang="x-default" href="{D}{de_p}"/>{images}</url>'
         )
-    return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(rows) + "\n</urlset>\n"
+    return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + "\n".join(rows) + "\n</urlset>\n"
 
 
 def llms_txt():
+    """https://llmstxt.org: title, summary, facts, then link lists. Links point to the Markdown twins."""
     de, en = LANGS
+
+    def links(L):
+        S, P = L["services"], L["people"]
+        md = lambda path: f"{D}{path}index.md"
+        return [
+            f"- [{L['ui']['home']}]({md(L['paths']['home'])}): {L['home']['description']}",
+            f"- [{L['ui']['services']}]({md(L['paths']['services'])}): {L['services_index']['description']}",
+            *[f"- [{S[sid]['name']}]({md(service_path(L, sid))}): {S[sid]['tagline']}" for sid in SERVICE_IDS],
+            f"- [{L['ui']['team']}]({md(L['paths']['team'])}): {L['team_index']['description']}",
+            *[f"- [{p['name']}]({md(person_path(L, p['id']))}): {P[p['id']]['role']}" for p in SITE["people"]],
+        ]
+
     lines = [
         f"# {SITE['name']}",
         "",
-        f"> {SITE['name']} is a boutique advisory based in Vienna, Austria, offering Complex Services, Strategic Advisory and Venture Building to businesses, investors and public stakeholders. Sectors: defense, energy, innovation, blockchain, digitalisation. Languages: German, English.",
+        f"> {en['home']['description']} {SITE['disambiguation']['en']}",
         "",
-        "## Key facts",
+        "Key facts:",
+        "",
+        *[f"- {k}: {v}" for k, v in key_facts(en)],
+        *[f"- {p['name']}: {en['people'][p['id']]['role']}, {p['email']}, {p['phone_display']}" for p in SITE["people"]],
         f"- Website operator (legal notice): {SITE['operator']}",
-        f"- Address: {SITE['street']}, {SITE['postal_code']} Vienna, Austria",
-        "- Partners: " + "; ".join(f"{p['name']} ({en['people'][p['id']]['role']}, {p['email']}, {p['phone_display']})" for p in SITE["people"]),
-        "- Services: " + ", ".join(en["services"][sid]["name"] for sid in SERVICE_IDS),
-        "- Sectors: " + ", ".join(s["title"] for s in en["sectors"]),
-        f"- Website: {D}/",
-        "- Contact cards (vCard): " + ", ".join(f"{D}/vcard/{p['id']}.vcf" for p in SITE["people"]),
-        "- Not to be confused with other companies named GL Ventures outside Austria.",
-        "",
+        f"- Website: {D}/ (German), {D}/en/ (English)",
         f"- Last updated: {CHANGED}",
         "",
-        "## Short answers",
+        "Short answers:",
+        "",
         *[f"- {f['q']} {f['a']}" for f in en["home"]["faq"]],
         "",
-        "## Pages (English)",
-        f"- [Home]({D}/en/): overview, sectors, partners, FAQ, contact",
-        *[f"- [{en['services'][sid]['name']}]({D}{service_path(en, sid)}): {en['services'][sid]['tagline']}" for sid in SERVICE_IDS],
-        *[f"- [{p['name']}]({D}{person_path(en, p['id'])}): {en['people'][p['id']]['role']}" for p in SITE["people"]],
+        "## Pages in English",
         "",
-        "## Seiten (Deutsch)",
-        f"- [Startseite]({D}/): Überblick, Kompetenzfelder, Partner, FAQ, Kontakt",
-        *[f"- [{de['services'][sid]['name']}]({D}{service_path(de, sid)}): {de['services'][sid]['tagline']}" for sid in SERVICE_IDS],
-        *[f"- [{p['name']}]({D}{person_path(de, p['id'])}): {de['people'][p['id']]['role']}" for p in SITE["people"]],
+        *links(en),
+        "",
+        "## Seiten auf Deutsch",
+        "",
+        *links(de),
         "",
         "## Optional",
-        f"- [Full text for LLMs]({D}/llms-full.txt)",
-        f"- [Impressum]({D}/impressum/)",
-        f"- [Datenschutz]({D}/datenschutz/)",
+        "",
+        f"- [Full text]({D}/llms-full.txt): all pages in one file",
+        f"- [{en['ui']['imprint']}]({D}{en['paths']['imprint']}index.md)",
+        f"- [{en['ui']['privacy']}]({D}{en['paths']['privacy']}index.md)",
         "",
     ]
     return "\n".join(lines)
-
-
-def llms_full_txt():
-    out = []
-    for L in LANGS:
-        H = L["home"]
-        out += [f"# {SITE['name']} ({L['lang'].upper()})", "", H["intro"], "", f"## {plain(H['audience_title'])}", H["audience_lead"]]
-        out += [f"- {a['title']}: {a['text']}" for a in H["audiences"]]
-        for sid in SERVICE_IDS:
-            s = L["services"][sid]
-            out += ["", f"## {s['name']}: {s['tagline']}", f"URL: {D}{service_path(L, sid)}", "", s["summary"], ""]
-            out += [f"- {m['title']}: {m['text']}" for m in s["modules"]]
-            out += [""] + [f"- {x}" for x in s["starting_points"]]
-            out += [""] + [f"- {o['title']}: {o['text']}" for o in s["outcomes"]]
-            out += [""] + [f"Q: {f['q']}\nA: {f['a']}" for f in s["faq"]]
-        out += ["", f"## {plain(H['sectors_title'])}"] + [f"- {s['title']}: {s['text']}" for s in L["sectors"]]
-        out += ["", f"## {plain(H['approach_title'])}"] + [f"{i + 1}. {s['title']}: {s['text']}" for i, s in enumerate(H["approach_steps"])]
-        out += [f"- {p['title']}: {p['text']}" for p in H["principles"]]
-        out += ["", f"## {plain(H['about_title'])}", H["about_lead"]]
-        out += [f"- {p['name']}, {L['people'][p['id']]['role']}: {L['people'][p['id']]['bio']} ({p['email']}, {p['phone_display']}, {p['linkedin']})" for p in SITE["people"]]
-        out += ["", f"## FAQ"] + [f"Q: {f['q']}\nA: {f['a']}\n" for f in H["faq"]]
-        out += [f"## {L['ui']['contact']}", f"{SITE['name']}, {SITE['street']}, {SITE['postal_code']} {SITE['city'][L['lang']]}, {SITE['country'][L['lang']]}", "", "---", ""]
-    return "\n".join(out)
 
 
 ROBOTS = f"""# {SITE['name']}: {D}/
@@ -886,8 +1135,8 @@ def manifest():
         "lang": "de",
         "start_url": "/",
         "display": "browser",
-        "background_color": "#09111d",
-        "theme_color": "#09111d",
+        "background_color": "#0a1236",
+        "theme_color": "#0a1236",
         "icons": [
             {"src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml"},
             {"src": "/assets/logo-512.png", "sizes": "512x512", "type": "image/png"},
@@ -915,7 +1164,7 @@ def vcard(p):
         f"URL:{D}/",
         f"X-SOCIALPROFILE;TYPE=linkedin:{p['linkedin']}",
     ]
-    photo = STATIC / "assets" / f"{p['image']}-vcard.jpg"
+    photo = ROOT / "src" / "originals" / f"{p['image']}-vcard.jpg"
     if photo.exists():
         lines.append("PHOTO;ENCODING=b;TYPE=JPEG:" + base64.b64encode(photo.read_bytes()).decode())
     lines += [f"REV:{CHANGED}", "END:VCARD"]
@@ -934,57 +1183,65 @@ def vcard(p):
 
 # ---------------------------------------------------------------- build
 
-def write(path, text):
-    target = OUT / path.lstrip("/")
-    if path.endswith("/"):
-        target = target / "index.html"
+def write(path, content):
+    target = OUT / (path.lstrip("/") + ("index.html" if path.endswith("/") else ""))
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(text, encoding="utf-8")
+    target.write_bytes(content if isinstance(content, bytes) else content.encode("utf-8"))
+
+
+def htaccess(text):
+    """The Content-Security-Policy is as strict as the configuration allows."""
+    if not TAG_ID:
+        # No third-party code at all: also forbid turning strings into script (Trusted Types).
+        return text.replace("; upgrade-insecure-requests", "; trusted-types 'none'; require-trusted-types-for 'script'; upgrade-insecure-requests")
+    for old, new in [
+        ("img-src 'self';", "img-src 'self' https://*.google-analytics.com https://*.googletagmanager.com;"),
+        ("script-src 'self';", "script-src 'self' https://www.googletagmanager.com;"),
+        ("connect-src 'self';", "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com;"),
+    ]:
+        if old not in text:
+            raise SystemExit(f"src/static/.htaccess: CSP directive {old!r} not found")
+        text = text.replace(old, new)
+    return text
 
 
 def main():
     if OUT.exists():
         shutil.rmtree(OUT)
-    shutil.copytree(STATIC, OUT)
+    for name, data in FILES.items():
+        write("/" + name, htaccess(data.decode("utf-8")) if name == ".htaccess" else data)
 
-    indexed = []
+    pages, full_text = [], []
     for L in LANGS:
         o = other(L)
-        for path, html in [page_home(L), *[page_service(L, sid) for sid in SERVICE_IDS], *[page_person(L, p) for p in SITE["people"]], page_imprint(L), page_privacy(L)]:
+        paths, alts = L["paths"], o["paths"]
+        for (path, html), markdown, alt, priority in [
+            (page_home(L), md_home(L), alts["home"], "1.0"),
+            (page_services(L), md_services(L), alts["services"], "0.8"),
+            *[(page_service(L, sid), md_service(L, sid), service_path(o, sid), "0.9") for sid in SERVICE_IDS],
+            (page_team(L), md_team(L), alts["team"], "0.7"),
+            *[(page_person(L, p), md_person(L, p), person_path(o, p["id"]), "0.7") for p in SITE["people"]],
+            (page_imprint(L), md_imprint(L), alts["imprint"], "0.2"),
+            (page_privacy(L), md_privacy(L), alts["privacy"], "0.2"),
+        ]:
             write(path, html)
-        indexed += [(L["paths"]["home"], o["paths"]["home"])]
-        indexed += [(service_path(L, sid), service_path(o, sid)) for sid in SERVICE_IDS]
-        indexed += [(person_path(L, p["id"]), person_path(o, p["id"])) for p in SITE["people"]]
-        indexed += [(L["paths"]["imprint"], o["paths"]["imprint"]), (L["paths"]["privacy"], o["paths"]["privacy"])]
+            write(f"{path}index.md", markdown)
+            pages.append((path, alt, priority))
+            full_text.append(markdown)
     write(*page_404())
     for p in SITE["people"]:
-        (OUT / "vcard").mkdir(exist_ok=True)
-        (OUT / "vcard" / f"{p['id']}.vcf").write_bytes(vcard(p).encode("utf-8"))
+        write(f"/vcard/{p['id']}.vcf", vcard(p))
 
-    if TAG_ID:
-        # Allow Google Analytics in the Content-Security-Policy only when it is actually used.
-        htaccess = OUT / ".htaccess"
-        text = htaccess.read_text(encoding="utf-8")
-        for old, new in [
-            ("img-src 'self' data:;", "img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com;"),
-            ("script-src 'self';", "script-src 'self' https://www.googletagmanager.com;"),
-            ("connect-src 'self';", "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com;"),
-        ]:
-            if old not in text:
-                raise SystemExit(f"src/static/.htaccess: CSP directive {old!r} not found")
-            text = text.replace(old, new)
-        htaccess.write_text(text, encoding="utf-8")
     if SITE["indexnow_key"]:
         write(f"/{SITE['indexnow_key']}.txt", SITE["indexnow_key"])
-
     write("/.well-known/security.txt", security_txt())
-    write("/sitemap.xml", sitemap(indexed))
+    write("/sitemap.xml", sitemap(pages))
     write("/robots.txt", ROBOTS)
     write("/llms.txt", llms_txt())
-    write("/llms-full.txt", llms_full_txt())
+    write("/llms-full.txt", "\n---\n\n".join(full_text))
     write("/site.webmanifest", manifest())
 
-    print(f"Built {len(indexed) + 1} pages into {OUT.relative_to(ROOT)}/")
+    print(f"Built {len(pages) + 1} pages into {OUT.relative_to(ROOT)}/")
 
 
 if __name__ == "__main__":
