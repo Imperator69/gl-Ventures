@@ -16,6 +16,13 @@ SITE = {
     "geo": {"lat": 48.2087, "lng": 16.3753},
     # Medieninhaber/Betreiber lt. Impressum und Verantwortlicher lt. Datenschutzerklärung.
     "operator": "GG Beratung",
+    # Hilft Suchmaschinen und KI-Assistenten, euch von gleichnamigen Firmen zu unterscheiden.
+    "disambiguation": {
+        "de": "Boutique Advisory mit Sitz in Wien, Österreich. Kein Investmentfonds und nicht zu verwechseln mit gleichnamigen Venture-Capital-Firmen in anderen Ländern.",
+        "en": "A boutique advisory based in Vienna, Austria. Not an investment fund and not to be confused with venture capital firms of the same name in other countries.",
+    },
+    # Eigene Firmenprofile (LinkedIn-Firmenseite, Google-Unternehmensprofil, Crunchbase ...), sobald vorhanden.
+    "profiles": [],
     # Messung und Suchmaschinen. Leere Werte = ausgeschaltet.
     "tracking": {
         # Google Tag / Analytics 4, z.B. "G-AB12CD34EF". Schaltet Einwilligungs-Banner,
@@ -64,7 +71,9 @@ DE = {
     "prefix": "",
     "paths": {
         "home": "/",
+        "services": "/leistungen/",
         "service": "/leistungen/{id}/",
+        "team": "/team/",
         "person": "/team/{id}/",
         "imprint": "/impressum/",
         "privacy": "/datenschutz/",
@@ -176,6 +185,7 @@ DE = {
         "faq_title": "GL Ventures *auf einen Blick.*",
         "faq": [
             {"q": "Was macht GL Ventures?", "a": "GL Ventures bietet Complex Services, Strategic Advisory und Venture Building. Wir begleiten Unternehmen, Investoren und öffentliche Stakeholder bei komplexen Projekten, strategischen Entscheidungen und dem Aufbau neuer Unternehmen."},
+            {"q": "Ist GL Ventures ein Investmentfonds?", "a": "Nein. GL Ventures ist eine Boutique Advisory mit Sitz in Wien und nicht zu verwechseln mit gleichnamigen Venture-Capital-Firmen in anderen Ländern. Wir steuern Vorhaben, beraten bei strategischen Entscheidungen und bauen Unternehmen mit auf."},
             {"q": "Wie unterscheiden sich die drei Leistungen?", "a": "Complex Services konzentrieren sich auf die Steuerung und Umsetzung anspruchsvoller Vorhaben. Strategic Advisory schafft die Grundlage für strategische Entscheidungen. Venture Building verbindet Geschäftsmodellentwicklung mit dem Aufbau eines Unternehmens. Je nach Vorhaben greifen die Leistungen ineinander."},
             {"q": "Für wen arbeitet GL Ventures?", "a": "Für Unternehmen, Investoren und öffentliche Stakeholder. Typische Ansprechpartner sind Geschäftsführung, Management und Kapitalgeber, die ein komplexes Vorhaben strukturieren, eine strategische Entscheidung vorbereiten oder ein neues Unternehmen aufbauen."},
             {"q": "In welchen Branchen ist GL Ventures tätig?", "a": "Unsere Kompetenzfelder sind Defense und Dual Use, Energie und Infrastruktur, Innovation und Kommerzialisierung von Technologie, Blockchain und Tokenisierung sowie Digitalisierung."},
@@ -284,6 +294,23 @@ DE = {
             ],
         },
     },
+    # /leistungen/: die drei Leistungen nebeneinander
+    "services_index": {
+        "title": "Leistungen im Überblick | GL Ventures Wien",
+        "description": "Complex Services, Strategic Advisory und Venture Building im Vergleich: typische Ausgangslagen, Leistungsbausteine und Ergebnisse. GL Ventures, Wien.",
+        "h1": "Unsere *Leistungen.*",
+        "compare_title": "Welche Leistung *passt wann?*",
+        "compare_lead": "Die drei Leistungen im direkten Vergleich. Trifft mehr als eine zu, kombinieren wir sie.",
+        "row_when": "Typische Ausgangslagen",
+        "row_what": "Das übernehmen wir",
+        "row_result": "Das erhalten Sie",
+    },
+    # /team/: beide Partner
+    "team_index": {
+        "title": "Team: Dominik Lerch & Gianluca Graf | GL Ventures Wien",
+        "description": "Die Managing Partner von GL Ventures in Wien: Dominik Lerch (Strategy & Venture Building) und Gianluca Graf (Ventures & Operations). Direkt erreichbar.",
+        "h1": "Zwei *Partner.*",
+    },
     "sectors": [
         {"title": "Defense", "text": "Strategische Entwicklung und Marktzugang für Defense- und Dual-Use-Initiativen. Wir verbinden Technologie, industrielle Partner und relevante Stakeholder.", "tags": "Dual Use · Partnerschaften · Marktzugang"},
         {"title": "Energy", "text": "Neue Geschäftsmodelle und Partnerschaften für Energie und Infrastruktur. Von der strategischen Einordnung bis zur Entwicklung konkreter Projekte.", "tags": "Energie · Infrastruktur · Business Development"},
@@ -348,7 +375,9 @@ EN = {
     "prefix": "/en",
     "paths": {
         "home": "/en/",
+        "services": "/en/services/",
         "service": "/en/services/{id}/",
+        "team": "/en/team/",
         "person": "/en/team/{id}/",
         "imprint": "/en/legal-notice/",
         "privacy": "/en/privacy/",
@@ -460,6 +489,7 @@ EN = {
         "faq_title": "GL Ventures *at a glance.*",
         "faq": [
             {"q": "What does GL Ventures do?", "a": "GL Ventures provides Complex Services, Strategic Advisory and Venture Building. We support businesses, investors and public stakeholders with complex projects, strategic decisions and the development of new companies."},
+            {"q": "Is GL Ventures an investment fund?", "a": "No. GL Ventures is a boutique advisory based in Vienna and is not to be confused with venture capital firms of the same name in other countries. We manage projects, advise on strategic decisions and help build companies."},
             {"q": "How do the three services differ?", "a": "Complex Services focus on managing and delivering demanding projects. Strategic Advisory provides the basis for strategic decisions. Venture Building combines business model development with building a company. The services can be combined depending on the project."},
             {"q": "Who does GL Ventures work with?", "a": "Businesses, investors and public stakeholders. Typical clients are leadership teams and capital providers who need to structure a complex project, prepare a strategic decision or build a new company."},
             {"q": "Which sectors does GL Ventures cover?", "a": "Our areas of expertise are defense and dual use, energy and infrastructure, innovation and technology commercialisation, blockchain and tokenisation, and digitalisation."},
@@ -567,6 +597,23 @@ EN = {
                 {"q": "Does GL Ventures support funding?", "a": "We develop the business case, set up the partnership and governance structure and prepare funding discussions."},
             ],
         },
+    },
+    # /en/services/: the three services side by side
+    "services_index": {
+        "title": "Services at a Glance | GL Ventures Vienna",
+        "description": "Complex Services, Strategic Advisory and Venture Building compared: typical situations, service modules and outcomes. GL Ventures, Vienna.",
+        "h1": "Our *services.*",
+        "compare_title": "Which service *fits when?*",
+        "compare_lead": "The three services compared. If more than one applies, we combine them.",
+        "row_when": "Typical situations",
+        "row_what": "What we take on",
+        "row_result": "What you receive",
+    },
+    # /en/team/: both partners
+    "team_index": {
+        "title": "Team: Dominik Lerch & Gianluca Graf | GL Ventures Vienna",
+        "description": "The Managing Partners of GL Ventures in Vienna: Dominik Lerch (Strategy & Venture Building) and Gianluca Graf (Ventures & Operations). Contact them directly.",
+        "h1": "Two *partners.*",
     },
     "sectors": [
         {"title": "Defense", "text": "Strategic development and market access for defense and dual-use initiatives. Connecting technology, industrial partners and the stakeholders that matter.", "tags": "Dual use · Partnerships · Market access"},
