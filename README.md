@@ -1,6 +1,6 @@
 # gl-ventures.at
 
-Statische Website von GL Ventures, Wien (DE/EN). Kein Framework, kein npm: ein Python-Skript erzeugt alle Seiten, jede als HTML und als Markdown.
+Statische Website der GL Ventures GmbH (DE/EN). Kein Framework, kein npm: ein Python-Skript erzeugt alle Seiten.
 
 ## Bauen und ansehen
 
@@ -34,66 +34,45 @@ Manuell geht es weiterhin: Inhalt von `public/` (inkl. `.htaccess`) per FTP ins 
 
 | Pfad | Inhalt |
 |---|---|
-| `src/content.py` | Alle Texte DE/EN, Firmendaten, Kontakte, Betreiber lt. Impressum (`SITE["operator"]`), Firmenprofile (`SITE["profiles"]`). In Überschriften markieren `*Sternchen*` die breit gesetzten Wörter |
-| `src/static/styles.css` | Gestaltung |
-| `src/static/lines.js` | Zeichnet die Linienbilder (eine Funktion je Formation) |
-| `src/static/main.js` | Menü, Scroll-Effekte, Einwilligung |
-| `src/static/.htaccess` | Sicherheits- und Cache-Regeln für Apache |
-| `src/static/assets/` | Schrift, Porträts, Vorschaubilder, Logo |
-| `src/originals/` | Originalfotos und vCard-Fotos, nicht Teil der Website |
-| `build.py` | Seitenvorlagen, strukturierte Daten, Markdown-Fassungen, `sitemap.xml`, `robots.txt`, `llms.txt`, Manifest, vCards |
-| `tools/make_images.cjs` | Erzeugt Porträts, Avatare, vCard-Fotos, Icons und alle Vorschaubilder neu (Node, Playwright). Nach geänderten Überschriften, Namen oder Fotos ausführen |
-| `tools/make_font.py` | Erzeugt die Schriftdatei aus Mona Sans (nur die benötigten Zeichen) |
+| `src/content.py` | Alle Texte DE/EN, Firmendaten, Kontakte, Betreiber lt. Impressum (`SITE["operator"]`). In Überschriften markieren `*Sternchen*` den kursiven Akzent |
+| `src/static/` | `styles.css`, `main.js`, Schriften (Inter, Instrument Serif; selbst gehostet), Bilder, `.htaccess`, Icons |
+| `build.py` | Templates, Schema.org-Daten, `sitemap.xml`, `robots.txt`, `llms.txt`, `llms-full.txt`, Manifest |
+| `tools/make_images.py` | Erzeugt Social-Vorschaubilder (DE/EN), Icons, Avatare und vCard-Fotos neu (Pillow) |
 | `tools/make_qr.py` | Erzeugt die QR-Codes für Visitenkarten in `print/` (segno) |
 | `print/` | Druckdateien (SVG), nicht Teil der Website |
 | `public/` | Generierte Website (wird mitcommittet) |
 
 ## Seiten
 
-| Deutsch | Englisch | |
-|---|---|---|
-| `/` | `/en/` | Startseite |
-| `/leistungen/` | `/en/services/` | Die drei Leistungen im Vergleich |
-| `/leistungen/{complex-services,strategic-advisory,venture-building}/` | `/en/services/...` | Leistungsseiten |
-| `/team/` | `/en/team/` | Beide Partner |
-| `/team/{dominik-lerch,gianluca-graf}/` | `/en/team/...` | Partnerprofile |
-| `/impressum/`, `/datenschutz/` | `/en/legal-notice/`, `/en/privacy/` | Rechtliches |
+- `/`, `/en/`: Startseite
+- `/leistungen/{complex-services,strategic-advisory,venture-building}/` und `/en/services/...`: Leistungsseiten
+- `/impressum/`, `/datenschutz/`, `/en/legal-notice/`, `/en/privacy/`
+- `/team/dominik-lerch/`, `/team/gianluca-graf/` und `/en/team/...`: Partnerprofile
+- `/404.html`
+- `/vcard/dominik-lerch.vcf`, `/vcard/gianluca-graf.vcf`: Kontakt speichern (mit Foto)
 
-Dazu `/404.html`, `/vcard/*.vcf` (Kontakt speichern, mit Foto) und neben jeder Seite eine `index.md`.
+## Design und Scroll-Effekte
 
-## Design: der rote Faden
-
-- **Eine Schrift, zwei Breiten.** Überschriften beginnen schmal und enden breit. Die Schrift heißt hier „GL Sans“: Mona Sans, reduziert auf die benötigten Zeichen, selbst gehostet, Lizenz OFL (`gl-sans-OFL.txt`).
-- **Drei Spalten zwischen vier feinen Linien.** Daran richtet sich alles aus.
-- **Immer nur ein roter Strich.** Er kommt aus dem Gewirr im Einstieg, unterstreicht „roten Faden“, läuft durch die Zeichnungen der Leistungen und markiert den aktiven Menüpunkt. Die einzige rote Fläche ist der Kontaktbereich.
-- **Zeichnungen statt Bilder.** Jede Leistung hat ihre Formation: viele Beteiligte werden eine Richtung (Complex Services), Optionen verzweigen sich (Strategic Advisory), Schichten wachsen um eine Idee (Venture Building).
-- **Scrollen.** Das Gewirr ordnet sich zu den Spaltenlinien. Auf großen Bildschirmen bleibt der Leistungsbereich stehen und dieselben Linien bilden nacheinander die drei Formationen. Am Handy, ohne JavaScript und bei „Bewegung reduzieren“ stehen die Leistungen untereinander.
-- **Kopfzeile.** Eine feste, deckende Leiste, die sich beim Scrollen nie verändert.
-- **Dunkelmodus** folgt der Einstellung des Geräts.
-- Keine Inline-Styles im HTML, die Sicherheitsregeln erlauben nur eigene Dateien.
+- Dunkler Einstieg, helle Inhaltsbereiche; Inter für Text, Instrument Serif kursiv als Akzent in Überschriften
+- Leistungen: Auf großen Bildschirmen bleibt der Bereich stehen und die drei Leistungen wechseln beim Scrollen. Am Handy, ohne JavaScript und bei „Bewegung reduzieren“ sind es normale Karten untereinander
+- Einstiegsbild mit Tiefenwirkung, Überschrift fährt zeilenweise ein, Laufband, Fortschrittslinie im Kopf, gestaffeltes Einblenden
+- Keine Inline-Styles im HTML (die Content-Security-Policy in `.htaccess` erlaubt nur eigene Dateien)
 
 ## Für Besucher über die Visitenkarte
 
-- Einstieg zeigt beide Partner mit Foto, ein Tipp führt direkt zu den Kontaktdaten
-- Kontakt: Anrufen, E-Mail, Kontakt speichern (vCard), LinkedIn, große Tippflächen
-- Mobil erscheint nach dem Einstieg eine Leiste mit beiden Partnern (springt zu den Kontaktdaten)
+- Einstieg zeigt beide Partner mit Foto, ein Tipp führt direkt zu den Kontaktkarten
+- Kontaktkarten: Anrufen, E-Mail, Kontakt speichern (vCard), LinkedIn, große Tippflächen
+- Mobil erscheint nach dem Hero eine Leiste mit beiden Partnern (springt zur jeweiligen Kontaktkarte)
 
-## SEO und KI-Suche
+## SEO, AEO und KI-Suche
 
-- Pro Seite: Title, Description, Canonical, hreflang DE/EN/x-default, Open Graph mit eigenem Vorschaubild je Leistung und Partner
-- Strukturierte Daten (JSON-LD): Organization + ProfessionalService, WebSite, WebPage/CollectionPage/AboutPage/ProfilePage, Service, Person, FAQPage, BreadcrumbList. Jede Seite nennt alle Personen und Leistungen, auf die sie verweist
-- Verwechslungsgefahr: Es gibt mehrere Firmen namens „GL Ventures“. Die Abgrenzung (`SITE["disambiguation"]`) steht in den strukturierten Daten, in `llms.txt` und als eigene FAQ
-- Kurze, sichtbare Antworten: Kurzprofil „auf einen Blick“ neben der FAQ, erste Antwort jeweils aufgeklappt
-- Markdown-Fassung jeder Seite unter `index.md`. KI-Agenten, die mit `Accept: text/markdown` anfragen, bekommen sie unter der normalen Adresse
-- `llms.txt` (Kurzfassung mit Verweisen) und `llms-full.txt` (Volltext), automatisch aus `content.py`
-- `sitemap.xml` mit hreflang und Porträts, `robots.txt` lässt Such- und KI-Crawler ausdrücklich zu
+- Pro Seite: Title, Description, Canonical, hreflang DE/EN/x-default, Open Graph, Twitter Card
+- JSON-LD: Organization + ProfessionalService, WebSite, WebPage (Startseite mit `speakable`), Service (mit Leistungsbausteinen und Zielgruppen), Person, ProfilePage, FAQPage, BreadcrumbList
+- Kurze, sichtbare Antworten: Kurzprofil „auf einen Blick“ neben der FAQ, erste FAQ-Antwort jeweils aufgeklappt, FAQ mit Fragen zu Personen und zur Abgrenzung der Leistungen
+- Partnerprofile als eigene Seiten (Namenssuche nach Visitenkarten-Kontakt)
+- `sitemap.xml` mit hreflang, `robots.txt` erlaubt Such- und KI-Crawler ausdrücklich
+- `llms.txt` (Kurzfassung mit Kurzantworten) und `llms-full.txt` (Volltext) für KI-Assistenten, automatisch aus `content.py`
 - IndexNow: Nach jedem Deploy meldet `tools/indexnow.py` alle URLs an Bing (Grundlage auch für ChatGPT-Suche und Copilot). Der Schlüssel `SITE["indexnow_key"]` ist öffentlich und liegt als `<key>.txt` im Webroot
-
-## Tempo
-
-- Eine CSS-, eine JavaScript- und eine Schriftdatei; alle Dateien tragen eine Prüfsumme im Namen und bleiben ein Jahr im Zwischenspeicher
-- Zeichnungen entstehen erst kurz vor dem Sichtbarwerden. Am Handy bewegt sich beim Einstieg nur der rote Faden, langsame Geräte zeichnen gröber
-- `speculation-rules.json`: Chromium-Browser laden eine Seite, sobald der Zeiger auf ihrem Link ruht
 
 ## Google Tag, Analytics und Search Console
 
@@ -108,14 +87,13 @@ Alles wird in `src/content.py` unter `SITE["tracking"]` eingetragen. Leere Werte
 - Ohne Zustimmung wird nichts von Google geladen und kein Cookie gesetzt. Die Entscheidung liegt im `localStorage` (`glv-consent`).
 - Gemessen wird zusätzlich das Ereignis `contact_click` (Telefon, E-Mail, Kontakt speichern, LinkedIn).
 - GTM-Container (`GTM-...`) werden nicht unterstützt, weil sie Inline-Skripte brauchen, die die CSP sperrt.
-- Zum lokalen Testen: `GOOGLE_TAG_ID=G-TEST123 python3 build.py`, danach ohne Variable neu bauen.
+- Zum lokalen Testen: `GOOGLE_TAG_ID=G-TEST123 python3 build.py`.
 - In Google Analytics einstellen: Datenaufbewahrung höchstens 14 Monate, Google-Signale aus, Zusatz zur Datenverarbeitung akzeptieren. Darauf verlässt sich der Text der Datenschutzerklärung.
 
 ## Sicherheit
 
-- `src/static/.htaccess`: HTTPS, HSTS, Content-Security-Policy ab `default-src 'none'` (nur eigene Dateien, keine Einbettung, keine Formulare), Trusted Types, gesperrte Browser-Funktionen, keine öffentlichen Punkt-Dateien. Website-spezifische Regeln gelten nur für `gl-ventures.at`/`www`, weil Subdomains wie `mycz.gl-ventures.at` im selben Ordner liegen und die Datei erben
-- `build.py` passt die Content-Security-Policy an: mit Google-Mess-ID kommen nur die Google-Adressen dazu, ohne bleibt fremder Code vollständig gesperrt
-- Neue Dateien in `src/static/` erhalten automatisch eine Prüfsumme im Namen. Ausnahmen mit fester Adresse stehen in `FIXED_NAMES` in `build.py`
+- `src/static/.htaccess`: HTTPS, HSTS, strenge Content-Security-Policy (nur eigene Dateien, keine Einbettung), gesperrte Browser-Funktionen, keine öffentlichen Punkt-Dateien. Website-spezifische Regeln gelten nur für `gl-ventures.at`/`www`, weil Subdomains wie `mycz.gl-ventures.at` im selben Ordner liegen und die Datei erben
+- Zwischenspeicher: Schriften und `?v=`-Dateien ein Jahr, Bilder eine Woche. Ersetzte Bilder am besten umbenennen
 - Workflow: Aktionen auf feste Commits gesetzt, Leserechte, geprüftes FTP-Zertifikat; Dependabot meldet monatlich neue Versionen
 - `/.well-known/security.txt`: Kontakt für Sicherheitsmeldungen, läuft ein Jahr nach der letzten Änderung ab
 - Änderungsdaten (Sitemap, strukturierte Daten) kommen aus dem Git-Verlauf. Das Datum der Datenschutzerklärung (`updated_on` in `content.py`) wird nur bei inhaltlichen Änderungen angepasst
@@ -125,4 +103,4 @@ Alles wird in `src/content.py` unter `SITE["tracking"]` eingetragen. Leere Werte
 - Impressum: derzeit GG Beratung mit Anschrift und Kontakt. Firmenbuchnummer, UID, Rechtsform und Gewerbe ergänzen, sobald feststeht, wer die Seite dauerhaft betreibt.
 - Datenschutz: Auftragsverarbeitungsvertrag mit World4You abschließen bzw. bestätigen (Kundenbereich).
 - Mess-ID und Bestätigungscodes eintragen (siehe oben), danach in Search Console und Bing Webmaster Tools die Sitemap einreichen.
-- Google-Unternehmensprofil und LinkedIn-Firmenseite anlegen und in `SITE["profiles"]` (`src/content.py`) eintragen.
+- Google-Unternehmensprofil und LinkedIn-Firmenseite anlegen und unter `sameAs` in `build.py` verlinken.
