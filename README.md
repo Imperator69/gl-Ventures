@@ -1,6 +1,6 @@
 # gl-ventures.at
 
-Statische Website der GL Ventures GmbH (DE/EN). Kein Framework, kein npm: ein Python-Skript erzeugt alle Seiten.
+Statische Website von GL Ventures, Wien (DE/EN). Kein Framework, kein npm: ein Python-Skript erzeugt alle Seiten, jede als HTML und als Markdown.
 
 ## Bauen und ansehen
 
@@ -36,20 +36,24 @@ Manuell geht es weiterhin: Inhalt von `public/` (inkl. `.htaccess`) per FTP ins 
 |---|---|
 | `src/content.py` | Alle Texte DE/EN, Firmendaten, Kontakte, Betreiber lt. Impressum (`SITE["operator"]`). In Überschriften markieren `*Sternchen*` den kursiven Akzent |
 | `src/static/` | `styles.css`, `main.js`, Schriften (Inter, Instrument Serif; selbst gehostet), Bilder, `.htaccess`, Icons |
-| `build.py` | Templates, Schema.org-Daten, `sitemap.xml`, `robots.txt`, `llms.txt`, `llms-full.txt`, Manifest |
-| `tools/make_images.py` | Erzeugt Social-Vorschaubilder (DE/EN), Icons, Avatare und vCard-Fotos neu (Pillow) |
+| `build.py` | Templates, Markdown-Fassungen, Schema.org-Daten, `sitemap.xml`, `robots.txt`, `llms.txt`, `llms-full.txt`, Manifest |
+| `tools/make_images.py` | Erzeugt die Vorschaubilder für geteilte Links (Startseite, Leistungen, Partner; DE/EN), Icons, Avatare und vCard-Fotos neu (Pillow, Schrift Inter). Nach Änderungen an Namen, Überschriften oder Slogans ausführen |
 | `tools/make_qr.py` | Erzeugt die QR-Codes für Visitenkarten in `print/` (segno) |
 | `print/` | Druckdateien (SVG), nicht Teil der Website |
 | `public/` | Generierte Website (wird mitcommittet) |
 
 ## Seiten
 
-- `/`, `/en/`: Startseite
-- `/leistungen/{complex-services,strategic-advisory,venture-building}/` und `/en/services/...`: Leistungsseiten
-- `/impressum/`, `/datenschutz/`, `/en/legal-notice/`, `/en/privacy/`
-- `/team/dominik-lerch/`, `/team/gianluca-graf/` und `/en/team/...`: Partnerprofile
-- `/404.html`
-- `/vcard/dominik-lerch.vcf`, `/vcard/gianluca-graf.vcf`: Kontakt speichern (mit Foto)
+| Deutsch | Englisch | |
+|---|---|---|
+| `/` | `/en/` | Startseite |
+| `/leistungen/` | `/en/services/` | Die drei Leistungen im Vergleich |
+| `/leistungen/{complex-services,strategic-advisory,venture-building}/` | `/en/services/...` | Leistungsseiten |
+| `/team/` | `/en/team/` | Beide Partner |
+| `/team/{dominik-lerch,gianluca-graf}/` | `/en/team/...` | Partnerprofile |
+| `/impressum/`, `/datenschutz/` | `/en/legal-notice/`, `/en/privacy/` | Rechtliches |
+
+Dazu `/404.html`, `/vcard/*.vcf` (Kontakt speichern, mit Foto) und neben jeder Seite eine `index.md`.
 
 ## Design und Scroll-Effekte
 
@@ -64,15 +68,24 @@ Manuell geht es weiterhin: Inhalt von `public/` (inkl. `.htaccess`) per FTP ins 
 - Kontaktkarten: Anrufen, E-Mail, Kontakt speichern (vCard), LinkedIn, große Tippflächen
 - Mobil erscheint nach dem Hero eine Leiste mit beiden Partnern (springt zur jeweiligen Kontaktkarte)
 
-## SEO, AEO und KI-Suche
+## SEO und KI-Suche
 
-- Pro Seite: Title, Description, Canonical, hreflang DE/EN/x-default, Open Graph, Twitter Card
-- JSON-LD: Organization + ProfessionalService, WebSite, WebPage (Startseite mit `speakable`), Service (mit Leistungsbausteinen und Zielgruppen), Person, ProfilePage, FAQPage, BreadcrumbList
-- Kurze, sichtbare Antworten: Kurzprofil „auf einen Blick“ neben der FAQ, erste FAQ-Antwort jeweils aufgeklappt, FAQ mit Fragen zu Personen und zur Abgrenzung der Leistungen
-- Partnerprofile als eigene Seiten (Namenssuche nach Visitenkarten-Kontakt)
-- `sitemap.xml` mit hreflang, `robots.txt` erlaubt Such- und KI-Crawler ausdrücklich
-- `llms.txt` (Kurzfassung mit Kurzantworten) und `llms-full.txt` (Volltext) für KI-Assistenten, automatisch aus `content.py`
+- Pro Seite: Title, Description, Canonical, hreflang DE/EN/x-default, Open Graph mit eigenem Vorschaubild je Leistung und Partner
+- Strukturierte Daten (JSON-LD): Organization + LocalBusiness, WebSite, WebPage/CollectionPage/AboutPage/ProfilePage, Service, Person, FAQPage, BreadcrumbList. Jede Seite nennt alle Personen und Leistungen, auf die sie verweist
+- Verwechslungsgefahr: Es gibt mehrere Firmen namens „GL Ventures“. Die Abgrenzung (`SITE["disambiguation"]`) steht in den strukturierten Daten, in `llms.txt` und als eigene FAQ
+- Kurze, sichtbare Antworten: Kurzprofil „auf einen Blick“ neben der FAQ, erste Antwort jeweils aufgeklappt
+- Markdown-Fassung jeder Seite unter `index.md`. KI-Agenten, die mit `Accept: text/markdown` anfragen, bekommen sie unter der normalen Adresse
+- `llms.txt` (Kurzfassung mit Verweisen) und `llms-full.txt` (Volltext), automatisch aus `content.py`
+- `sitemap.xml` mit hreflang, Porträts und dem echten Änderungsdatum jeder Seite: `lastmod.json` merkt sich einen Fingerabdruck der Inhalte, nur geänderte Seiten bekommen ein neues Datum (Datei nach dem Bauen mitcommitten).
+- `robots.txt` lässt Such- und KI-Crawler ausdrücklich zu. World4You weist `meta-externalagent` (Meta AI) serverweit mit 403 ab, das lässt sich hier nicht ändern (Stand 24.12.2026)
+- Kurzprofile und Kurzantworten nennen immer den vollen Namen, damit KI-Dienste sie auch ohne den Rest der Seite richtig zuordnen
+- Was nachweislich zählt: Die Seite muss indexiert sein (Search Console, Bing Webmaster Tools), eigene Erfahrung zeigen (Referenzen) und anderswo erwähnt werden. Google wertet `llms.txt` und Markdown-Fassungen nicht aus und zeigt seit Mai 2026 keine FAQ-Ergebnisse mehr an; beides schadet nicht
 - IndexNow: Nach jedem Deploy meldet `tools/indexnow.py` alle URLs an Bing (Grundlage auch für ChatGPT-Suche und Copilot). Der Schlüssel `SITE["indexnow_key"]` ist öffentlich und liegt als `<key>.txt` im Webroot
+
+## Tempo
+
+- Alle Dateien tragen eine Prüfsumme im Namen und bleiben ein Jahr im Zwischenspeicher
+- `speculation-rules.json`: Chromium-Browser laden eine Seite, sobald der Zeiger auf ihrem Link ruht
 
 ## Google Tag, Analytics und Search Console
 
@@ -92,15 +105,21 @@ Alles wird in `src/content.py` unter `SITE["tracking"]` eingetragen. Leere Werte
 
 ## Sicherheit
 
-- `src/static/.htaccess`: HTTPS, HSTS, strenge Content-Security-Policy (nur eigene Dateien, keine Einbettung), gesperrte Browser-Funktionen, keine öffentlichen Punkt-Dateien. Website-spezifische Regeln gelten nur für `gl-ventures.at`/`www`, weil Subdomains wie `mycz.gl-ventures.at` im selben Ordner liegen und die Datei erben
-- Zwischenspeicher: Schriften und `?v=`-Dateien ein Jahr, Bilder eine Woche. Ersetzte Bilder am besten umbenennen
+- `src/static/.htaccess`: HTTPS, HSTS, Content-Security-Policy ab `default-src 'none'` (nur eigene Dateien, keine Einbettung, keine Formulare), Trusted Types, gesperrte Browser-Funktionen, keine öffentlichen Punkt-Dateien. Website-spezifische Regeln gelten nur für `gl-ventures.at`/`www`, weil Subdomains wie `mycz.gl-ventures.at` im selben Ordner liegen und die Datei erben
+- `build.py` passt die Content-Security-Policy an: mit Google-Mess-ID kommen nur die Google-Adressen dazu, ohne bleibt fremder Code vollständig gesperrt
+- Neue Dateien in `src/static/` erhalten automatisch eine Prüfsumme im Namen. Ausnahmen mit fester Adresse stehen in `FIXED_NAMES` in `build.py`
 - Workflow: Aktionen auf feste Commits gesetzt, Leserechte, geprüftes FTP-Zertifikat; Dependabot meldet monatlich neue Versionen
 - `/.well-known/security.txt`: Kontakt für Sicherheitsmeldungen, läuft ein Jahr nach der letzten Änderung ab
-- Änderungsdaten (Sitemap, strukturierte Daten) kommen aus dem Git-Verlauf. Das Datum der Datenschutzerklärung (`updated_on` in `content.py`) wird nur bei inhaltlichen Änderungen angepasst
+- Das Datum der Datenschutzerklärung (`updated_on` in `content.py`) wird nur bei inhaltlichen Änderungen angepasst
 
 ## Offen
 
-- Impressum: derzeit GG Beratung mit Anschrift und Kontakt. Firmenbuchnummer, UID, Rechtsform und Gewerbe ergänzen, sobald feststeht, wer die Seite dauerhaft betreibt.
-- Datenschutz: Auftragsverarbeitungsvertrag mit World4You abschließen bzw. bestätigen (Kundenbereich).
-- Mess-ID und Bestätigungscodes eintragen (siehe oben), danach in Search Console und Bing Webmaster Tools die Sitemap einreichen.
-- Google-Unternehmensprofil und LinkedIn-Firmenseite anlegen und unter `sameAs` in `build.py` verlinken.
+Nach Wirkung geordnet.
+
+1. **Google Search Console:** Property `https://www.gl-ventures.at` anlegen (URL-Präfix, Bestätigung per HTML-Tag), Code in `SITE["tracking"]["google_site_verification"]` eintragen, veröffentlichen, bestätigen, `sitemap.xml` einreichen. Danach Bing Webmaster Tools: dort lässt sich die Property aus der Search Console importieren.
+2. **Referenzen:** zwei bis drei Projekte, auch anonym (Branche, Ausgangslage, eigener Beitrag, Ergebnis). Bisher zeigt die Website kein konkretes Projekt.
+3. **Impressum:** derzeit GG Beratung mit Anschrift und Kontakt. Klären, wer die Seite dauerhaft betreibt, dann Rechtsform, Firmenbuchnummer, Firmenbuchgericht, UID und Gewerbe ergänzen, soweit vorhanden.
+4. **Datenschutz:** Auftragsverarbeitungsvertrag mit World4You abschließen bzw. bestätigen (Kundenbereich).
+5. **Erwähnungen:** LinkedIn-Firmenseite, Google-Unternehmensprofil und Branchenverzeichnisse anlegen, Links in `SITE["profiles"]` (`src/content.py`) eintragen. Auf den LinkedIn-Profilen der Partner die Website verlinken.
+6. **Google Analytics (optional):** Mess-ID in `SITE["tracking"]["google_tag_id"]` eintragen, Einstellungen siehe oben.
+7. **Meta AI (optional):** World4You-Support bitten, den Crawler `meta-externalagent` nicht mehr mit 403 abzuweisen.
