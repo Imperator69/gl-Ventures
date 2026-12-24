@@ -71,12 +71,15 @@ Dazu `/404.html`, `/vcard/*.vcf` (Kontakt speichern, mit Foto) und neben jeder S
 ## SEO und KI-Suche
 
 - Pro Seite: Title, Description, Canonical, hreflang DE/EN/x-default, Open Graph mit eigenem Vorschaubild je Leistung und Partner
-- Strukturierte Daten (JSON-LD): Organization + ProfessionalService, WebSite, WebPage/CollectionPage/AboutPage/ProfilePage, Service, Person, FAQPage, BreadcrumbList. Jede Seite nennt alle Personen und Leistungen, auf die sie verweist
+- Strukturierte Daten (JSON-LD): Organization + LocalBusiness, WebSite, WebPage/CollectionPage/AboutPage/ProfilePage, Service, Person, FAQPage, BreadcrumbList. Jede Seite nennt alle Personen und Leistungen, auf die sie verweist
 - Verwechslungsgefahr: Es gibt mehrere Firmen namens „GL Ventures“. Die Abgrenzung (`SITE["disambiguation"]`) steht in den strukturierten Daten, in `llms.txt` und als eigene FAQ
 - Kurze, sichtbare Antworten: Kurzprofil „auf einen Blick“ neben der FAQ, erste Antwort jeweils aufgeklappt
 - Markdown-Fassung jeder Seite unter `index.md`. KI-Agenten, die mit `Accept: text/markdown` anfragen, bekommen sie unter der normalen Adresse
 - `llms.txt` (Kurzfassung mit Verweisen) und `llms-full.txt` (Volltext), automatisch aus `content.py`
-- `sitemap.xml` mit hreflang und Porträts, `robots.txt` lässt Such- und KI-Crawler ausdrücklich zu
+- `sitemap.xml` mit hreflang, Porträts und dem echten Änderungsdatum jeder Seite: `lastmod.json` merkt sich einen Fingerabdruck der Inhalte, nur geänderte Seiten bekommen ein neues Datum (Datei nach dem Bauen mitcommitten).
+- `robots.txt` lässt Such- und KI-Crawler ausdrücklich zu. World4You weist `meta-externalagent` (Meta AI) serverweit mit 403 ab, das lässt sich hier nicht ändern (Stand 24.12.2026)
+- Kurzprofile und Kurzantworten nennen immer den vollen Namen, damit KI-Dienste sie auch ohne den Rest der Seite richtig zuordnen
+- Was nachweislich zählt: Die Seite muss indexiert sein (Search Console, Bing Webmaster Tools), eigene Erfahrung zeigen (Referenzen) und anderswo erwähnt werden. Google wertet `llms.txt` und Markdown-Fassungen nicht aus und zeigt seit Mai 2026 keine FAQ-Ergebnisse mehr an; beides schadet nicht
 - IndexNow: Nach jedem Deploy meldet `tools/indexnow.py` alle URLs an Bing (Grundlage auch für ChatGPT-Suche und Copilot). Der Schlüssel `SITE["indexnow_key"]` ist öffentlich und liegt als `<key>.txt` im Webroot
 
 ## Tempo
@@ -107,7 +110,7 @@ Alles wird in `src/content.py` unter `SITE["tracking"]` eingetragen. Leere Werte
 - Neue Dateien in `src/static/` erhalten automatisch eine Prüfsumme im Namen. Ausnahmen mit fester Adresse stehen in `FIXED_NAMES` in `build.py`
 - Workflow: Aktionen auf feste Commits gesetzt, Leserechte, geprüftes FTP-Zertifikat; Dependabot meldet monatlich neue Versionen
 - `/.well-known/security.txt`: Kontakt für Sicherheitsmeldungen, läuft ein Jahr nach der letzten Änderung ab
-- Änderungsdaten (Sitemap, strukturierte Daten) kommen aus dem Git-Verlauf. Das Datum der Datenschutzerklärung (`updated_on` in `content.py`) wird nur bei inhaltlichen Änderungen angepasst
+- Das Datum der Datenschutzerklärung (`updated_on` in `content.py`) wird nur bei inhaltlichen Änderungen angepasst
 
 ## Offen
 

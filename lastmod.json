@@ -1,0 +1,82 @@
+{
+ "/": {
+  "changed": "2026-12-24T23:21:08Z",
+  "fingerprint": "41c3cf72ea6ef12e"
+ },
+ "/leistungen/": {
+  "changed": "2026-12-24T23:21:08Z",
+  "fingerprint": "2b9d3b005d29f1e9"
+ },
+ "/leistungen/complex-services/": {
+  "changed": "2026-12-24T23:21:08Z",
+  "fingerprint": "ea6455d548386543"
+ },
+ "/leistungen/strategic-advisory/": {
+  "changed": "2026-12-24T23:21:08Z",
+  "fingerprint": "88e0e36c6890fea7"
+ },
+ "/leistungen/venture-building/": {
+  "changed": "2026-12-24T23:21:08Z",
+  "fingerprint": "7553f8137e07320f"
+ },
+ "/team/": {
+  "changed": "2026-12-24T23:21:08Z",
+  "fingerprint": "38a5ccf11243ba46"
+ },
+ "/team/dominik-lerch/": {
+  "changed": "2026-12-24T23:21:08Z",
+  "fingerprint": "978809d7c005a25e"
+ },
+ "/team/gianluca-graf/": {
+  "changed": "2026-12-24T23:21:08Z",
+  "fingerprint": "6225e563cae8c0d5"
+ },
+ "/impressum/": {
+  "changed": "2026-12-24T23:21:08Z",
+  "fingerprint": "16338fb6fdc1ec56"
+ },
+ "/datenschutz/": {
+  "changed": "2026-12-24T23:21:08Z",
+  "fingerprint": "5aa49022450333f8"
+ },
+ "/en/": {
+  "changed": "2026-12-24T23:21:08Z",
+  "fingerprint": "4981dc239a10a317"
+ },
+ "/en/services/": {
+  "changed": "2026-12-24T23:21:08Z",
+  "fingerprint": "89642f1f35fb11cf"
+ },
+ "/en/services/complex-services/": {
+  "changed": "2026-12-24T23:21:08Z",
+  "fingerprint": "84e47ceb5c8674f2"
+ },
+ "/en/services/strategic-advisory/": {
+  "changed": "2026-12-24T23:21:08Z",
+  "fingerprint": "53b9fca4ddd01ad3"
+ },
+ "/en/services/venture-building/": {
+  "changed": "2026-12-24T23:21:08Z",
+  "fingerprint": "9fd4236e3a618c5a"
+ },
+ "/en/team/": {
+  "changed": "2026-12-24T23:21:08Z",
+  "fingerprint": "c37ba2f6c1f80151"
+ },
+ "/en/team/dominik-lerch/": {
+  "changed": "2026-12-24T23:21:08Z",
+  "fingerprint": "d51c777428555b1b"
+ },
+ "/en/team/gianluca-graf/": {
+  "changed": "2026-12-24T23:21:08Z",
+  "fingerprint": "e71e9986f5364be2"
+ },
+ "/en/legal-notice/": {
+  "changed": "2026-12-24T23:21:08Z",
+  "fingerprint": "e7cb8d5f30fb585e"
+ },
+ "/en/privacy/": {
+  "changed": "2026-12-24T23:21:08Z",
+  "fingerprint": "59f99de59758c969"
+ }
+}

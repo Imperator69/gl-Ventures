@@ -86,7 +86,7 @@ def og_image(name, line_a, line_b, note, place, person=None):
 
 
 # Face centre in each portrait, as a fraction of width and height.
-FACES = {"dominik": (0.484, 0.245), "gianluca": (0.487, 0.342)}
+FACES = {"dominik-lerch": (0.484, 0.245), "gianluca-graf": (0.487, 0.342)}
 
 
 def avatars(person):
@@ -115,7 +115,7 @@ def main():
             og_image(f"og-{sid}-{lang}.jpg", s["name"], "", s["tagline"], place)
         for p in SITE["people"]:
             og_image(f"og-{p['id']}-{lang}.jpg", p["given"], p["family"], L["people"][p["id"]]["role"], place, p["image"])
-    for person in ("dominik", "gianluca"):
+    for person in FACES:
         avatars(person)
     print("Images written to src/static")
 

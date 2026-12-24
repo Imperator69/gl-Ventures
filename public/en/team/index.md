@@ -7,11 +7,11 @@ GL Ventures is a boutique advisory based in Vienna. Dominik Lerch and Gianluca G
 
 ## [Dominik Lerch](https://www.gl-ventures.at/en/team/dominik-lerch/)
 
-Managing Partner · Strategy & Venture Building. Entrepreneur, investor-minded strategist and proven company builder with a track record across ventures, growth and exits, bringing together entrepreneurship, innovation and execution experience at the intersection of technology, capital and complex business.
+Managing Partner · Strategy & Venture Building. Dominik Lerch is an entrepreneur, investor-minded strategist and proven company builder with a track record across ventures, growth and exits, bringing together entrepreneurship, innovation and execution experience at the intersection of technology, capital and complex business.
 
 ## [Gianluca Graf](https://www.gl-ventures.at/en/team/gianluca-graf/)
 
-Managing Partner · Ventures & Operations. Combines international venture and energy experience with business development, negotiation and the creation of strategic partnerships. Takes responsibility for business operations and hands-on execution.
+Managing Partner · Ventures & Operations. Gianluca Graf combines international venture and energy experience with business development, negotiation and the creation of strategic partnerships, and takes responsibility for business operations and hands-on execution.
 
 ## Contact
 

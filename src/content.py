@@ -45,7 +45,7 @@ SITE = {
             "phone": "+436646214729",
             "phone_display": "+43 664 621 4729",
             "linkedin": "https://www.linkedin.com/in/lerchd/",
-            "image": "dominik",
+            "image": "dominik-lerch",
             "image_h": 1442,
         },
         {
@@ -57,7 +57,7 @@ SITE = {
             "phone": "+436606463329",
             "phone_display": "+43 660 646 3329",
             "linkedin": "https://www.linkedin.com/in/gianluca-graf-2723a4242/",
-            "image": "gianluca",
+            "image": "gianluca-graf",
             "image_h": 1440,
         },
     ],
@@ -188,7 +188,7 @@ DE = {
             {"q": "Ist GL Ventures ein Investmentfonds?", "a": "Nein. GL Ventures ist eine Boutique Advisory mit Sitz in Wien und nicht zu verwechseln mit gleichnamigen Venture-Capital-Firmen in anderen Ländern. Wir steuern Vorhaben, beraten bei strategischen Entscheidungen und bauen Unternehmen mit auf."},
             {"q": "Wie unterscheiden sich die drei Leistungen?", "a": "Complex Services konzentrieren sich auf die Steuerung und Umsetzung anspruchsvoller Vorhaben. Strategic Advisory schafft die Grundlage für strategische Entscheidungen. Venture Building verbindet Geschäftsmodellentwicklung mit dem Aufbau eines Unternehmens. Je nach Vorhaben greifen die Leistungen ineinander."},
             {"q": "Für wen arbeitet GL Ventures?", "a": "Für Unternehmen, Investoren und öffentliche Stakeholder. Typische Ansprechpartner sind Geschäftsführung, Management und Kapitalgeber, die ein komplexes Vorhaben strukturieren, eine strategische Entscheidung vorbereiten oder ein neues Unternehmen aufbauen."},
-            {"q": "In welchen Branchen ist GL Ventures tätig?", "a": "Unsere Kompetenzfelder sind Defense und Dual Use, Energie und Infrastruktur, Innovation und Kommerzialisierung von Technologie, Blockchain und Tokenisierung sowie Digitalisierung."},
+            {"q": "In welchen Branchen ist GL Ventures tätig?", "a": "Unsere Kompetenzfelder sind Defense (Verteidigung) und Dual Use, Energie und Infrastruktur, Innovation und Kommerzialisierung von Technologie, Blockchain und Tokenisierung sowie Digitalisierung."},
             {"q": "Übernimmt GL Ventures auch die operative Umsetzung?", "a": "Ja. Wir übernehmen definierte Aufgabenpakete, koordinieren externe Spezialisten und begleiten unter anderem Projektorganisation, Standort- und Genehmigungsprozesse sowie die Vorbereitung von Managemententscheidungen."},
             {"q": "Wer steht hinter GL Ventures?", "a": "GL Ventures wird von den Managing Partnern Dominik Lerch (Strategy & Venture Building) und Gianluca Graf (Ventures & Operations) geführt. Beide arbeiten persönlich an den Vorhaben ihrer Kunden."},
             {"q": "Was ist der Unterschied zwischen Strategieberatung und Venture Building?", "a": "Strategieberatung (Strategic Advisory) schafft die Entscheidungsgrundlage: Positionierung, Business Case und Roadmap. Venture Building geht weiter und baut das Unternehmen selbst mit auf, von der Validierung der Geschäftsidee über Partnerstruktur und Finanzierungsvorbereitung bis zum Markteintritt."},
@@ -205,8 +205,8 @@ DE = {
             "kicker": "Komplexe Dienstleistungen",
             "tagline": "Wir machen anspruchsvolle Vorhaben umsetzbar.",
             "title": "Complex Services: Projekte steuern & umsetzen | GL Ventures",
-            "description": "Projektentwicklung, Partnerkoordination, internationale Vorhaben und operative Umsetzung aus einer Hand. Complex Services von GL Ventures, Wien.",
-            "summary": "Complex Services bündeln Projektentwicklung, Partnerkoordination und operative Umsetzung. GL Ventures strukturiert anspruchsvolle Aufgaben und koordiniert die Beteiligten über Fachgebiete, Organisationen und Länder hinweg.",
+            "description": "Projektentwicklung, Projektmanagement, Partnerkoordination und operative Umsetzung aus einer Hand, auch international. GL Ventures, Wien.",
+            "summary": "Complex Services bündeln Projektentwicklung, Projektmanagement, Partnerkoordination und operative Umsetzung. GL Ventures strukturiert anspruchsvolle Aufgaben und koordiniert die Beteiligten über Fachgebiete, Organisationen und Länder hinweg.",
             "modules": [
                 {"title": "Projektentwicklung & Steuerung", "text": "Wir übersetzen ein anspruchsvolles Ziel in einen belastbaren Plan: Arbeitspakete, Verantwortlichkeiten, Budgets und Meilensteine. Anschließend koordinieren wir die Beteiligten und halten die Umsetzung auf Kurs."},
                 {"title": "Partner & Stakeholder", "text": "Wir identifizieren geeignete Partner, strukturieren die Zusammenarbeit und koordinieren die Interessen von Unternehmen, Investoren und öffentlichen Akteuren. Für klare Entscheidungen und tragfähige Kooperationen."},
@@ -266,7 +266,7 @@ DE = {
             "name": "Venture Building",
             "kicker": "Unternehmen aufbauen",
             "tagline": "Von der Geschäftsidee zum tragfähigen Unternehmen.",
-            "title": "Venture Building: Unternehmen aufbauen | GL Ventures",
+            "title": "Venture Building in Wien: Unternehmen aufbauen | GL Ventures",
             "description": "Von der Idee zum Unternehmen: Marktvalidierung, Business Case, Partnerstruktur, Finanzierungsvorbereitung und Markteintritt mit GL Ventures, Wien.",
             "summary": "Venture Building verbindet die Entwicklung eines Geschäftsmodells mit dem Aufbau des Unternehmens. GL Ventures begleitet Geschäftsidee, Business Case, Partnerstruktur, Governance, Finanzierungsvorbereitung und operative Umsetzung.",
             "modules": [
@@ -321,7 +321,7 @@ DE = {
     "people": {
         "dominik-lerch": {
             "role": "Managing Partner · Strategy & Venture Building",
-            "bio": "Unternehmer, Company Builder und Stratege mit Investorenblick: erfahren im Aufbau, Wachstum und Exit von Unternehmen und dort stark, wo Technologie, Kapital, Innovation und komplexe Geschäftsmodelle zusammenkommen.",
+            "bio": "Dominik Lerch ist Unternehmer, Company Builder und Stratege mit Investorenblick: erfahren im Aufbau, Wachstum und Exit von Unternehmen und dort stark, wo Technologie, Kapital, Innovation und komplexe Geschäftsmodelle zusammenkommen.",
             "tags": "Entrepreneurship · Innovation · Company Building",
             "alt": "Dominik Lerch, Managing Partner bei GL Ventures",
             "title": "Dominik Lerch | Managing Partner | GL Ventures Wien",
@@ -329,7 +329,7 @@ DE = {
         },
         "gianluca-graf": {
             "role": "Managing Partner · Ventures & Operations",
-            "bio": "Verbindet internationale Venture- und Energieerfahrung mit Business Development, Verhandlungsführung und dem Aufbau strategischer Partnerschaften. Übernimmt Verantwortung im operativen Geschäft und begleitet die Umsetzung.",
+            "bio": "Gianluca Graf verbindet internationale Venture- und Energieerfahrung mit Business Development, Verhandlungsführung und dem Aufbau strategischer Partnerschaften, übernimmt Verantwortung im operativen Geschäft und begleitet die Umsetzung.",
             "tags": "Energy · Ventures · Operations",
             "alt": "Gianluca Graf, Managing Partner bei GL Ventures",
             "title": "Gianluca Graf | Managing Partner | GL Ventures Wien",
@@ -625,7 +625,7 @@ EN = {
     "people": {
         "dominik-lerch": {
             "role": "Managing Partner · Strategy & Venture Building",
-            "bio": "Entrepreneur, investor-minded strategist and proven company builder with a track record across ventures, growth and exits, bringing together entrepreneurship, innovation and execution experience at the intersection of technology, capital and complex business.",
+            "bio": "Dominik Lerch is an entrepreneur, investor-minded strategist and proven company builder with a track record across ventures, growth and exits, bringing together entrepreneurship, innovation and execution experience at the intersection of technology, capital and complex business.",
             "tags": "Entrepreneurship · Innovation · Company Building",
             "alt": "Dominik Lerch, Managing Partner at GL Ventures",
             "title": "Dominik Lerch | Managing Partner | GL Ventures Vienna",
@@ -633,7 +633,7 @@ EN = {
         },
         "gianluca-graf": {
             "role": "Managing Partner · Ventures & Operations",
-            "bio": "Combines international venture and energy experience with business development, negotiation and the creation of strategic partnerships. Takes responsibility for business operations and hands-on execution.",
+            "bio": "Gianluca Graf combines international venture and energy experience with business development, negotiation and the creation of strategic partnerships, and takes responsibility for business operations and hands-on execution.",
             "tags": "Energy · Ventures · Operations",
             "alt": "Gianluca Graf, Managing Partner at GL Ventures",
             "title": "Gianluca Graf | Managing Partner | GL Ventures Vienna",

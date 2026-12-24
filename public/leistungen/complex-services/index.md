@@ -5,7 +5,7 @@ Stand: 2026-12-24
 
 > Wir machen anspruchsvolle Vorhaben umsetzbar.
 
-Complex Services bündeln Projektentwicklung, Partnerkoordination und operative Umsetzung. GL Ventures strukturiert anspruchsvolle Aufgaben und koordiniert die Beteiligten über Fachgebiete, Organisationen und Länder hinweg.
+Complex Services bündeln Projektentwicklung, Projektmanagement, Partnerkoordination und operative Umsetzung. GL Ventures strukturiert anspruchsvolle Aufgaben und koordiniert die Beteiligten über Fachgebiete, Organisationen und Länder hinweg.
 
 ## Wann wir unterstützen.
 

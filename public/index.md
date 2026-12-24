@@ -30,7 +30,7 @@ Drei Leistungen, die einzeln funktionieren und ineinandergreifen, wenn das Vorha
 
 ### [Complex Services](https://www.gl-ventures.at/leistungen/complex-services/)
 
-Complex Services bündeln Projektentwicklung, Partnerkoordination und operative Umsetzung. GL Ventures strukturiert anspruchsvolle Aufgaben und koordiniert die Beteiligten über Fachgebiete, Organisationen und Länder hinweg.
+Complex Services bündeln Projektentwicklung, Projektmanagement, Partnerkoordination und operative Umsetzung. GL Ventures strukturiert anspruchsvolle Aufgaben und koordiniert die Beteiligten über Fachgebiete, Organisationen und Länder hinweg.
 
 - Projektentwicklung & Steuerung
 - Partner & Stakeholder
@@ -59,8 +59,8 @@ Venture Building verbindet die Entwicklung eines Geschäftsmodells mit dem Aufba
 
 GL Ventures ist eine Boutique Advisory aus Wien. Dominik Lerch und Gianluca Graf verbinden Unternehmertum und internationale Venture-, Energie- und Technologieerfahrung mit persönlichem Engagement in der Umsetzung.
 
-- **[Dominik Lerch](https://www.gl-ventures.at/team/dominik-lerch/)**, Managing Partner · Strategy & Venture Building. Unternehmer, Company Builder und Stratege mit Investorenblick: erfahren im Aufbau, Wachstum und Exit von Unternehmen und dort stark, wo Technologie, Kapital, Innovation und komplexe Geschäftsmodelle zusammenkommen.
-- **[Gianluca Graf](https://www.gl-ventures.at/team/gianluca-graf/)**, Managing Partner · Ventures & Operations. Verbindet internationale Venture- und Energieerfahrung mit Business Development, Verhandlungsführung und dem Aufbau strategischer Partnerschaften. Übernimmt Verantwortung im operativen Geschäft und begleitet die Umsetzung.
+- **[Dominik Lerch](https://www.gl-ventures.at/team/dominik-lerch/)**, Managing Partner · Strategy & Venture Building. Dominik Lerch ist Unternehmer, Company Builder und Stratege mit Investorenblick: erfahren im Aufbau, Wachstum und Exit von Unternehmen und dort stark, wo Technologie, Kapital, Innovation und komplexe Geschäftsmodelle zusammenkommen.
+- **[Gianluca Graf](https://www.gl-ventures.at/team/gianluca-graf/)**, Managing Partner · Ventures & Operations. Gianluca Graf verbindet internationale Venture- und Energieerfahrung mit Business Development, Verhandlungsführung und dem Aufbau strategischer Partnerschaften, übernimmt Verantwortung im operativen Geschäft und begleitet die Umsetzung.
 
 ## Kompetenzfelder
 
@@ -102,7 +102,7 @@ Für Unternehmen, Investoren und öffentliche Stakeholder. Typische Ansprechpart
 
 ### In welchen Branchen ist GL Ventures tätig?
 
-Unsere Kompetenzfelder sind Defense und Dual Use, Energie und Infrastruktur, Innovation und Kommerzialisierung von Technologie, Blockchain und Tokenisierung sowie Digitalisierung.
+Unsere Kompetenzfelder sind Defense (Verteidigung) und Dual Use, Energie und Infrastruktur, Innovation und Kommerzialisierung von Technologie, Blockchain und Tokenisierung sowie Digitalisierung.
 
 ### Übernimmt GL Ventures auch die operative Umsetzung?
 

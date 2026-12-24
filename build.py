@@ -40,6 +40,7 @@ def last_changed():
 
 
 CHANGED = last_changed()
+PAGE_DATE = "@@page-date@@"  # stands for the date of the individual page until main() fills it in
 D = SITE["domain"]
 ORG_ID = f"{D}/#organization"
 
@@ -165,7 +166,7 @@ def image_ld(path, width, height):
 
 def org_ld(L):
     org = {
-        "@type": ["Organization", "ProfessionalService"],
+        "@type": ["Organization", "LocalBusiness"],
         "@id": ORG_ID,
         "name": SITE["name"],
         "alternateName": [f"{SITE['name']} {city}" for city in SITE["city"].values()],
@@ -307,7 +308,7 @@ def webpage_ld(L, url, title, description, image, kind="WebPage", **extra):
         "inLanguage": L["lang"],
         "isPartOf": {"@id": f"{D}/#website"},
         "about": {"@id": ORG_ID},
-        "dateModified": CHANGED,
+        "dateModified": PAGE_DATE,
         "primaryImageOfPage": image_ld(image, 1200, 630),
         **extra,
     }
@@ -319,6 +320,8 @@ def website_ld():
         "@id": f"{D}/#website",
         "url": f"{D}/",
         "name": SITE["name"],
+        # Other companies share the name: these are the fallbacks for the site name in search results.
+        "alternateName": [*(f"{SITE['name']} {city}" for city in SITE["city"].values()), D.split("//www.")[1]],
         "inLanguage": ["de", "en"],
         "publisher": {"@id": ORG_ID},
     }
@@ -387,18 +390,19 @@ def head(L, *, path, alt_path, title, description, graph, image=None, indexed=Tr
 """
 
 
-def header(L, *, alt_path, home, plain=False):
+def header(L, *, alt_path, home, path=None, plain=False):
     ui = L["ui"]
     h = L["paths"]["home"]
     base = "" if home else h
     links = [
-        (f"{base}#services", ui["services"]),
-        (f"{base}#about", ui["about"]),
+        ("#services" if home else L["paths"]["services"], ui["services"]),
+        ("#about" if home else L["paths"]["team"], ui["about"]),
         (f"{base}#sectors", ui["sectors"]),
         (f"{base}#approach", ui["approach"]),
         (f"{base}#faq", ui["faq"]),
     ]
-    nav = "".join(f'<a class="nav-link" href="{href}">{e(label)}</a>' for href, label in links)
+    current = {path: ' aria-current="page"'}
+    nav = "".join(f'<a class="nav-link" href="{href}"{current.get(href, "")}>{e(label)}</a>' for href, label in links)
     o = other(L)
     switch = f'<span class="lang-current" aria-current="true" title="{e(ui["lang_name"])}">{L["lang"].upper()}</span>'
     if alt_path:
@@ -702,7 +706,7 @@ def page_services(L):
 </div></section>
 {cta_band(L)}</main>
 {quick_contact(L)}"""
-    return path, head(L, path=path, alt_path=alt, title=I["title"], description=I["description"], graph=graph) + header(L, alt_path=alt, home=False) + body + footer(L)
+    return path, head(L, path=path, alt_path=alt, title=I["title"], description=I["description"], graph=graph) + header(L, alt_path=alt, home=False, path=path) + body + footer(L)
 
 
 def page_team(L):
@@ -736,7 +740,7 @@ def page_team(L):
 </div></section>
 {cta_band(L)}</main>
 {quick_contact(L)}"""
-    return path, head(L, path=path, alt_path=alt, title=I["title"], description=I["description"], graph=graph) + header(L, alt_path=alt, home=False) + body + footer(L)
+    return path, head(L, path=path, alt_path=alt, title=I["title"], description=I["description"], graph=graph) + header(L, alt_path=alt, home=False, path=path) + body + footer(L)
 
 
 def page_service(L, sid):
@@ -925,7 +929,7 @@ def page_404():
 # ---------------------------------------------------------------- Markdown twins (index.md next to every index.html)
 
 def md_doc(L, path, title, lines):
-    return "\n".join([f"# {title}", "", f"URL: {D}{path}  ", f"{'Stand' if L['lang'] == 'de' else 'Updated'}: {CHANGED}", "", *lines, ""])
+    return "\n".join([f"# {title}", "", f"URL: {D}{path}  ", f"{'Stand' if L['lang'] == 'de' else 'Updated'}: {PAGE_DATE}", "", *lines, ""])
 
 
 def md_faq(items):
@@ -1017,14 +1021,14 @@ def md_privacy(L):
 
 def sitemap(pages):
     rows = []
-    for path, alt, priority in pages:
+    for path, alt, priority, changed in pages:
         de_p, en_p = (alt, path) if path.startswith("/en/") else (path, alt)
         images = "".join(
             f"<image:image><image:loc>{D}{asset(p['image'] + '-960.webp')}</image:loc></image:image>"
             for p in SITE["people"] if path.endswith((f"/{p['id']}/", "/team/"))
         )
         rows.append(
-            f"<url><loc>{D}{path}</loc><lastmod>{CHANGED}</lastmod><priority>{priority}</priority>"
+            f"<url><loc>{D}{path}</loc><lastmod>{changed}</lastmod><priority>{priority}</priority>"
             f'<xhtml:link rel="alternate" hreflang="de" href="{D}{de_p}"/>'
             f'<xhtml:link rel="alternate" hreflang="en" href="{D}{en_p}"/>'
             f'<xhtml:link rel="alternate" hreflang="x-default" href="{D}{de_p}"/>{images}</url>'
@@ -1195,13 +1199,38 @@ def htaccess(text):
     return text
 
 
+class PageDates:
+    """When did each page last change? lastmod.json remembers a fingerprint of its texts, title,
+    description and structured data. Only a change there gives a page a new date, so the dates in
+    the sitemap stay true and search engines can rely on them."""
+
+    FILE = ROOT / "lastmod.json"
+
+    def __init__(self):
+        self.old = json.loads(self.FILE.read_text(encoding="utf-8")) if self.FILE.exists() else {}
+        self.new = {}
+        self.now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+    def of(self, path, html, markdown):
+        facts = re.findall(r'<title>.*?</title>|<meta name="description"[^>]*>|<script type="application/ld\+json">.*?</script>', html, re.S)
+        text = re.sub(r"\.[0-9a-f]{10}(?=\.\w+)", "", "\n".join([markdown, *facts]))
+        fingerprint = hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
+        known = self.old.get(path, {})
+        self.new[path] = known if known.get("fingerprint") == fingerprint else {"changed": self.now, "fingerprint": fingerprint}
+        return self.new[path]["changed"]
+
+    def save(self):
+        if "GOOGLE_TAG_ID" not in os.environ:  # local tests leave no trace
+            self.FILE.write_text(json.dumps(self.new, indent=1) + "\n", encoding="utf-8")
+
+
 def main():
     if OUT.exists():
         shutil.rmtree(OUT)
     for name, data in FILES.items():
         write("/" + name, htaccess(data.decode("utf-8")) if name == ".htaccess" else data)
 
-    pages, full_text = [], []
+    pages, full_text, dates = [], [], PageDates()
     for L in LANGS:
         o = other(L)
         paths, alts = L["paths"], o["paths"]
@@ -1214,10 +1243,13 @@ def main():
             (page_imprint(L), md_imprint(L), alts["imprint"], "0.2"),
             (page_privacy(L), md_privacy(L), alts["privacy"], "0.2"),
         ]:
-            write(path, html)
+            changed = dates.of(path, html, markdown)
+            markdown = markdown.replace(PAGE_DATE, changed[:10])
+            write(path, html.replace(PAGE_DATE, changed))
             write(f"{path}index.md", markdown)
-            pages.append((path, alt, priority))
+            pages.append((path, alt, priority, changed))
             full_text.append(markdown)
+    dates.save()
     write(*page_404())
     for p in SITE["people"]:
         write(f"/vcard/{p['id']}.vcf", vcard(p))

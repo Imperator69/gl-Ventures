@@ -3,7 +3,7 @@
 URL: https://www.gl-ventures.at/en/team/dominik-lerch/  
 Updated: 2026-12-24
 
-Entrepreneur, investor-minded strategist and proven company builder with a track record across ventures, growth and exits, bringing together entrepreneurship, innovation and execution experience at the intersection of technology, capital and complex business.
+Dominik Lerch is an entrepreneur, investor-minded strategist and proven company builder with a track record across ventures, growth and exits, bringing together entrepreneurship, innovation and execution experience at the intersection of technology, capital and complex business.
 
 - Role: Managing Partner · Strategy & Venture Building
 - Company: GL Ventures, Vienna

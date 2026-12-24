@@ -3,7 +3,7 @@
 URL: https://www.gl-ventures.at/en/team/gianluca-graf/  
 Updated: 2026-12-24
 
-Combines international venture and energy experience with business development, negotiation and the creation of strategic partnerships. Takes responsibility for business operations and hands-on execution.
+Gianluca Graf combines international venture and energy experience with business development, negotiation and the creation of strategic partnerships, and takes responsibility for business operations and hands-on execution.
 
 - Role: Managing Partner · Ventures & Operations
 - Company: GL Ventures, Vienna
